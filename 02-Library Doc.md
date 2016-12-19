@@ -1,0 +1,1 @@
+Struttura della libreria: schemi a blocchi e flussi informativi dei dati

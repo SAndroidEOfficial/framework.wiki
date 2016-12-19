@@ -1,1 +1,1 @@
-Welcome to the framework wiki!
+[Go to the Home](01-Home)
