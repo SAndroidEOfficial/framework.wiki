@@ -14,3 +14,5 @@
 # Tutorials
 1. [Arduino + 2 Raspberry Pi model 3](T1-Arduino-and-2-RaspBerry)
 1. [Using BLE Beacons in SAndroidE](T2-UsingBLEBeaconsApp)
+1. [T3 Buttons and Alarms](T3-Buttons-and-Alarms)
+1. [T4 Sensing Temperature](T4-Sensing-Temperature)
