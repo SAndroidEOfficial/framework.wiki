@@ -15,12 +15,12 @@ The xml file, as shown in the snippet below, starts with the xml prologue, the r
   </parser>
 </parsers>
 ```
-The *<parser>* tag can have three different child:
+The \<parser\> tag can have three different child:
 
-- one *\<main_layout\>*
-- and an *\<extra_layout\>*
+* one \<main_layout\>
+* and an \<extra_layout\>
 
-The *\<main_layout\>* describes that part of the message that is always present. SAndroidE starts to parse the Beacon's message with this specific. If at the end of the bytes matched by the *\<main_layout\>* the message is not ended, the framework starts to parse the the extra bytes with the *\<extra_layout\>*.
+The \<main_layout\> describes that part of the message that is always present. SAndroidE starts to parse the Beacon's message with this specific. If at the end of the bytes matched by the \<main_layout\> the message is not ended, the framework starts to parse the the extra bytes with the \<extra_layout\>.
 ---
 ### The Main layout
 The *\<main_layout\>* tag contains:
