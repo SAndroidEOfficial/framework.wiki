@@ -1,6 +1,6 @@
 # BLE Beacon Parsers
 
-As shown in the [*Device Parsers*]() section, SAndroidE use specific models to know the means of a received message. The same mechanism is implemented for the BLE Beacons but, due to the specific nature of the Beacons, their parsers are listed in a separate file named *bleBeaconParsers.xml*.
+As shown in the [*Device Parsers*](08-bledeviceparsers.xml) section, SAndroidE use specific models to know the means of a received message. The same mechanism is implemented for the BLE Beacons but, due to the specific nature of the Beacons, their parsers are listed in a separate file named *bleBeaconParsers.xml*.
 ## The file Syntax
 The xml file, as shown in the snippet below, starts with the xml prologue, the root tag *<parsers>* that contains a series of child tag *<parser>* each representing a type of beacon message.
 
