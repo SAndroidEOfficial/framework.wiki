@@ -1,9 +1,7 @@
 # SAndroidE Documentation
 1. [Getting Started](Getting Started)
 2. Library Doc
-    1. [Why SandroidE](Why SandroidE)
-    1. [What is SandroidE](What is SandroidE)
-    1. [Functional Diagram](03-Functional Diagram)
+    1. [Functional Diagram](02-Functional Diagram)
     1. [Install SandroidE](Install SandroidE)
     1. [The Flasher App](The Flasher App)
     1. [Configuration files](04-Configuration files)
