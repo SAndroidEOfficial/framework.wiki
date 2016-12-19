@@ -9,7 +9,8 @@ We will use the following Sandroide compatible devices:
 
 The goal of the application will be the development of a **temperature control system**. The system will read the environmental temperature provided by the sensor mounted on the ST device, to control an alarm installed on the Texas device. This alarm should play for 9 seconds, unless the user stops it pressing a button mounted on the same Texas device.
 
-![SAndroidEappExample.001.png](https://bitbucket.org/repo/RkLoEr/images/395433760-SAndroidEappExample.001.png)
+![SAndroidEappExample.001.png](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/395433760-SAndroidEappExample.001.png)
+
 
 ## Requirements
 
@@ -36,7 +37,7 @@ This step may be not needed if you know the firmware provided by the manufacture
 
 Using Android Studio, locate the SAndroidE project folder and open it. Run the *flasher* project on the smartphone used for development.
 
-![Screenshot_2016-10-10-16-48-05.png](https://bitbucket.org/repo/RkLoEr/images/3349535567-Screenshot_2016-10-10-16-48-05.png)
+![Screenshot_2016-10-10-16-48-05.png](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3349535567-Screenshot_2016-10-10-16-48-05.png)
 
 
 ## Addressing devices
