@@ -11,6 +11,7 @@ The goal of the application will be the development of a **temperature control s
 
 ![SAndroidEappExample.001.png](https://bitbucket.org/repo/RkLoEr/images/395433760-SAndroidEappExample.001.png)
 
+
 ## Requirements
 
 1. [CC2541](http://www.ti.com/tool/cc2541dk-mini)and [STEVAL-IDB002V1](http://www.st.com/web/en/catalog/tools/PF259562) devices
@@ -36,7 +37,7 @@ This step may be not needed if you know the firmware provided by the manufacture
 
 Using Android Studio, locate the SAndroidE project folder and open it. Run the *flasher* project on the smartphone used for development.
 
-![Screenshot_2016-10-10-16-48-05.png](https://bitbucket.org/repo/RkLoEr/images/3349535567-Screenshot_2016-10-10-16-48-05.png)
+![Screenshot_2016-10-10-16-48-05.png](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3349535567-Screenshot_2016-10-10-16-48-05.png)
 
 
 ## Addressing devices
