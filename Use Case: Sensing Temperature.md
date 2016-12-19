@@ -9,7 +9,7 @@ The set up is composed by the following SAndroidE compatible devices:
 
 The goal of the application will be the development of a **temperature control system**. The system will read the environmental temperature provided by the sensor mounted on the ST device, to control an alarm installed on the Texas device. This alarm should play for 9 seconds or until the user stops it pressing a button mounted on the same Texas device.
 
-![app-domotica-temp.jpg](https://bitbucket.org/repo/RkLoEr/images/426242197-app-domotica-temp.jpg)
+![app-domotica-temp.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/426242197-app-domotica-temp.jpg)
 
 ---
 
@@ -42,10 +42,10 @@ This step may be not needed if you know the firmware installed in the device is 
 
 In order to flash the firmware on the device, connect the device to the programmer provided by the manufacturer (CC Debugger) and the programmer to the smartphone via USB, using a micro USB-OTG cable. Flashing is performed using the *BLEEmbeddedFlasher.apk* Android application provided with the SAndroidE zip file, which must installed to the smartphone using the provided apk.
 
-![flashing.jpg](https://bitbucket.org/repo/RkLoEr/images/3415711095-flashing.jpg)
+![flashing.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3415711095-flashing.jpg)
 
-![flashing-st.jpg](https://bitbucket.org/repo/RkLoEr/images/391921488-flashing-st.jpg)
-![flashing-texas.jpg](https://bitbucket.org/repo/RkLoEr/images/20239309-flashing-texas.jpg)
+![flashing-st.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/391921488-flashing-st.jpg)
+![flashing-texas.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/20239309-flashing-texas.jpg)
 
 ---
 
@@ -56,13 +56,13 @@ The resources available on each device shall be enumerated, giving a unique id t
 Resource enumeration requires to have the right [xml description files](04-Configuration files) within the home of our smartphone internal storage. These files act like a database of the supported devices: describing features and resources available for each device and how to interact with them.
 **VERY IMPORTANT**: withouth these files enumeration of resources and the following steps won't be possible: the BLEEmbeddedFlasher app would find some devices near but would never know how to interact with their resources.
 
-![xml-files-to-device-int-storage-600px.jpg](https://bitbucket.org/repo/RkLoEr/images/845629722-xml-files-to-device-int-storage-600px.jpg)
+![xml-files-to-device-int-storage-600px.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/845629722-xml-files-to-device-int-storage-600px.jpg)
 
 Mandatory files to include are: *devices.xml*, *bledeviceparsers.xml* and *bledataclustermodels.xml*. If beacon support is desired, then *bleparsers.xml* is needed too. Example of these files can be found in the [SandroidE zip package](http://es3.unibs.it/SAndroidE/files/framework.zip).
 
 Now we can start the BLEEmbeddedFlasher app to enumerate devices resources.
 
-![addressing-resources.jpg](https://bitbucket.org/repo/RkLoEr/images/3639689576-addressing-resources.jpg)
+![addressing-resources.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3639689576-addressing-resources.jpg)
 
 In order to pair the device with the smartphone, we need first to make it discoverable, and then following the instruction in the figures below, to find and giving it a unique name.
 
@@ -70,13 +70,13 @@ In order to pair the device with the smartphone, we need first to make it discov
 
 > **NOTE**: To enable the bluetooth advertising mode on Texas devices press once the button labeled as **B3** on the PCB.
 
-![addressing-resources.jpg](https://bitbucket.org/repo/RkLoEr/images/3639689576-addressing-resources.jpg)
+![addressing-resources.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3639689576-addressing-resources.jpg)
 
 In this example the Texas device is named *bell*, while the ST device is named *hometemp*.
 
-![enumerating-texas.jpg](https://bitbucket.org/repo/RkLoEr/images/2412856785-flashing-texas.jpg)
+![enumerating-texas.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/2412856785-flashing-texas.jpg)
 
-![enumerating-st.jpg](https://bitbucket.org/repo/RkLoEr/images/3970949112-flashing-st.jpg)
+![enumerating-st.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3970949112-flashing-st.jpg)
 
 The configuration procedure aims to populate the bleresources.xml, the BLEEmbeddedFlasher application automatically adds them to a file. This dinamically generated file, together with previously mentioned [Configuration Files](Configuration Files), are needed by the app developed in next step. In case the file already exist (reporting the information of the required devices), because the configuration procedure was previously done, there would be no need to repeate this procedure.
 
@@ -90,15 +90,15 @@ First of all install [Android Studio](https://developer.android.com/studio/index
 
 Start creating a project, with an empty activity, supporting the latest Android version.
 
-![create-project-1.jpg](https://bitbucket.org/repo/RkLoEr/images/2570867919-create-project-1.jpg)
+![create-project-1.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/2570867919-create-project-1.jpg)
 
-![create-project-2.jpg](https://bitbucket.org/repo/RkLoEr/images/4141968455-create-project-2.jpg)
+![create-project-2.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/4141968455-create-project-2.jpg)
 
-![create-project-3.jpg](https://bitbucket.org/repo/RkLoEr/images/2606768429-create-project-3.jpg)
+![create-project-3.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/2606768429-create-project-3.jpg)
 
-![create-project-4.jpg](https://bitbucket.org/repo/RkLoEr/images/1189860875-create-project-4.jpg)
+![create-project-4.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1189860875-create-project-4.jpg)
 
-![create-project-5.jpg](https://bitbucket.org/repo/RkLoEr/images/3230150773-create-project-5.jpg)
+![create-project-5.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3230150773-create-project-5.jpg)
 
 ---
 
@@ -106,9 +106,9 @@ Start creating a project, with an empty activity, supporting the latest Android 
 
 Copy the *SAndroidE.aar* file from the [zip](http://es3.unibs.it/SAndroidE/files/framework.zip) to your app's **libs** folder.
 
-![lib-inclusion-1.jpg](https://bitbucket.org/repo/RkLoEr/images/4290181765-lib-inclusion-1.jpg)
+![lib-inclusion-1.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/4290181765-lib-inclusion-1.jpg)
 
-![lib-inclusion-2.jpg](https://bitbucket.org/repo/RkLoEr/images/3082801783-lib-inclusion-2.jpg)
+![lib-inclusion-2.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3082801783-lib-inclusion-2.jpg)
 
 
 Then add the following lines into your app's *build.gradle* file and click on *Sync now* to include the library into your project.
@@ -131,7 +131,7 @@ dependencies {
 
 Your build.gradle should resemble like the one in the figure below:
 
-![lib-inclusion-4.jpg](https://bitbucket.org/repo/RkLoEr/images/3128801594-lib-inclusion-4.jpg)
+![lib-inclusion-4.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3128801594-lib-inclusion-4.jpg)
 
 Now the application has access to SAndroidE library classes.
 
@@ -148,7 +148,7 @@ Now the application has access to SAndroidE library classes.
 
 The application layout is created by editing the file *res/layout/activity_main.xml*.
 
-![dev-layout-temp.jpg](https://bitbucket.org/repo/RkLoEr/images/1470040560-dev-layout-temp.jpg)
+![dev-layout-temp.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1470040560-dev-layout-temp.jpg)
 
 The simple layout shown in figure above may be obtained by switching from *Design* to *Text* tab in Android Studio IDE and entering the following *XML* code:
 
@@ -462,7 +462,7 @@ Finally we are able to run our application by connecting the PC and the smartpho
 
 In our example, when temperature sensor, located on the ST device(left in the picture), becomes higher than 25 degrees, the alarm on the Texas is started. We can then stop the alarm by pressing any of the two buttons on the Texas device.
 
-![myhometemp.jpg](https://bitbucket.org/repo/RkLoEr/images/3638557598-myhometemp.jpg)
+![myhometemp.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3638557598-myhometemp.jpg)
 
 > **NOTE**: This app is meant to be as simple as possible. If temperature stays over 25 degrees then alarm gets continuosly started. We can eventually optimize it by starting the alarm only once, each time temperature gets higher than 25 degrees.
 

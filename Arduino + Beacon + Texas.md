@@ -17,7 +17,7 @@ In this example, the SAndroidE app should connect the three devices together by 
 
 > **NOTE**: Here the led and the alarm are used as example only, as visual and acoustic notification to test if the app works correctly. Of course, this app may come much more useful by connecting an electronic lock to the Arduino using a relè, in order to open or close the house main door.
 
-![arduino-beacon-texas.jpg](https://bitbucket.org/repo/RkLoEr/images/2289993570-arduino-beacon-texas.jpg)
+![arduino-beacon-texas.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/2289993570-arduino-beacon-texas.jpg)
 
 ---
 
@@ -61,9 +61,9 @@ Enumerating the third device instead, the Estimote beacon, is slightly different
 
 In this example a unique cluster, containing one beacon is created and named *doorlock*. Adding more beacons to the cluster may be useful to allow more people to enter the house. In other words, beacons assigned to the *doorlock* cluster will enable their owners to unlock the door and enter the house.
 
-![enumerating-arduino.jpg](https://bitbucket.org/repo/RkLoEr/images/1647627460-enumerating-arduino.jpg)
+![enumerating-arduino.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1647627460-enumerating-arduino.jpg)
 
-![enumerating-texas.jpg](https://bitbucket.org/repo/RkLoEr/images/2412856785-flashing-texas.jpg)
+![enumerating-texas.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/2412856785-flashing-texas.jpg)
 
 ## App development
 
@@ -72,7 +72,7 @@ Start by creating a new Android Studio project and add the SAndroidE library, in
 
 Then let's create the application layout by editing the file *res/layout/activity_main.xml*.
 
-![arduino-beacon-texas-layout.jpg](https://bitbucket.org/repo/RkLoEr/images/1216956097-arduino-beacon-texas-layout.jpg)
+![arduino-beacon-texas-layout.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1216956097-arduino-beacon-texas-layout.jpg)
 
 Here is the source code available for copy/paste:
 
@@ -411,8 +411,8 @@ In this example, when the beacon is activated by facing it up, the led turns on,
 
 If the beacon is taken out of range or faced down, the countdown expires, thus the door is closed, and both led and alarm are turned off.
 
-![arduino-beacon-texas.jpg](https://bitbucket.org/repo/RkLoEr/images/2289993570-arduino-beacon-texas.jpg)
+![arduino-beacon-texas.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/2289993570-arduino-beacon-texas.jpg)
 
-![arduino-beacon-texas-open.jpg](https://bitbucket.org/repo/RkLoEr/images/560008678-arduino-beacon-texas-open.jpg)
+![arduino-beacon-texas-open.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/560008678-arduino-beacon-texas-open.jpg)
 
 > **NOTE**: If devices do not connect at startup, please shutdown all Bluetooth applications already running, like the *BleembeddedFlasher* app or previously launched versions of our app.

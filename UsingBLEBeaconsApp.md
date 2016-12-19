@@ -21,7 +21,7 @@ In this tutorial we will learn how to configure the beacon application for SAndr
 The *SAndroidE Beacon Config App* is provided as .apk file, in the SAndroidE package. To install the .apk on your smartphone please follow the [Android documentation instructions](https://developer.android.com/studio/run/index.html).
 If the installation process has been successful you should see the *SAndroidE Beacon App* icon on your menu as shown in the figure below.
 
-![Android menu with the SAndroidE Beacon App icon](https://bitbucket.org/repo/RkLoEr/images/834936330-BLEapp0.png)
+![Android menu with the SAndroidE Beacon App icon](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/834936330-BLEapp0.png)
 
 Fig. 1
 
@@ -39,13 +39,13 @@ Once the app has detected the beacon of interest, making tap on its entry in the
 
 In the example the beacon colour is light blue so it's called *ICE*. After the insertion of the name make *tap* on the *ok* button. At this point the app will show the *Cluster Configuration Activity* (Fig. 2D) allowing us to add the beacon *ICE* into a cluster. As it can be seen, there is no *Beacon Clusters* listed under the label *Clusters:* thus a new one has to be created.
 
-![The main interface](https://bitbucket.org/repo/RkLoEr/images/3701021455-BLEapp1.png)
+![The main interface](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3701021455-BLEapp1.png)
 
 Fig. 2
 
 Clicking the *Create new Cluster* button (Fig. 3A) the new Cluster will be created. The app will prompt you to insert the name of the new cluster (Fig. 3B), in this example the new Cluster is named *home*; clicking the *ok* button let the app return to the *Cluster Configuration Activity*, where the new cluster *home* should be shown in the list under the label *Clusters:* (Fig. 3C). To add the beacon *ICE* to the cluster *home* make *tap* on the name of the cluster. The app will prompt a message to confirm the binding (Fig. 3D), *tap yes*. The app will return at the *Cluster Configuration Activity*.
 
-![The main interface to create a new cluster](https://bitbucket.org/repo/RkLoEr/images/1242464695-BLEapp2.png)
+![The main interface to create a new cluster](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1242464695-BLEapp2.png)
 
 Fig. 3
 
@@ -55,7 +55,7 @@ In order to add a new beacon click the Android *back* button, returning to the m
 
 When you have added all the beacons *tap* the *Stop Cluster Configuration* button (Fig. 4A) and close the app. If the configuration has been successful you should be able to find the file *blebeaconclusters.xml* in the home directory of your smartphone.
 
-![BlEapp3.png](https://bitbucket.org/repo/RkLoEr/images/4157031084-BlEapp3.png)
+![BlEapp3.png](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/4157031084-BlEapp3.png)
 
 Fig. 4
 

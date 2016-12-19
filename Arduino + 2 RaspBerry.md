@@ -12,7 +12,7 @@ The system described allows to handle the buttons and leds attached to Arduino's
 
 The application implements the following logic: pressing the button connected to Arduino lights up the led attached to RaspA. Pressing the button connected to RaspA lights up the led attached to RaspB and finally pressing the button connected to RaspB button lights up the led attached to the Arduino.
 
-![arduino-2rasp.jpg](https://bitbucket.org/repo/RkLoEr/images/3904538721-arduino-2rasp.jpg)
+![arduino-2rasp.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3904538721-arduino-2rasp.jpg)
 
 > **NOTE**: As you can see from the picture, the circuit for Arduino is different from those for the two Raspberry. This is due to the fact our Raspberry devices are set up in pull-up mode. We could eventually change the Raspberry mode or change our application source to invert HIGH and LOW values.
 
@@ -58,13 +58,13 @@ The resources available on each device shall be enumerated, giving a unique id t
 Resources' enumeration requires to have the relative [xml description files](04-Configuration files) within the home of our smartphone internal storage.
 **VERY IMPORTANT**: without these files enumeration of resources and the following steps won't be possible: the BLEEmbeddedFlasher app would find the device but will not be able to handle their resources.
 
-![xml-files-to-device-int-storage-600px.jpg](https://bitbucket.org/repo/RkLoEr/images/845629722-xml-files-to-device-int-storage-600px.jpg)
+![xml-files-to-device-int-storage-600px.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/845629722-xml-files-to-device-int-storage-600px.jpg)
 
 Mandatory files to include are: *devices.xml*, *bledeviceparsers.xml* and *bledataclustermodels.xml*. Example of these files can be found in the [SandroidE zip package](http://es3.unibs.it/SAndroidE/files/framework.zip).
 
 Now start the BLEEmbeddedFlasher app to enumerate the device resources.
 
-![addressing-resources.jpg](https://bitbucket.org/repo/RkLoEr/images/3639689576-addressing-resources.jpg)
+![addressing-resources.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3639689576-addressing-resources.jpg)
 
 In order to pair the device with the smartphone, we need first to make it discoverable, and then following the instruction in the figures below, to connect with it (to acquire device information) and giving it a unique name. In our case Arduino is discoverable as soon as it is powered up.
 
@@ -74,13 +74,13 @@ In this example the device nickname is *BLE Shield* , whereas the name of the sp
 
 > **NOTE**: The nickname does not define the kind of the device, only the name in GAP characteristics does (this name is automatically checked by the SAndroidE library).
 
-![enumerating-arduino.jpg](https://bitbucket.org/repo/RkLoEr/images/1647627460-enumerating-arduino.jpg)
+![enumerating-arduino.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1647627460-enumerating-arduino.jpg)
 
 The two Raspberry pi 3 boards nickname is *Raspi_GPIOCommander*, wheras the specific devices are named respectively *raspA* and *raspB*.
 
 > **NOTE**: The nickname does not define the kind of the device, only the name in GAP characteristics does (this name is automatically checked by the SAndroidE library).
 
-![enumerating-raspA.jpg](https://bitbucket.org/repo/RkLoEr/images/1698874689-enumerating-raspA.jpg)
+![enumerating-raspA.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1698874689-enumerating-raspA.jpg)
 
 The configuration procedure aims to populate the bleresources.xml, the BLEEmbeddedFlasher application automatically adds them to the file. This procedure dinamically generated file, together with previously mentioned [Configuration Files](Configuration Files), are needed by the app developed for next step. In case the file already exists (reporting the information of the required devices), because the configuration procedure was previously done, there would be no need to repeat the configuration procedure.
 
@@ -94,19 +94,19 @@ First of all install [Android Studio](https://developer.android.com/studio/index
 
 Start creating a project, with an empty activity, supporting the latest Android version.
 
-![sarduinorasp.jpg](https://bitbucket.org/repo/RkLoEr/images/2614958696-sarduinorasp.jpg)
+![sarduinorasp.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/2614958696-sarduinorasp.jpg)
 
 Choose the latest Android API available:
 
-![arduino-app-dev-11.jpg](https://bitbucket.org/repo/RkLoEr/images/3181259966-arduino-app-dev-11.jpg)
+![arduino-app-dev-11.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3181259966-arduino-app-dev-11.jpg)
 
 Select to create an empty activity which would be filled with our app's layout:
 
-![arduino-app-dev-12.jpg](https://bitbucket.org/repo/RkLoEr/images/1448415725-arduino-app-dev-12.jpg)
+![arduino-app-dev-12.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1448415725-arduino-app-dev-12.jpg)
 
 Take the default suggested *MainActivity.java* as name for our home activity:
 
-![arduino-app-dev-13.jpg](https://bitbucket.org/repo/RkLoEr/images/4159635791-arduino-app-dev-13.jpg)
+![arduino-app-dev-13.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/4159635791-arduino-app-dev-13.jpg)
 
 ---
 
@@ -115,7 +115,7 @@ Take the default suggested *MainActivity.java* as name for our home activity:
 Copy the *SAndroidE.aar* file from the [zip](http://es3.unibs.it/SAndroidE/files/framework.zip) to your app's **libs** folder.
 
 
-![arduino-app-dev-2.jpg](https://bitbucket.org/repo/RkLoEr/images/2052142795-arduino-app-dev-2.jpg)
+![arduino-app-dev-2.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/2052142795-arduino-app-dev-2.jpg)
 
 Then add the following lines into your app's *build.gradle* file and click on *Sync now* to include the library into your project.
 
@@ -137,7 +137,7 @@ dependencies {
 
 Your build.gradle should resemble like the one in the figure below:
 
-![arduino-app-dev-3.jpg](https://bitbucket.org/repo/RkLoEr/images/424208369-arduino-app-dev-3.jpg)
+![arduino-app-dev-3.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/424208369-arduino-app-dev-3.jpg)
 
 Now the application has access to SAndroidE library classes.
 
@@ -154,7 +154,7 @@ Now the application has access to SAndroidE library classes.
 
 The application layout is created by editing the file *res/layout/activity_main.xml*.
 
-![arduino-rasp-layout.jpg](https://bitbucket.org/repo/RkLoEr/images/3691864289-arduino-rasp-layout.jpg)
+![arduino-rasp-layout.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3691864289-arduino-rasp-layout.jpg)
 
 The simple layout shown in figure above may be obtained by switching from *Design* to *Text* tab in Android Studio IDE and entering the following *XML* code:
 
@@ -705,9 +705,9 @@ Finally run the application by connecting the PC and the smartphone with the USB
 
 In this example, pressing the button attached to to *Arduino* will light on the led attached to *RaspA*. Pressing the button attached to *RaspA* will light on the led attached to *RaspB* and finally pressing the button attached to *RaspB* will light on the led attached to *Arduino*. The textViews on app's UI change color accordingly with the behaviour of the related button/led.
 
-![arduino-rasp-press1.jpg](https://bitbucket.org/repo/RkLoEr/images/1372215100-arduino-rasp-press1.jpg)
-![arduino-rasp-press2.jpg](https://bitbucket.org/repo/RkLoEr/images/1835849204-arduino-rasp-press2.jpg)
-![arduino-rasp-press3.jpg](https://bitbucket.org/repo/RkLoEr/images/11521579-arduino-rasp-press3.jpg)
+![arduino-rasp-press1.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1372215100-arduino-rasp-press1.jpg)
+![arduino-rasp-press2.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1835849204-arduino-rasp-press2.jpg)
+![arduino-rasp-press3.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/11521579-arduino-rasp-press3.jpg)
 
 
 > **NOTE**: As you can see from the picture, the textviews for Raspberry leds within the app's interface seem apparently to not work correctly. This is the expected behaviour, because the Raspberry 'firmware' used for this example, does not send any update on the state of the digital output, thus the related callback *onDigitalOutputValueChanged* is never triggered (this is a good example on how different 'firmwares' can act on the library items in different ways).

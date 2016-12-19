@@ -47,13 +47,13 @@ The resources available on each device shall be enumerated, giving a unique id t
 Resources' enumeration requires to have the relative [xml description files](04-Configuration files) within the home of our smartphone internal storage.
 **VERY IMPORTANT**: withouth these files enumeration of resources and the following steps won't be possible: the BLEEmbeddedFlasher app would find the device but will not be able to handle their resources.
 
-![xml-files-to-device-int-storage-600px.jpg](https://bitbucket.org/repo/RkLoEr/images/845629722-xml-files-to-device-int-storage-600px.jpg)
+![xml-files-to-device-int-storage-600px.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/845629722-xml-files-to-device-int-storage-600px.jpg)
 
 Mandatory files to include are: *devices.xml*, *bledeviceparsers.xml* and *bledataclustermodels.xml*. Example of these files can be found in the [SandroidE zip package](http://es3.unibs.it/SAndroidE/files/framework.zip).
 
 Now we can start the BLEEmbeddedFlasher app to enumerate the device resources.
 
-![addressing-resources.jpg](https://bitbucket.org/repo/RkLoEr/images/3639689576-addressing-resources.jpg)
+![addressing-resources.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3639689576-addressing-resources.jpg)
 
 In order to pair the device with the smartphone, we need first to make it discoverable, and then following the instruction in the figures below, to connect with it (to acquire device information) and giving it a unique name. In our case Arduino is discoverable as soon as it is powered up.
 
@@ -61,7 +61,7 @@ In order to pair the device with the smartphone, we need first to make it discov
 
 In this example the device nickname is *BLE Shield* (it defines the description of the kind of the device), whereas the name of the specific device is set as *arduino*.
 
-![enumerating-arduino.jpg](https://bitbucket.org/repo/RkLoEr/images/1647627460-enumerating-arduino.jpg)
+![enumerating-arduino.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1647627460-enumerating-arduino.jpg)
 
 The configuration procedure aims to populate the bleresources.xml with the resources, the BLEEmbeddedFlasher application automatically adds them to the file. This procedure dinamically generated file, together with previously mentioned [Configuration Files](Configuration Files), are needed by the app developed for next step. In case the file already exists (reporting the information of the required devices), because the configuration procedure was previously done, there would be no need to repeat the configuration procedure.
 
@@ -76,13 +76,13 @@ First of all install [Android Studio](https://developer.android.com/studio/index
 
 Start creating a project, with an empty activity, supporting the latest Android version.
 
-![arduino-app-dev-1.jpg](https://bitbucket.org/repo/RkLoEr/images/2289576867-arduino-app-dev-1.jpg)
+![arduino-app-dev-1.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/2289576867-arduino-app-dev-1.jpg)
 
-![arduino-app-dev-11.jpg](https://bitbucket.org/repo/RkLoEr/images/3181259966-arduino-app-dev-11.jpg)
+![arduino-app-dev-11.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3181259966-arduino-app-dev-11.jpg)
 
-![arduino-app-dev-12.jpg](https://bitbucket.org/repo/RkLoEr/images/1448415725-arduino-app-dev-12.jpg)
+![arduino-app-dev-12.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1448415725-arduino-app-dev-12.jpg)
 
-![arduino-app-dev-13.jpg](https://bitbucket.org/repo/RkLoEr/images/4159635791-arduino-app-dev-13.jpg)
+![arduino-app-dev-13.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/4159635791-arduino-app-dev-13.jpg)
 
 
 ---
@@ -91,7 +91,7 @@ Start creating a project, with an empty activity, supporting the latest Android 
 Copy the *SAndroidE.aar* file from the [zip](http://es3.unibs.it/SAndroidE/files/framework.zip) to your app's **libs** folder.
 
 
-![arduino-app-dev-2.jpg](https://bitbucket.org/repo/RkLoEr/images/2052142795-arduino-app-dev-2.jpg)
+![arduino-app-dev-2.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/2052142795-arduino-app-dev-2.jpg)
 
 Then add the following lines into your app's *build.gradle* file and click *Sync now* (it will appear at the top-right of the window) to include the library into your project.
 
@@ -113,7 +113,7 @@ dependencies {
 
 Your build.gradle should resemble like the one in the figure below:
 
-![arduino-app-dev-3.jpg](https://bitbucket.org/repo/RkLoEr/images/424208369-arduino-app-dev-3.jpg)
+![arduino-app-dev-3.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/424208369-arduino-app-dev-3.jpg)
 
 Now the application has access to SAndroidE library classes.
 
@@ -129,7 +129,7 @@ Now the application has access to SAndroidE library classes.
 
 The application layout is created by editing the file *res/layout/activity_main.xml*.
 
-![arduino-app-dev-activity-1.jpg](https://bitbucket.org/repo/RkLoEr/images/1134281881-arduino-app-dev-activity-1.jpg)
+![arduino-app-dev-activity-1.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1134281881-arduino-app-dev-activity-1.jpg)
 
 The simple layout shown in figure above may be obtained by switching from *Design* to *Text* tab in Android Studio IDE and entering the following *XML* code:
 
@@ -483,7 +483,7 @@ Finally run the application connecting the smartphone to the PC with the USB mic
 
 In this example, pressing/realeasing the remote button toggles the led state on/off.
 
-![arduino-run.jpg](https://bitbucket.org/repo/RkLoEr/images/2915475639-arduino-run.jpg)
+![arduino-run.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/2915475639-arduino-run.jpg)
 
 
 > **NOTE**: If devices do not connect at startup, please shutdown all Bluetooth applications already running, like the *BleembeddedFlasher* app or previously launched versions of our app.
