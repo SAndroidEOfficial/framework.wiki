@@ -11,5 +11,5 @@
     1. [bleparses.xml](10-bleBeaconParses.xml)
 
 # Tutorials
-1. [Arduino + 2 Raspberry Pi model 3](Tutorial-1:-Arduino---2-RaspBerry)
-1. [Using BLE Beacons in SAndroidE](Tutorial-2:-UsingBLEBeaconsApp)
+1. [Arduino + 2 Raspberry Pi model 3](T1-Arduino-and-2-RaspBerry)
+1. [Using BLE Beacons in SAndroidE](T2-UsingBLEBeaconsApp)
