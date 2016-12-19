@@ -17,16 +17,16 @@ The xml file, as shown in the snippet below, starts with the xml prologue, the r
 ```
 The *<parser>* tag can have three different child:
 
-* one *<main_layout>*
-* and an *<extra_layout>*
+- one *\<main_layout\>*
+- and an *\<extra_layout\>*
 
-The *<main_layout>* describes that part of the message that is always present. SAndroidE starts to parse the Beacon's message with this specific. If at the end of the bytes matched by the *<main_layout>* the message is not ended, the framework starts to parse the the extra bytes with the *<extra_layout>*.
+The *\<main_layout\>* describes that part of the message that is always present. SAndroidE starts to parse the Beacon's message with this specific. If at the end of the bytes matched by the *\<main_layout\>* the message is not ended, the framework starts to parse the the extra bytes with the *\<extra_layout\>*.
 ---
 ### The Main layout
-The *<main_layout>* tag contains:
+The *\<main_layout\>* tag contains:
 
-* one *<parser_id>* tag that specifies the message type for the framework.
-* the ID *<matching_bytes>* used to identify the message type. It has two children: the *<position>* tag, in the usual form of *startByte-endByte*, that define where the ID can be found and the *<value>* tag that specifies the ID value.
+* one *\<parser_id\>* tag that specifies the message type for the framework.
+* the ID *\<matching_bytes\>* used to identify the message type. It has two children: the *<position>* tag, in the usual form of *startByte-endByte*, that define where the ID can be found and the *<value>* tag that specifies the ID value.
 * one *<service_uuid>* tag that defines the BLE service unique identification. It has two children: the *<position>* tag, in the usual form of *startByte-endByte*, that define where the ID can be found and the *<value>* tag that specifies the ID value.
 * one or more *<beacon_id>* that defines where is reported a ID code for the beacon. It has only one *<position>* child that defines the ID position into the message in the *startByte-endByte* form.
 * one *<power>* tag that reports the transmission strength. It has two children: one *<position>* child that defines the position into the message in the *startByte-endByte* form and an *<offset>* tag that reports the measure in dB. [TODO Controllare].
