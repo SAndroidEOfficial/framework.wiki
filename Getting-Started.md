@@ -9,7 +9,7 @@ The set up is composed by the following SAndroidE compatible/described devices:
 
 The system described allows to handle the buttons and leds attached to Arduino's GPIOs, exploiting a SAndroidE smartphone application. The logic of the application lights up the led when the button is pressed (echo application). Both the led and the button will be connected to the same Arduino, communicating with smartphone via Bluetooth communication fournished by the BLE shield.
 
-![basetta-arduino.jpg](https://bitbucket.org/repo/RkLoEr/images/1888365783-basetta-arduino.jpg)
+![basetta-arduino.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1888365783-basetta-arduino.jpg)
 
 ---
 
