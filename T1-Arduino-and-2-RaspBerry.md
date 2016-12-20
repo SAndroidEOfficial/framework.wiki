@@ -1,6 +1,6 @@
 # Introduction
 
-In this document the steps to build an app to handle an Arduino and 2 Raspberry boards using the SAndroidE framework are described.
+In this document the steps to build an Android App for smartphone or tablet to handle an Arduino and 2 Raspberry boards using the SAndroidE framework are described.
 
 The set up is composed by the following SAndroidE compatible/described devices:
 
