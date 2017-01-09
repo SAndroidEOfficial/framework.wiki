@@ -1,5 +1,7 @@
 # The SAndroidE functional Diagram
-This section aims to explain which are the bricks of the SAndroidE framework and what are their role into the game. The overall architecture is reported in the figure below. SAndroidE is a software middleware that abstract the BLE radio layer and the connected devices to the Main Activity. To understand how it works let us follow the flow of information from the Bluetooth device to the Android App.
+This section aims to explain every single brick of the SAndroidE framework and their role into the game.
+The overall architecture is reported in the figure below. SAndroidE is a middleware software that abstract the BLE radio layer and the connected devices to the Main Activity. 
+To understand how it works let us follow the flow of information from the Bluetooth device to the Android App.
 
 ![SAndroidE role](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/SAndroidE-FSchema.png)
 
