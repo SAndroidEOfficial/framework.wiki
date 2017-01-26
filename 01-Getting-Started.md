@@ -11,9 +11,6 @@ The system that will be created in this tutorial allows to handle the buttons an
 The logic of the application lights up the led when the button is pressed (echo application). Both the led and the button will be connected to the same Arduino, 
 communicating with smartphone via Bluetooth communication fournished by the BLE shield.
 
-![basetta-arduino.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1888365783-basetta-arduino.jpg)
-![lib.png](images/lib.png)
-
 ---
 
 ## Requirements
@@ -46,6 +43,8 @@ First of all, if needed, upload the 'BLEControllerSketch' fournished by RedBearL
 the the remote devices resources exploiting the description of the firmware provided by the xml files. How to describe a new device/firmware is described [here](Support a new device).
 > **NOTE 1**: The guide that you will find at this link is somewhat outdated. In particular, if you download the "RBL_nRF8001" library from the website and continue with instructions, you will get an error message. To avoid that, upload this library on Arduino by the Sketch voice of Arduino (Sketch → Include library → Manage library, then look for RBL_nRF8001 in the menù)
 AggiungiLibreria1 e AggiungiLibreria2
+![lib1.png](images/lib1.png)
+![lib2.png](images/lib2.png)
 > **NOTE 2**: Since the usage of the BT channel is exclusive, it is important to remember that the BLE controller App has to be terminated before running other Apps that require BT usage.
 
 ---
@@ -493,6 +492,15 @@ public class MainActivity extends AppCompatActivity {
 ```
 
 ---
+
+### Mount the circuit
+
+You are almost done! One of the last passages is the mounting of the circuit, as you can see in the following picture:
+
+![schema.png](images/schema.png)
+
+---
+
 ### Let's run it
 
 Finally run the application connecting the smartphone to the PC with the USB micro cable. Clicking *Run* button in Android Studio and selecting the connected smartphone the application will be deployed and run on it.
