@@ -337,7 +337,7 @@ arduinoButton.setOnGeneralIOEventListener(new BLEOnGeneralIOEventListener() {
 });
 ```
 
-Below the full *MainActivity.java* source code is reported: it is sufficient for youto capy it in Android Studio and save it!
+Below the full *MainActivity.java* source code is reported: it is sufficient for you to copy it in Android Studio and save it!
 > **NOTE**: At the line 'package com.example.my.sarduino;', you will have to insert your username, instead of 'my'.
 
 ```
