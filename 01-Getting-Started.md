@@ -50,7 +50,7 @@ the the remote devices resources exploiting the description of the firmware prov
 
 ## Enumerating resources
 
-The resources available on each device will be enumerated, giving a unique id to each one; this gives to the pointer the access at the resources by the framework.
+The resources available on each device will be enumerated; this this creates a sort of pointer to access the resources by the framework.
 
 Resources' enumeration requires to have the relative [xml description files](05-Configuration files) within the home of our smartphone internal storage. 
 It is sufficient to upload them to the smartphone to make it work.
@@ -112,7 +112,6 @@ Copy the *SAndroidE.aar* file from the [zip](http://es3.unibs.it/SAndroidE/files
 Then add the following lines into your app's *build.gradle* file and click *Sync now* (it will appear at the top-right of the window) to include the library into your project.
 
 ```
-#!java
 allprojects {
     repositories {
         jcenter()
@@ -184,8 +183,6 @@ The application logic is implemented in the MainActivity.java file.
 Both the virtual objects called by the SAndroidE library, which handle the remote resources, and the *textviews* shown on the App's User Interface are declared as global variables:
 
 ```
-#!java
-
 TextView tvButtonState;
 BLEGeneralIO arduinoButton;
 BLEGeneralIO arduinoLed;
@@ -194,7 +191,6 @@ BLEGeneralIO arduinoLed;
 In the activity's *onCreate* method the SAndroidE library is initializated by means of the BLEContext.init method. It is mandatory to insert this method before any other operations related to the SAndrodE library.
 
 ```
-#!java
 @Override
 protected void onCreate(Bundle savedInstanceState) {
 	super.onCreate(savedInstanceState);
@@ -208,11 +204,9 @@ protected void onCreate(Bundle savedInstanceState) {
 In the *onCreate* method both SAndroidE virtual Objects and textviews are initialized:
 
 ```
-#!java
 tvButtonState=(TextView) findViewById(R.id.tvButtonState);
 arduinoLed = (BLEGeneralIO) BLEContext.findViewById("arduino_rbs_general_io_5");
 arduinoButton = (BLEGeneralIO) BLEContext.findViewById("arduino_rbs_general_io_2");
-
 ```
 
 > **NOTE**: the String parameters passed to the methods, which initialize the SAndrodE Objects are the 'pointer' defined in the configuration procedure. This 'pointer' can be found in the "bleresources.xml" file.
@@ -220,8 +214,6 @@ arduinoButton = (BLEGeneralIO) BLEContext.findViewById("arduino_rbs_general_io_2
 To handle the GPIO SAndroidE library make available the BLEOnGeneralIOEventListener interface, which is passed to the SAndroidE Object by the means of the 'setOnGeneralIOEventListener' method. When the board is inited the 'onBoardInitEnded' method is triggered, thus the status of the GPIO is defined in this callback. Other methods from the BLEGeneralIO interface are overriden but left empty, because they are useful for our application.
 
 ```
-#!java
-
 arduinoLed.setOnGeneralIOEventListener(new BLEOnGeneralIOEventListener() {
 	@Override
 	public void onBoardInitEnded() {
@@ -263,13 +255,13 @@ arduinoLed.setOnGeneralIOEventListener(new BLEOnGeneralIOEventListener() {
 	}
 });
 ```
+
 and in the same way the button:
 
 * it is set as digital output
 * the button handling is perfomerd by the *onDigitalInputValueChanged* method implementation: button state is checked and the led is toggled accordingly. In order to give a feedback on the app's UI as well, the Textview change accordingly too.
 
 ```
-#!java
 arduinoButton.setOnGeneralIOEventListener(new BLEOnGeneralIOEventListener() {
 	@Override
 	public void onBoardInitEnded() {
@@ -341,9 +333,6 @@ Below the full *MainActivity.java* source code is reported: it is sufficient for
 > **NOTE**: At the line 'package com.example.my.sarduino;', you will have to insert your username, instead of 'my'.
 
 ```
-#!java
-package com.example.my.sarduino;
-
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.support.v7.app.AppCompatActivity;
@@ -487,7 +476,6 @@ public class MainActivity extends AppCompatActivity {
 
     }
 }
-
 ```
 
 ---
@@ -495,6 +483,8 @@ public class MainActivity extends AppCompatActivity {
 ### Mount the circuit
 
 You are almost done! One of the last passages is the mounting of the circuit, as you can see in the following picture:
+
+> **NOTE**: Unfortunately, we don't have the correct image for the RedBear BLE Shield, so you wont see it in the figure. Anyway, the pin are exactly the same, so it should'nt bo a problem to connect them.
 
 ![schema1.png](images/schema1.png)
 
