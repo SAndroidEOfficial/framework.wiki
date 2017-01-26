@@ -496,7 +496,7 @@ public class MainActivity extends AppCompatActivity {
 
 You are almost done! One of the last passages is the mounting of the circuit, as you can see in the following picture:
 
-![schema.png](images/schema.png)
+![schema1.png](images/schema1.png)
 
 ---
 
