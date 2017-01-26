@@ -484,7 +484,7 @@ public class MainActivity extends AppCompatActivity {
 
 You are almost done! One of the last passages is the mounting of the circuit, as you can see in the following picture:
 
-> **NOTE**: Unfortunately, we don't have the correct image for the RedBear BLE Shield, so you wont see it in the figure. Anyway, the pin are exactly the same, so it should'nt bo a problem to connect them.
+> **NOTE**: Unfortunately, we don't have the correct image for the RedBear BLE Shield, so you wont see it in the figure. Anyway, the pin are exactly the same, so it shouldn't bo a problem to connect them.
 
 ![schema1.png](images/schema1.png)
 
