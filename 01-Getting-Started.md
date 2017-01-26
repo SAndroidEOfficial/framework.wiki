@@ -40,9 +40,8 @@ communicate are uploaded into the smartphone, allowing it to establish such comm
 ## Firmware flashing
 
 First of all, if needed, upload the 'BLEControllerSketch' fournished by RedBearLab as described at http://redbearlab.com/getting-started-bleshield on Arduino. SAndroidE framework handles 
-the the remote devices resources exploiting the description of the firmware provided by the xml files. How to describe a new device/firmware is described [here](Support a new device).
+the the remote devices resources exploiting the description of the firmware provided by the .xml files. How to describe a new device/firmware is described [here](Support a new device).
 > **NOTE 1**: The guide that you will find at this link is somewhat outdated. In particular, if you download the "RBL_nRF8001" library from the website and continue with instructions, you will get an error message. To avoid that, upload this library on Arduino by the Sketch voice of Arduino (Sketch → Include library → Manage library, then look for RBL_nRF8001 in the menù)
-AggiungiLibreria1 e AggiungiLibreria2
 ![lib1.png](images/lib1.png)
 ![lib2.png](images/lib2.png)
 > **NOTE 2**: Since the usage of the BT channel is exclusive, it is important to remember that the BLE controller App has to be terminated before running other Apps that require BT usage.
