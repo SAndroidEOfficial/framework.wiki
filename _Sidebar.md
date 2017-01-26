@@ -1,6 +1,6 @@
 # SAndroidE Documentation
 1. [Home](Home)
-1. [Getting Started](01-Getting-Started)
+1. [Getting Started](00-Getting-Started)
 1. [Functional Diagram](02-Functional-Diagram)
 1. [Install SandroidE](03-Install-SAndroidE)
 1. [The Apps](04-The-Apps)
