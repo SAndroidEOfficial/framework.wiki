@@ -1,27 +1,31 @@
 # Introduction
 
-In this document the steps to build an app to handle an Arduino board using the SAndroidE framework are described.
+In this document the steps to build an App to handle an Arduino board using the SAndroidE framework are described.
 
 The set up is composed by the following SAndroidE compatible/described devices:
 
-* one *[Arduino UNO](https://www.arduino.cc/)*
-* one *[BLE Shield v2.0 or later](http://redbearlab.com/bleshield/)* from RedBearLab
+* One *[Arduino UNO](https://www.arduino.cc/)*
+* One *[BLE Shield v2.0 or later](http://redbearlab.com/bleshield/)* from RedBearLab
 
-The system described allows to handle the buttons and leds attached to Arduino's GPIOs, exploiting a SAndroidE smartphone application. The logic of the application lights up the led when the button is pressed (echo application). Both the led and the button will be connected to the same Arduino, communicating with smartphone via Bluetooth communication fournished by the BLE shield.
+The system that will be created in this tutorial allows to handle the buttons and leds attached to Arduino's GPIOs, exploiting a SAndroidE smartphone application. 
+The logic of the application lights up the led when the button is pressed (echo application). Both the led and the button will be connected to the same Arduino, 
+communicating with smartphone via Bluetooth communication fournished by the BLE shield.
 
 ![basetta-arduino.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1888365783-basetta-arduino.jpg)
+![lib.png](images/lib.png)
 
 ---
 
 ## Requirements
 
-1. one *[Arduino UNO](https://www.arduino.cc/)*
-1. one *[BLE Shield v2.0 or later](http://redbearlab.com/bleshield/)* from RedBearLab
-1. a smartphone supporting Bluetooth 4.0-4.1 (aka Bluetooth Smart)
-1. a micro USB cable to deploy application to your smartphone
+1. One *[Arduino UNO](https://www.arduino.cc/)*
+1. One *[BLE Shield v2.0 or later](http://redbearlab.com/bleshield/)* from RedBearLab
+1. A USB cable to connect Arduino to the PC
+1. A smartphone supporting Bluetooth 4.0-4.1 (aka Bluetooth Smart)
+1. A micro USB cable to deploy application to your smartphone
 1. [Android Studio](https://developer.android.com/studio/index.html)
 1. [SAndroidE zip package](http://es3.unibs.it/SAndroidE/files/framework.zip): download and exctract the zip file
-1. basic [programming knowledge of Android applications](http://developer.android.com)
+1. Basic [programming knowledge of Android applications](http://developer.android.com)
 
 ---
 
@@ -29,33 +33,45 @@ The system described allows to handle the buttons and leds attached to Arduino's
 
 Implementation consists of three steps:
 
-1. devices firmware flashing (if needed)
-1. enumerating the resources provided by external devices we want to interact with (only the first time)
-1. developing an Android app which exploits the SAndrodE framework to implement the desired application logic
+1. Devices firmware flashing (if needed); during this operation, the software necessary for the correct functioning of the involved devices (Arduino UNO and BLE Shield) is uploaded on them.
+1. Enumerating the resources provided by external devices we want to interact with (only the first time); with this operation, the files necessary to make the smartphone and the external device 
+communicate are uploaded into the smartphone, allowing it to establish such communication.
+1. Developing an Android App which exploits the SAndrodE framework to implement the desired application logic.
 
 ---
 
 ## Firmware flashing
 
-First of all, if needed, upload the 'BLEControllerSketch' fournished by RedBearLab as described at http://redbearlab.com/getting-started-bleshield to the Arduino. SAndroidE framework handles the the remote devices resources exploiting the description of the firmware provided by the xml files. How to describe a new device/firmware is described [here](Support a new device).
+First of all, if needed, upload the 'BLEControllerSketch' fournished by RedBearLab as described at http://redbearlab.com/getting-started-bleshield on Arduino. SAndroidE framework handles 
+the the remote devices resources exploiting the description of the firmware provided by the xml files. How to describe a new device/firmware is described [here](Support a new device).
+> **NOTE 1**: The guide that you will find at this link is somewhat outdated. In particular, if you download the "RBL_nRF8001" library from the website and continue with instructions, you will get an error message. To avoid that, upload this library on Arduino by the Sketch voice of Arduino (Sketch → Include library → Manage library, then look for RBL_nRF8001 in the menù)
+AggiungiLibreria1 e AggiungiLibreria2
+> **NOTE 2**: Since the usage of the BT channel is exclusive, it is important to remember that the BLE controller App has to be terminated before running other Apps that require BT usage.
 
 ---
+
 ## Enumerating resources
 
-The resources available on each device shall be enumerated, giving a unique id to each one, which gives the pointer to access at the resources by the framework.
+The resources available on each device will be enumerated, giving a unique id to each one; this gives to the pointer the access at the resources by the framework.
 
-Resources' enumeration requires to have the relative [xml description files](04-Configuration files) within the home of our smartphone internal storage.
-**VERY IMPORTANT**: withouth these files enumeration of resources and the following steps won't be possible: the BLEEmbeddedFlasher app would find the device but will not be able to handle their resources.
+Resources' enumeration requires to have the relative [xml description files](05-Configuration files) within the home of our smartphone internal storage. 
+It is sufficient to upload them to the smartphone to make it work.
+**VERY IMPORTANT**: withouth these files, the enumeration of resources and the following steps will not be possible.
 
 ![xml-files-to-device-int-storage-600px.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/845629722-xml-files-to-device-int-storage-600px.jpg)
 
-Mandatory files to include are: *devices.xml*, *bledeviceparsers.xml* and *bledataclustermodels.xml*. Example of these files can be found in the [SandroidE zip package](http://es3.unibs.it/SAndroidE/files/framework.zip).
+Mandatory files to include are: *devices.xml*, *bledeviceparsers.xml* and *bledataclustermodels.xml*. Example of these files can be found in the [SandroidE zip package](http://es3.unibs.it/SAndroidE/files/framework.zip). 
 
-Now we can start the BLEEmbeddedFlasher app to enumerate the device resources.
+After this step, it is necessary to  enumerate the device resources. This operation is achieved by means of the BLEEMbeddedFlasher App. This App basically creates a match 
+between every BLE device connected with the smartphone and a name that will be used in the Android code.
+To install the BLEEMbeddedFlasher App on your smartphone, you have to copy the relative .apk file on your smartphone (connect your smartphone to a PC and simply copy the file). You can find the
+"flasher.apk" file in the .zip Sandroide library.
+> **NOTE**: Before installing an App starting from its .apk file, you need to give your phone the possibility of installing App from Unknnown sources; if can select this option from the "Security" voice of the "Settings" menù. After that, open the Folder manager on your smartphone and simply click on the "flasher.apk" file.
 
 ![addressing-resources.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3639689576-addressing-resources.jpg)
 
-In order to pair the device with the smartphone, we need first to make it discoverable, and then following the instruction in the figures below, to connect with it (to acquire device information) and giving it a unique name. In our case Arduino is discoverable as soon as it is powered up.
+In order to pair the Arduino/BLEShield with the smartphone, you first need to make it discoverable, and then following the instruction in the figures below, to connect with it and giving it a unique name.
+In this case Arduino is discoverable as soon as it is powered up.
 
 > **NOTE**: If the devices is supported/described as previously described the BLE services and attributes will be shown after the connection with the remote device.
 
@@ -63,15 +79,18 @@ In this example the device nickname is *BLE Shield* (it defines the description 
 
 ![enumerating-arduino.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1647627460-enumerating-arduino.jpg)
 
-The configuration procedure aims to populate the bleresources.xml with the resources, the BLEEmbeddedFlasher application automatically adds them to the file. This procedure dinamically generated file, together with previously mentioned [Configuration Files](Configuration Files), are needed by the app developed for next step. In case the file already exists (reporting the information of the required devices), because the configuration procedure was previously done, there would be no need to repeat the configuration procedure.
+> **NOTE**: It is important to use the same exact name here and in the App: "arduino" (first letter lower case)
+
+The configuration procedure aims to populate the bleresources.xml with the resources; the BLEEmbeddedFlasher App automatically adds them to the file. 
+This generated file, together with previously mentioned [Configuration Files](05-Configuration files), are necessary by the App for the next steps. 
+In case the file already exists, because of a previous configuration procedure, such procedure is not needed.
+
+---
 
 ## App development
 
-First of all install [Android Studio](https://developer.android.com/studio/index.html), the official development environment to develop Android apps.
+First of all install [Android Studio](https://developer.android.com/studio/index.html), the official development environment to develop Android Apps.
 
-
-
----
 ### Creating the project
 
 Start creating a project, with an empty activity, supporting the latest Android version.
@@ -84,12 +103,11 @@ Start creating a project, with an empty activity, supporting the latest Android 
 
 ![arduino-app-dev-13.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/4159635791-arduino-app-dev-13.jpg)
 
-
 ---
+
 ### Sandroide Library inclusion
 
 Copy the *SAndroidE.aar* file from the [zip](http://es3.unibs.it/SAndroidE/files/framework.zip) to your app's **libs** folder.
-
 
 ![arduino-app-dev-2.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/2052142795-arduino-app-dev-2.jpg)
 
@@ -117,9 +135,9 @@ Your build.gradle should resemble like the one in the figure below:
 
 Now the application has access to SAndroidE library classes.
 
-
-> **NOTE**: SAndroidE is currently provided as *.aar* Android library file, instead of the common Java library format (*.jar*), to let your app automatically inherit all the permissions required by SAndroidE framework for working correctly with your devices.
-
+> **NOTE**: SAndroidE is currently provided as *.aar* Android library file, instead of the common Java library format (*.jar*), 
+to let your App automatically inherit all the permissions required by SAndroidE framework for 
+working correctly with your devices.
 
 ---
 
@@ -132,7 +150,6 @@ The application layout is created by editing the file *res/layout/activity_main.
 ![arduino-app-dev-activity-1.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1134281881-arduino-app-dev-activity-1.jpg)
 
 The simple layout shown in figure above may be obtained by switching from *Design* to *Text* tab in Android Studio IDE and entering the following *XML* code:
-
 
 ```
 #!xml
@@ -158,13 +175,15 @@ The simple layout shown in figure above may be obtained by switching from *Desig
 </RelativeLayout>
 ```
 
+> **NOTE**: If you simply copy the text, the "-" (short minus) can be switched into "—" (long minus). Be careful, this could generate an error!
+
 ---
 
 ### App's logic
 
 The application logic is implemented in the MainActivity.java file.
 
-Both the virtual objects called by the SAndroidE library, which hadle the remote resources, and the *textviews* shown on the app's User Interface are declared as global variable:
+Both the virtual objects called by the SAndroidE library, which handle the remote resources, and the *textviews* shown on the App's User Interface are declared as global variables:
 
 ```
 #!java
@@ -174,8 +193,7 @@ BLEGeneralIO arduinoButton;
 BLEGeneralIO arduinoLed;
 ```
 
-In the activity's *onCreate* method the SAndroidE library is initializated by the means of the BLEContext.init method. It is mandatory to insert this method before any other operations related to the SAndrodE library.
-
+In the activity's *onCreate* method the SAndroidE library is initializated by means of the BLEContext.init method. It is mandatory to insert this method before any other operations related to the SAndrodE library.
 
 ```
 #!java
@@ -189,8 +207,7 @@ protected void onCreate(Bundle savedInstanceState) {
 	...
 ```
 
-In *onCreate* method both SAndroidE virtual Objects and textviews are initialized:
-
+In the *onCreate* method both SAndroidE virtual Objects and textviews are initialized:
 
 ```
 #!java
@@ -200,7 +217,7 @@ arduinoButton = (BLEGeneralIO) BLEContext.findViewById("arduino_rbs_general_io_2
 
 ```
 
-> **NOTE**: the String parameters passed to the methods, which initialize the SAndrodE Objects are the 'pointer' defined in the configuration procedure. This 'pointer' can be found in the bleresources.xml file. In the current release of the library (version 0.1) this file is stored in the private memory of the 'BLEEmbeddedFlasher' application, thus in order to work correctly the library needs the application to be installed. The parameters can be checked by the 'BLEEMbeddedFlasher' app. In the next releases this limitation will be eliminated.
+> **NOTE**: the String parameters passed to the methods, which initialize the SAndrodE Objects are the 'pointer' defined in the configuration procedure. This 'pointer' can be found in the "bleresources.xml" file.
 
 To handle the GPIO SAndroidE library make available the BLEOnGeneralIOEventListener interface, which is passed to the SAndroidE Object by the means of the 'setOnGeneralIOEventListener' method. When the board is inited the 'onBoardInitEnded' method is triggered, thus the status of the GPIO is defined in this callback. Other methods from the BLEGeneralIO interface are overriden but left empty, because they are useful for our application.
 
@@ -252,7 +269,6 @@ and in the same way the button:
 
 * it is set as digital output
 * the button handling is perfomerd by the *onDigitalInputValueChanged* method implementation: button state is checked and the led is toggled accordingly. In order to give a feedback on the app's UI as well, the Textview change accordingly too.
-
 
 ```
 #!java
@@ -323,8 +339,8 @@ arduinoButton.setOnGeneralIOEventListener(new BLEOnGeneralIOEventListener() {
 });
 ```
 
-Below the full *MainActivity.java* source code is reported:
-
+Below the full *MainActivity.java* source code is reported: it is sufficient for youto capy it in Android Studio and save it!
+> **NOTE**: At the line 'package com.example.my.sarduino;', you will have to insert your username, instead of 'my'.
 
 ```
 #!java
@@ -480,6 +496,7 @@ public class MainActivity extends AppCompatActivity {
 ### Let's run it
 
 Finally run the application connecting the smartphone to the PC with the USB micro cable. Clicking *Run* button in Android Studio and selecting the connected smartphone the application will be deployed and run on it.
+> **NOTE**: If you are not familiar with this procedure, you can find everything you need to know at this [link](https://developer.android.com/training/basics/firstapp/running-app.html).
 
 In this example, pressing/realeasing the remote button toggles the led state on/off.
 
