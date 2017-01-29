@@ -12,19 +12,15 @@ Let's start with the classic BLE devices.
 ## The SAndroidE BLEDevice
 The Bluetooth layer (at the bottom of the schematic) directly handles the wireless communication with the remote device (e.g. device discovery and connection). The bluetooth features of the smartphone are used by the BLEDevice which handle the communication with a single remote device. The data and information retrieved from the Bluetooth communication are sent to the DeviceControl as Sevices and Characteristics (following standard structure of BLE communication).
 
-## The Services and Characteristics abstraction
-
 ## The DeviceControl
 The deviceControl is configured following the description reported on the xml files to handle the features and way-of-using of the related remote device, which typically are different for each kind of device. The initialization and configuration of the remote device is delegated to the deviceControl. The deviceControl are handled by the DevicesManager which is responsible for the creation and connection of the DeviceControl and the related BLEItem. The DevicesManager is called by the BLEItem for connecting with the remote device.
 The DevicesManager exploits the functions granted by the BLEContext in order to perform the operations for hanlding the resources of the smart device. 
-## The DeviceManager
 
 ## The BLEContext
 The BLEContext is the "interface" between the Android Context and the SAndroidE framework. Once the DeviceControl is created (and connected with the remote device through the BLEDevice) the BLEItem are directly connected to the related DeviceControl. 
 
 ## The BLE Items
-The BleItems are the Objects used by the developer in order to easilu retrieve data from the remote sensors or handle the remote actuators to the MainActivity.
-
+The BleItems are the Objects used by the developer in order to easilu retrieve data from the remote sensors or handle the remote actuators to the MainActivity.  
 
 The Beacon section is structured in a different way. 
 ## AltBeacon in SAndroidE
@@ -35,5 +31,4 @@ Exploiting the resources made available by the BLEContext the BLEBeaconManger ga
 
 ## The BLEBeaconClusters
 Finally the many BLERegions are gathered in BLEBeaconClusters in order to allow listening the messages of different kind of beacons by a single Object. The three beacon Objects (BleBEacon, BLERegion and BLEBEaconCluster) are sent to the MainActivity through the callbacks defined by the SandroidE framework.
-## The BLEBeaconRegions
-## The BLEBeacon abstraction
+
