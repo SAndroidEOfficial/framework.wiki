@@ -42,8 +42,8 @@ communicate are uploaded into the smartphone, allowing it to establish such comm
 First of all, if needed, upload the 'BLEControllerSketch' fournished by RedBearLab as described at http://redbearlab.com/getting-started-bleshield on Arduino. SAndroidE framework handles 
 the the remote devices resources exploiting the description of the firmware provided by the .xml files. How to describe a new device/firmware is described [here](Support a new device).
 > **NOTE 1**: The guide that you will find at this link is somewhat outdated. In particular, if you download the "RBL_nRF8001" library from the website and continue with instructions, you will get an error message. To avoid that, upload this library on Arduino by the Sketch voice of Arduino (Sketch → Include library → Manage library, then look for RBL_nRF8001 in the menù)
-![lib1.png](images/lib1.png)
-![lib2.png](images/lib2.png)
+![lib1.png](images/Tutorial1/lib1.png)
+![lib2.png](images/Tutorial1/lib2.png)
 > **NOTE 2**: Since the usage of the BT channel is exclusive, it is important to remember that the BLE controller App has to be terminated before running other Apps that require BT usage.
 
 ---
@@ -65,6 +65,8 @@ between every BLE device connected with the smartphone and a name that will be u
 To install the BLEEMbeddedFlasher App on your smartphone, you have to copy the relative .apk file on your smartphone (connect your smartphone to a PC and simply copy the file). You can find the
 "flasher.apk" file in the .zip Sandroide library.
 > **NOTE**: Before installing an App starting from its .apk file, you need to give your phone the possibility of installing App from Unknnown sources; if can select this option from the "Security" voice of the "Settings" menù. After that, open the Folder manager on your smartphone and simply click on the "flasher.apk" file.
+
+Now start the BLEEmbeddedFlasher app to enumerate the device resources.
 
 ![addressing-resources.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3639689576-addressing-resources.jpg)
 
@@ -93,11 +95,17 @@ First of all install [Android Studio](https://developer.android.com/studio/index
 
 Start creating a project, with an empty activity, supporting the latest Android version.
 
-![arduino-app-dev-1.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/2289576867-arduino-app-dev-1.jpg)
+![sarduinorasp.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/2614958696-sarduinorasp.jpg)
+
+Choose the latest Android API available:
 
 ![arduino-app-dev-11.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3181259966-arduino-app-dev-11.jpg)
 
+Select to create an empty activity which would be filled with our app's layout:
+
 ![arduino-app-dev-12.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1448415725-arduino-app-dev-12.jpg)
+
+Take the default suggested *MainActivity.java* as name for our home activity:
 
 ![arduino-app-dev-13.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/4159635791-arduino-app-dev-13.jpg)
 
@@ -149,7 +157,6 @@ The application layout is created by editing the file *res/layout/activity_main.
 The simple layout shown in figure above may be obtained by switching from *Design* to *Text* tab in Android Studio IDE and entering the following *XML* code:
 
 ```
-#!xml
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -197,7 +204,6 @@ protected void onCreate(Bundle savedInstanceState) {
 	setContentView(R.layout.activity_main);
 
 	BLEContext.initBLE(this);
-
 	...
 ```
 
@@ -486,7 +492,7 @@ You are almost done! One of the last passages is the mounting of the circuit, as
 
 > **NOTE**: Unfortunately, we don't have the correct image for the RedBear BLE Shield, so you wont see it in the figure. Anyway, the pin are exactly the same, so it shouldn't be a problem to connect them.
 
-![schema1.png](images/schema1.png)
+![schema1.png](images/Tutorial1/schema1.png)
 
 ---
 
@@ -498,6 +504,5 @@ Finally run the application connecting the smartphone to the PC with the USB mic
 In this example, pressing/realeasing the remote button toggles the led state on/off.
 
 ![arduino-run.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/2915475639-arduino-run.jpg)
-
 
 > **NOTE**: If devices do not connect at startup, please shutdown all Bluetooth applications already running, like the *BleembeddedFlasher* app or previously launched versions of our app.
