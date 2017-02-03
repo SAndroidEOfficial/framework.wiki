@@ -706,7 +706,7 @@ You are almost done! One of the last passages is the mounting of the circuit, as
 
 > **NOTE**: Unfortunately, we don't have the correct image for the RedBear BLE Shield, so you wont see it in the figure. Anyway, the pin are exactly the same, so it shouldn't be a problem to connect them.
 
-![Schema2.png](images/Tutorial2/schema2.png)
+![Schema2.png](images/Tutorial2/Schema2.png)
 
 ---
 
