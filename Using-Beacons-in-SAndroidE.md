@@ -1,3 +1,6 @@
+*NOTE: This tutorial should be tested and confirmed with [Beta 0.4 version here](https://github.com/SAndroidEOfficial/framework/releases/tag/v0.4-beta-gio). When tutorial will be fixed and Beta 0.4 confirmed to be ok, the changes from branch **gio** should be merged to **master** branch. Then a new release should be named *v0.4-beta* @ master branch should be created. The old tag **v0.4-beta-gio** may then be removed*
+
+
 SAndroidE supports the use of [BLE Beacons](https://en.wikipedia.org/wiki/Bluetooth_low_energy_beacon) leveraging on the management layer provided by the famous [AltBeacon library](http://altbeacon.org). Currently SAndroidE is compatible with [Estimote](http://estimote.com/) and [Gimbal](http://gimbal.com/) beacons, but it may also detect any beacon transmitting one or more of the following message formats:
 
 * [Eddystone](https://developers.google.com/beacons/eddystone) messages: Eddystone-UID, Eddystone-URL and Eddystone-TLM
