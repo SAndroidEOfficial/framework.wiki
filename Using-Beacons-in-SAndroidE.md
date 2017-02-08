@@ -161,10 +161,3 @@ As you can see from the code above:
 * we monitor the *sky* tag, that is, each time a beacon message with tag *sky* enters or leaves the bluetooth range  of the smartphone, the appropriates callbacks are executed.
 
 * we range for the *near* tag, that is each time a beacon message tagged with *near* is received by the smartphone,  the callback defined is executed. It is worth to note the *new BeaconMsgNearable(b).parse();* line, which is able to convert a message into the most appropriate Java class
-
-
-Start your project in Android Studio
-2. Add the SAndroidE library
-3. Build your application logic
-
-In this tutorial we will learn how to configure the beacon application for SAndroidE (points 2, 3) and to develope your own beacon App powered by SAndroidE (point 6).
