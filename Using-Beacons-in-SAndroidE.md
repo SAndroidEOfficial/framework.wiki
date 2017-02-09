@@ -174,6 +174,8 @@ The *BeaconTagActivity* User Interface offers two tabs: *Beacons Nearby* and *Ta
 
 The *Beacons Nearby* tab gives you a list of the real time messages received from beacons nearby the smarthpone. Each message identifies a beacon, but a beacon can be configured with vendor-provided dedicated apps, to transmit more than one message at a time, also with different time intervals. 
 
+![Beacons Nearby tab](images/TutorialBeacons/beacons-nearby.jpg)
+
 For each message these attributes are displayed:
 
 * a message identifier (which does not change for subsequent messages)
@@ -186,4 +188,9 @@ By clicking on the button related to one of the beacons nearby, it is possible t
 
 From the *Tags* tab instead, you can review the list of your currently defined existing tags and drop them if you don't need them anymore, by clicking the button next to them.
 
+** insert here message of tags tab
+
 From the activity's menu you can choose to save the current tag configuration to your app's sharedpreferences. In this way your app will *rembember* the tag configuration after a restart.
+
+
+** insert here message of save menu
