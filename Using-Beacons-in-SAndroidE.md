@@ -13,14 +13,14 @@ Depending on its type, a beacon device can be usually configured to transmit one
 
 To use beacons in your application you should essentially perform two steps:
 
-* to tag each individual beacon, or better to say *beacon message* with a name of your choice
+* to tag each individual beacon, or better to say *beacon message*, with a name of your choice
 * to instruct your app to perform some action when that tag is found near the smartphone.
 
 # Using beacons in your application
 
 To detect a Beacon in your SAndroidE application you should:
 
-1. Add a new activity inside of the *application* tag of your *AndroidManifest.xml* file. This activity named *BeaconTagActivity* is included within the SAndroidE library and it allows to detect beacons and assign them a tag. Tags may then be used by your application to easily define actions when they come in range.
+1. Add a new activity inside of the *application* tag of your *AndroidManifest.xml* file. This activity named *BeaconTagActivity* is included within the SAndroidE library and it allows to detect beacons and assign them a tag. Tags may then be used within your application to easily define actions when one of their assigned beacons come in range.
 
 ```
         <activity android:name="eu.angel.bleembedded.lib.beacon.ui.BeaconTagActivity"
