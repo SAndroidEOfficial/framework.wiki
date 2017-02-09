@@ -6,10 +6,10 @@ SAndroidE supports the use of [BLE Beacons](https://en.wikipedia.org/wiki/Blueto
 * [Eddystone](https://developers.google.com/beacons/eddystone) messages: Eddystone-UID, Eddystone-URL and Eddystone-TLM
 * [IBeacon](https://developer.apple.com/ibeacon/)
 * [Gimbal](https://www.quora.com/What-is-the-difference-between-Gimbal-and-iBeacon): even if most of this message is encrypted, SAndroidE is still able to distinguish between different devices
-* [Nearable Format](http://developer.estimote.com/nearables/build-a-nearables-app/): message format parsing has been taken from [here](https://github.com/sandeepmistry/node-bleacon/blob/master/estimote-sticker/estimote-sticker.js#L53)
+* [Nearable Format](http://developer.estimote.com/nearables/build-a-nearables-app/): parsing functions has been implemented by debugging the [Estimote SDK](https://github.com/Estimote/Android-SDK/tree/master/EstimoteSDK) with Android Studio and accessing its decompiled java classes
 * [AltBeacon](http://altbeacon.org/) specification
 
-Depending on the type of beacon device, it can be usually configured to transmit one or more of the above messages, using the vendor-provided dedicated app.
+Depending on its type, a beacon device can be usually configured to transmit one or more of the above messages, using a vendor-provided dedicated app.
 
 To use beacons in your application you should essentially perform two steps:
 
