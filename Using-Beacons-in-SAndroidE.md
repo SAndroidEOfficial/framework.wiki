@@ -209,3 +209,10 @@ When you finished tagging your beacon, your app will now be able to detect beaco
 
 ![App after tags assignments](images/TutorialBeacons/beacons-app-after-tag.jpg)
 
+
+## Full source code
+
+You may find the full source of this example activity within our [test apps examples](https://github.com/SAndroidEOfficial/framework/blob/gio/app/src/main/java/it/unibs/sandroide/test/MainActivityBeacon.java)
+
+> TODO: change the url from branch *gio* to branch *master* after the *master* is merged
+
