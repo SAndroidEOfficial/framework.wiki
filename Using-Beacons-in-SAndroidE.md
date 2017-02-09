@@ -20,7 +20,7 @@ To use beacons in your application you should essentially perform two steps:
 
 To detect a Beacon in your SAndroidE application you should:
 
-1. Add a new activity inside of the *application* tag of your *AndroidManifest.xml* file. This activity named *BeaconTagActivity* is included within the SAndroidE library and it allows to detect beacons and assign them a tag, in order to easily define actions when they come in range.
+1. Add a new activity inside of the *application* tag of your *AndroidManifest.xml* file. This activity named *BeaconTagActivity* is included within the SAndroidE library and it allows to detect beacons and assign them a tag. Tags may then be used by your application to easily define actions when they come in range.
 
 ```
         <activity android:name="eu.angel.bleembedded.lib.beacon.ui.BeaconTagActivity"
