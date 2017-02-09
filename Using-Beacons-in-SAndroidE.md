@@ -166,7 +166,13 @@ As you can see from the code above:
 * we range for the *near* tag, that is each time a beacon message tagged with *near* is received by the smartphone,  the callback defined is executed. It is worth to note the *new BeaconMsgNearable(b).parse();* line, which is able to convert a message into the most appropriate Java class
 
 
-## Tagging beacons
+## Starting your application
+
+When you run your application for the first time, no tags have been yet assigned to beacons. 
+
+![App starts with no tags assigned](images/TutorialBeacons/beacons-app-before-tags.jpg)
+
+### Tagging beacons
 
 To tag our beacons it is sufficient to run our app, and click on the appropriate button, dedicated to start the *BeaconTagActivity*.
 
@@ -196,3 +202,10 @@ From the activity's menu you can choose to save the current tag configuration to
 
 
 ![Save current tags configuration](images/TutorialBeacons/beacons-save-config.jpg)
+
+### Back to your app
+
+When you finished tagging your beacon, your app will now be able to detect beacons as expected.
+
+![App after tags assignments](images/TutorialBeacons/beacons-app-after-tags.jpg)
+
