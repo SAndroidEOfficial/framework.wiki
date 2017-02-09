@@ -28,9 +28,9 @@ To detect a Beacon in your SAndroidE application you should:
         </activity>
 ```
 
-2. In your main activity, create a button, a new menu item or whatever you want, to start the *BeaconTagActivity* from your app:
+2. In one of your activities you should create a button, a menu item or whatever you want, to start the *BeaconTagActivity* from your app:
 
-Put this in your *MainActivity.java* file
+* Just as example, we create the following button listener function within the *MainActivity.java* file
 
 ```
     public void startTagConfiguration(View v) {
@@ -38,7 +38,7 @@ Put this in your *MainActivity.java* file
     }
 ```
 
-and this in your xml activity layout file:
+* and then invoke the above function, from a button defined in our activity's xml layout file:
 
 ```
         <Button
@@ -49,10 +49,10 @@ and this in your xml activity layout file:
 ```
 
 
-3. Then in your *MainActivity.java* file:
+3. Then in our *MainActivity.java* file:
 
-3.1. let your activity extend from *SandroideBaseActivity*
-3.2. implements the *BeaconConsumer* interface
+3.1. we let our activity extend from *SandroideBaseActivity*
+3.2. we implement the *BeaconConsumer* interface
 3.3. and define a *BeaconManager* class variable 
 
 ```
@@ -61,9 +61,9 @@ public class MainActivityBeacon extends SandroideBaseActivity implements BeaconC
     private BeaconManager beaconManager;
 ```
 
-3.4. in the *OnCreate*'s method initialize the beacon manager
+3.4. in the *OnCreate*'s method, we initialize the beacon manager
 3.5. load the current tags configuration from the application shared preferences
-3.6. and initialize the parsers for tags you intend to use for your beacons
+3.6. and then initialize the parsers for the beacon tags we intend to use in our application
 
 ```
     @Override
@@ -85,7 +85,10 @@ public class MainActivityBeacon extends SandroideBaseActivity implements BeaconC
     }
 ```
 
-4. Bind and unbind the beacon manager in *OnResume* and *OnPause* methods:
+4. The binding and unbinding of the beacon manager should be done within the *OnResume* and *OnPause* methods:
+
+> NOTE: We don't call the *bind/unbind* methods in *onCreate* and *onDestroy* methods, otherwise this may conflict with the *BeaconTagActivity*, or with other custom activities you may define.
+
 
 ```
     @Override
@@ -101,7 +104,7 @@ public class MainActivityBeacon extends SandroideBaseActivity implements BeaconC
     }
 ```
 
-5. Implement the *OnBeaconServiceConnect* by defining how to react when beacons are detected. You can detect and interact with beacons in two different ways:
+5. We implement the *OnBeaconServiceConnect* by defining how to react when tags are detected. You can detect and interact with beacons in two different ways:
 
 * **Monitoring**: actions triggered on entering/exiting region's range;
 * **Ranging**: actions triggered based on proximity to a beacon;
@@ -161,3 +164,25 @@ As you can see from the code above:
 * we monitor the *sky* tag, that is, each time a beacon message with tag *sky* enters or leaves the bluetooth range  of the smartphone, the appropriates callbacks are executed.
 
 * we range for the *near* tag, that is each time a beacon message tagged with *near* is received by the smartphone,  the callback defined is executed. It is worth to note the *new BeaconMsgNearable(b).parse();* line, which is able to convert a message into the most appropriate Java class
+
+
+## Tagging beacons
+
+To tag our beacons it is sufficient to run our app, and click on the appropriate button, dedicated to start the *BeaconTagActivity*.
+
+The *BeaconTagActivity* User Interface offers two tabs: *Beacons Nearby* and *Tags* . 
+
+The *Beacons Nearby* tab gives you a list of the real time messages received from beacons nearby the smarthpone. Each message identifies a beacon, but a beacon can be configured with vendor-provided dedicated apps, to transmit more than one message at a time, also with different time intervals. 
+
+For each message these attributes are displayed:
+
+* a message identifier (which does not change for subsequent messages)
+* a message type (which is also the name of the related java class used for its parsing)
+* a distance from smartphone indication (note this is only an indicator in Beta 0.4 release, so should not be considered reliable for production uses)
+* the time since last message arrival: if a message is not received for more than 30 seconds, than it is removed from the list
+* a button to add, edit or remove a tag from this message, with a label displaying the number of tags currently assigned to this message.
+
+By clicking on the button related to one of the beacons nearby, it is possible to define a list of comma-separated tags. The textbox provides you with an Autocomplete feature, so if you don't exactly rembember a previously assigned tag name, then the UI will help you, by displaying all the tags already assigned, beginning with your input. From the same textbox you can also remove one or all the existing tags assigned to the beacon.
+
+Fr
+
