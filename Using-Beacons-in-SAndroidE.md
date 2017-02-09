@@ -186,11 +186,13 @@ For each message these attributes are displayed:
 
 By clicking on the button related to one of the beacons nearby, it is possible to define a list of comma-separated tags. The textbox provides you with an Autocomplete feature, so if you don't exactly rembember a previously assigned tag name, then the UI will help you, by displaying all the tags already assigned, beginning with your input. From the same textbox you can also remove one or all the existing tags assigned to the beacon.
 
+![Add, Edit or Remove a tag for a beacon message](images/TutorialBeacons/beacons-add-tags.jpg)
+
 From the *Tags* tab instead, you can review the list of your currently defined existing tags and drop them if you don't need them anymore, by clicking the button next to them.
 
-** insert here message of tags tab
+![Tags tab](images/TutorialBeacons/beacons-tags.jpg)
 
 From the activity's menu you can choose to save the current tag configuration to your app's sharedpreferences. In this way your app will *rembember* the tag configuration after a restart.
 
 
-** insert here message of save menu
+![Save current tags configuration](images/TutorialBeacons/beacons-save-config.jpg)
