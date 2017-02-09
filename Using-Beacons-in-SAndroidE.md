@@ -170,7 +170,7 @@ As you can see from the code above:
 
 When you run your application for the first time, no tags have been yet assigned to beacons. 
 
-![App starts with no tags assigned](images/TutorialBeacons/beacons-app-before-tags.jpg)
+![App starts with no tags assigned](images/TutorialBeacons/beacons-app-before-tag.jpg)
 
 ### Tagging beacons
 
@@ -207,5 +207,5 @@ From the activity's menu you can choose to save the current tag configuration to
 
 When you finished tagging your beacon, your app will now be able to detect beacons as expected.
 
-![App after tags assignments](images/TutorialBeacons/beacons-app-after-tags.jpg)
+![App after tags assignments](images/TutorialBeacons/beacons-app-after-tag.jpg)
 
