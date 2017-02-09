@@ -18,6 +18,10 @@ To use beacons in your application you should essentially perform two steps:
 
 # Using beacons in your application
 
+> NOTE: You may find the full source of the example activity used in this tutorial within our [test apps examples](https://github.com/SAndroidEOfficial/framework/blob/gio/app/src/main/java/it/unibs/sandroide/test/MainActivityBeacon.java)
+
+> TODO: change the url from branch *gio* to branch *master* after the *master* is merged
+
 To detect a Beacon in your SAndroidE application you should:
 
 1. Add a new activity inside of the *application* tag of your *AndroidManifest.xml* file. This activity named *BeaconTagActivity* is included within the SAndroidE library and it allows to detect beacons and assign them a tag. Tags may then be used within your application to easily define actions when one of their assigned beacons come in range.
@@ -209,10 +213,4 @@ When you finished tagging your beacon, your app will now be able to detect beaco
 
 ![App after tags assignments](images/TutorialBeacons/beacons-app-after-tag.jpg)
 
-
-## Full source code
-
-You may find the full source of this example activity within our [test apps examples](https://github.com/SAndroidEOfficial/framework/blob/gio/app/src/main/java/it/unibs/sandroide/test/MainActivityBeacon.java)
-
-> TODO: change the url from branch *gio* to branch *master* after the *master* is merged
 
