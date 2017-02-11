@@ -18,5 +18,5 @@
 1. [T4 Sensing Temperature](T4-Sensing-Temperature)
 
 # To review with Beta 0.4
-1. [Using Flic Buttons](https://github.com/SAndroidEOfficial/framework/wiki/Using-Flic-Buttons-with-SAndroidE)
 1. [New Beacon 0.4 Tutorial](https://github.com/SAndroidEOfficial/framework/wiki/Using-Beacons-in-SAndroidE)
+1. [Using Flic Buttons](https://github.com/SAndroidEOfficial/framework/wiki/Using-Flic-Buttons-with-SAndroidE)
