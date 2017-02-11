@@ -182,7 +182,7 @@ To tag our beacons it is sufficient to run our app, and click on the appropriate
 
 The *BeaconTagActivity* User Interface offers two tabs: *Beacons Nearby* and *Tags* . 
 
-The *Beacons Nearby* tab gives you a list of the real time messages received from beacons nearby the smarthpone. Each message identifies a beacon, but a beacon can be configured with vendor-provided dedicated apps, to transmit more than one message at a time, also with different time intervals. 
+The *Beacons Nearby* tab gives you a list of the real time messages received from beacons near the smarthpone. Each message identifies a beacon, but a beacon can be configured with vendor-provided dedicated apps, to transmit more than one message at a time, also with different time intervals. 
 
 ![Beacons Nearby tab](images/TutorialBeacons/beacons-nearby.jpg)
 
