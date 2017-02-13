@@ -95,7 +95,7 @@ public class MainActivityBeacon extends SandroideBaseActivity implements BeaconC
     }
 ```
 
-4. The binding and unbinding of the beacon manager should be done within the *OnResume* and *OnPause* methods:
+4.The binding and unbinding of the beacon manager should be done within the *OnResume* and *OnPause* methods:
 
 > NOTE: We don't call the *bind/unbind* methods in *onCreate* and *onDestroy* methods, otherwise this may conflict with the *BeaconTagActivity*, or with other custom activities you may define.
 
@@ -114,7 +114,7 @@ public class MainActivityBeacon extends SandroideBaseActivity implements BeaconC
     }
 ```
 
-5. We implement the *OnBeaconServiceConnect* by defining how to react when tags are detected. You can detect and interact with beacons in two different ways:
+5.We implement the *OnBeaconServiceConnect* by defining how to react when tags are detected. You can detect and interact with beacons in two different ways:
 
 * **Monitoring**: actions triggered on entering/exiting region's range;
 * **Ranging**: actions triggered based on proximity to a beacon;
