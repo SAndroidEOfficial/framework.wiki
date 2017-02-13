@@ -1,4 +1,4 @@
-*NOTE: This tutorial should be tested and confirmed with [Beta 0.4 version here](https://github.com/SAndroidEOfficial/framework/releases/tag/v0.4-beta-gio). When tutorial will be fixed and Beta 0.4 confirmed to be ok, the changes from branch **gio** should be merged to **master** branch. Then a new release named *v0.4-beta* @ master branch should be created and the old tag **v0.4-beta-gio** may then be removed*
+> NOTE: This tutorial should be tested and confirmed with [Beta 0.4 version here](https://github.com/SAndroidEOfficial/framework/releases/tag/v0.4-beta-gio). When tutorial will be fixed and Beta 0.4 confirmed to be ok, the changes from branch *gio* should be merged to *master* branch. Then a new release named *v0.4-beta* @ master branch should be created and the old tag *v0.4-beta-gio* may then be removed
 
 
 SAndroidE supports the use of [BLE Beacons](https://en.wikipedia.org/wiki/Bluetooth_low_energy_beacon) leveraging on the management layer provided by the famous [AltBeacon library](http://altbeacon.org). Currently SAndroidE is compatible with [Estimote](http://estimote.com/) and [Gimbal](http://gimbal.com/) beacons, but it may also detect any beacon transmitting one or more of the following message formats:
@@ -18,12 +18,16 @@ To use beacons in your application you should essentially perform two steps:
 
 # Using beacons in your application
 
+> NOTE: You may find the full source of the example activity used in this tutorial within our [test apps examples](https://github.com/SAndroidEOfficial/framework/blob/gio/app/src/main/java/it/unibs/sandroide/test/MainActivityBeacon.java)
+
+> TODO: change the url from branch *gio* to branch *master* after the *master* is merged
+
 To detect a Beacon in your SAndroidE application you should:
 
 1. Add a new activity inside of the *application* tag of your *AndroidManifest.xml* file. This activity named *BeaconTagActivity* is included within the SAndroidE library and it allows to detect beacons and assign them a tag. Tags may then be used within your application to easily define actions when one of their assigned beacons come in range.
 
 ```
-        <activity android:name="eu.angel.bleembedded.lib.beacon.ui.BeaconTagActivity"
+        <activity android:name="it.unibs.sandroide.lib.beacon.ui.BeaconTagActivity"
             android:label="Beacon Tagging">
         </activity>
 ```
@@ -166,13 +170,19 @@ As you can see from the code above:
 * we range for the *near* tag, that is each time a beacon message tagged with *near* is received by the smartphone,  the callback defined is executed. It is worth to note the *new BeaconMsgNearable(b).parse();* line, which is able to convert a message into the most appropriate Java class
 
 
-## Tagging beacons
+## Starting your application
+
+When you run your application for the first time, no tags have been yet assigned to beacons. 
+
+![App starts with no tags assigned](images/TutorialBeacons/beacons-app-before-tag.jpg)
+
+### Tagging beacons
 
 To tag our beacons it is sufficient to run our app, and click on the appropriate button, dedicated to start the *BeaconTagActivity*.
 
 The *BeaconTagActivity* User Interface offers two tabs: *Beacons Nearby* and *Tags* . 
 
-The *Beacons Nearby* tab gives you a list of the real time messages received from beacons nearby the smarthpone. Each message identifies a beacon, but a beacon can be configured with vendor-provided dedicated apps, to transmit more than one message at a time, also with different time intervals. 
+The *Beacons Nearby* tab gives you a list of the real time messages received from beacons near the smarthpone. Each message identifies a beacon, but a beacon can be configured with vendor-provided dedicated apps, to transmit more than one message at a time, also with different time intervals. 
 
 ![Beacons Nearby tab](images/TutorialBeacons/beacons-nearby.jpg)
 
@@ -196,3 +206,11 @@ From the activity's menu you can choose to save the current tag configuration to
 
 
 ![Save current tags configuration](images/TutorialBeacons/beacons-save-config.jpg)
+
+### Back to your app
+
+When you finished tagging your beacon, your app will now be able to detect beacons as expected.
+
+![App after tags assignments](images/TutorialBeacons/beacons-app-after-tag.jpg)
+
+
