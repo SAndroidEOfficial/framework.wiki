@@ -53,7 +53,7 @@ To detect a Beacon in your SAndroidE application you should:
 ```
 
 
-3. Then in our *MainActivity.java* file:
+3.Then in our *MainActivity.java* file:
 
 3.1. we let our activity extend from *SandroideBaseActivity*
 
