@@ -56,8 +56,11 @@ To detect a Beacon in your SAndroidE application you should:
 3. Then in our *MainActivity.java* file:
 
 3.1. we let our activity extend from *SandroideBaseActivity*
+
 3.2. we implement the *BeaconConsumer* interface
+
 3.3. and define a *BeaconManager* class variable 
+
 
 ```
 public class MainActivityBeacon extends SandroideBaseActivity implements BeaconConsumer {
@@ -66,8 +69,11 @@ public class MainActivityBeacon extends SandroideBaseActivity implements BeaconC
 ```
 
 3.4. in the *OnCreate*'s method, we initialize the beacon manager
+
 3.5. load the current tags configuration from the application shared preferences
+
 3.6. and then initialize the parsers for the beacon tags we intend to use in our application
+
 
 ```
     @Override
