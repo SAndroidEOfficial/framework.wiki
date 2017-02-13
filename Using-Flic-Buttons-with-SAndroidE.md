@@ -34,7 +34,7 @@ As you can see 2 resources of type ble_button are created, named  *white_flicbut
 Using a Flic button is exactly as using any other type of button in SAndroidE.
 
 
-1. First we define them within our activity class
+1.First we define them within our activity class
 
 ```
 public class MainActivityFlic extends SandroideBaseActivity {
@@ -45,7 +45,7 @@ public class MainActivityFlic extends SandroideBaseActivity {
 
 ```
 
-2. Then in the OnCreate's method, we bound the listener to the buttons objects
+2.Then in the OnCreate's method, we bound the listener to the buttons objects
 
 
 ```
