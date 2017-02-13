@@ -31,3 +31,62 @@ As you can see 2 resources of type ble_button are created, named  *white_flicbut
 
 ## Using Flic buttons within our SAndroidE app
 
+Using a Flic button is exactly as using any other type of button in SAndroidE.
+
+
+1. First we define them within our activity class
+
+```
+public class MainActivityFlic extends SandroideBaseActivity {
+    private static final String TAG = "MainActivityFlic";
+
+    BLEButton mButton1;
+    BLEButton mButton2;
+
+```
+
+2. Then in the OnCreate's method, we bound the listener to the buttons objects
+
+
+```
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_flic);
+
+        mButton2 = (BLEButton) BLEContext.findViewById("cyan_flicbutton");
+        if (mButton2 != null) {
+            mButton2.setOnClickListener(new BLEOnClickListener() {
+                @Override
+                public void onClick(BLEItem bleItem) {
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            TextView tv = (TextView) findViewById(R.id.textView);
+                            tv.setText("clickedddddd cyan");
+                        }
+                    });
+                }
+            });
+        }
+
+        mButton1 = (BLEButton) BLEContext.findViewById("white_flicbutton");
+        if (mButton1 != null) {
+            mButton1.setOnClickListener(new BLEOnClickListener() {
+                @Override
+                public void onClick(BLEItem bleItem) {
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            TextView tv = (TextView) findViewById(R.id.textView);
+                            tv.setText("clickedddddd white");
+                        }
+                    });
+                }
+            });
+        }
+    }
+
+```
+
+As you can see using Flic Buttons is really easy. You can find the full source code within our [examples](https://github.com/SAndroidEOfficial/framework/blob/gio/app/src/main/java/it/unibs/sandroide/test/)
