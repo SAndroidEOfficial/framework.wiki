@@ -194,6 +194,7 @@ public class MainActivityBeacon extends SandroideBaseActivity implements BeaconC
         });
     }
 ```
+
 As you can see from the code above:
 
 
@@ -202,6 +203,22 @@ As you can see from the code above:
 * we monitor the *sky* tag, that is, each time a beacon message with tag *sky* enters or leaves the bluetooth range  of the smartphone, the appropriates callbacks are executed.
 
 * we range for the *near* tag, that is each time a beacon message tagged with *near* is received by the smartphone,  the callback defined is executed. It is worth to note the *new BeaconMsgNearable(b).parse();* line, which is able to convert a message into the most appropriate Java class
+
+
+6.Finally we define the utility method to add a log message to the application user interface, each time an event occurs:
+
+```
+    private void addLogLine(final String s) {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+            logLines.add(0,String.format("%s %s",new Date().getSeconds(),s));
+            if (logLines.size()>10) logLines.remove(logLines.size()-1);
+            logLinesAdapter.notifyDataSetChanged();
+            }
+        });
+    }
+```
 
 
 ## Starting your application
