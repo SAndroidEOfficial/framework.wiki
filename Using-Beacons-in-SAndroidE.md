@@ -169,10 +169,10 @@ public class MainActivity extends SandroideBaseActivity implements BeaconConsume
                 BeaconMsgBase beac = new BeaconMsgNearable(b).parse();
                 if (beac!=null) {
                     addLogLine(String.format("Found my nearable: %s",beac.toString()));
-                    Log.i("MainActivityBeacon",String.format("Found my nearable: %s",beac.toString()));
+                    Log.i(TAG,String.format("Found my nearable: %s",beac.toString()));
                 } else {
                     addLogLine(String.format("This is not a nearable message: %s",b.getKeyIdentifier()));
-                    Log.e("MainActivityBeacon",String.format("This is not a nearable message: %s",b.getKeyIdentifier()));
+                    Log.e(TAG,String.format("This is not a nearable message: %s",b.getKeyIdentifier()));
                 }
             }
         });
