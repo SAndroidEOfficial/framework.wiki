@@ -22,7 +22,9 @@ To use beacons in your application you should essentially perform two steps:
 
 > TODO: change the url from branch *gio* to branch *master* after the *master* is merged
 
-To detect a Beacon in your SAndroidE application you should:
+As written in the [Getting Started](https://github.com/SAndroidEOfficial/framework/wiki/01-Getting-Started#user-content-app-development), the first step of any SAndroidE-based project, is always to create a new project and include the SAndroidE library.
+
+Then, to enable beacons into your application you should:
 
 1. Add a new activity inside of the *application* tag of your *AndroidManifest.xml* file. This activity named *BeaconTagActivity* is included within the SAndroidE library and it allows to detect beacons and assign them a tag. Tags may then be used within your application to easily define actions when one of their assigned beacons come in range.
 
