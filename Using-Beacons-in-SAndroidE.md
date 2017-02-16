@@ -1,5 +1,6 @@
-> NOTE: This tutorial should be tested and confirmed with [Beta 0.4 version here](https://github.com/SAndroidEOfficial/framework/releases/tag/v0.4-beta-gio). When tutorial will be fixed and Beta 0.4 confirmed to be ok, the changes from branch *gio* should be merged to *master* branch. Then a new release named *v0.4-beta* @ master branch should be created and the old tag *v0.4-beta-gio* may then be removed
+# Introduction
 
+> NOTE: This tutorial should be tested and confirmed with [Beta 0.4 version here](https://github.com/SAndroidEOfficial/framework/releases/tag/v0.4-beta-gio). When tutorial will be fixed and Beta 0.4 confirmed to be ok, the changes from branch *gio* should be merged to *master* branch. Then a new release named *v0.4-beta* @ master branch should be created and the old tag *v0.4-beta-gio* may then be removed
 
 SAndroidE supports the use of [BLE Beacons](https://en.wikipedia.org/wiki/Bluetooth_low_energy_beacon) leveraging on the management layer provided by the famous [AltBeacon library](http://altbeacon.org). Currently SAndroidE is compatible with [Estimote](http://estimote.com/) and [Gimbal](http://gimbal.com/) beacons, but it may also detect any beacon transmitting one or more of the following message formats:
 
@@ -10,13 +11,25 @@ SAndroidE supports the use of [BLE Beacons](https://en.wikipedia.org/wiki/Blueto
 * [AltBeacon](http://altbeacon.org/) specification
 
 Depending on its type, a beacon device can be usually configured to transmit one or more of the above messages, using a vendor-provided dedicated app.
-
 To use beacons in your application you should essentially perform two steps:
 
 * to tag each individual beacon, or better to say *beacon message*, with a name of your choice
 * to instruct your app to perform some action when that tag is found near the smartphone.
 
-# Using beacons in your application
+---
+
+## Requirements
+
+1. A smartphone supporting Bluetooth 4.0-4.1 (aka Bluetooth Smart)
+1. A micro USB cable to deploy application to your smartphone
+1. [Android Studio](https://developer.android.com/studio/index.html)
+1. [SAndroidE zip package](https://github.com/SAndroidEOfficial/framework/releases/download/v0.4-beta-gio/sandroide-bin-v0.4-beta.zip): download and exctract the zip file
+> REMEMBER: This tutorial should be tested and confirmed with version 0.4 (Beta)!
+1. Basic [programming knowledge of Android applications](http://developer.android.com)
+
+---
+
+## Using beacons in your application
 
 > NOTE: You may find the full source of the example activity used in this tutorial within our [test apps examples](https://github.com/SAndroidEOfficial/framework/blob/gio/app/src/main/java/it/unibs/sandroide/test/MainActivityBeacon.java)
 
@@ -24,15 +37,32 @@ To use beacons in your application you should essentially perform two steps:
 
 As written in the [Getting Started](https://github.com/SAndroidEOfficial/framework/wiki/01-Getting-Started#user-content-app-development), the first step of any SAndroidE-based project, is always to create a new project and include the SAndroidE library.
 
+> NOTE: You will have to add the following command in the dependencies section of the build.gradle:
+
+```
+    compile 'org.altbeacon:android-beacon-library:2.9.2'
+```
+
 Then, to enable beacons into your application you should:
 
 1. Add a new activity inside of the *application* tag of your *AndroidManifest.xml* file. This activity named *BeaconTagActivity* is included within the SAndroidE library and it allows to detect beacons and assign them a tag. Tags may then be used within your application to easily define actions when one of their assigned beacons come in range.
+You can find the AndroidManifest.xml in the folder app/src/main.
+> NOTE: It is important to use the same name for the .aar file and in the code (example: "Sandroide-v0.4.aar").
 
 ```
-        <activity android:name="it.unibs.sandroide.lib.beacon.ui.BeaconTagActivity"
-            android:label="Beacon Tagging">
-        </activity>
+	<application
+	android:allowBackup="true"
+	android:icon="@mipmap/ic_launcher"
+	android:label="@string/app_name"
+	android:supportsRtl="true"
+	android:name="it.unibs.sandroide.lib.activities.SandroideApplication">
+	
+	<activity android:name="it.unibs.sandroide.lib.beacon.ui.BeaconTagActivity"
+		android:label="Beacon Tagging">
+	</activity>	
 ```
+
+> NOTE: You will probably have to erase the row "android:theme="@style/AppTheme"
 
 2. In one of your activities you should create a button, a menu item or whatever you want, to start the *BeaconTagActivity* from your app:
 
@@ -54,15 +84,11 @@ Then, to enable beacons into your application you should:
             android:onClick="startTagConfiguration" />
 ```
 
-
 3.Then in our *MainActivity.java* file:
 
-3.1. we let our activity extend from *SandroideBaseActivity*
-
-3.2. we implement the *BeaconConsumer* interface
-
-3.3. and define a *BeaconManager* class variable 
-
+3.1 Extend the activity from *SandroideBaseActivity*;
+3.2 Implement the *BeaconConsumer* interface;
+3.3 Define a *BeaconManager* class variable.
 
 ```
 public class MainActivityBeacon extends SandroideBaseActivity implements BeaconConsumer {
@@ -70,12 +96,9 @@ public class MainActivityBeacon extends SandroideBaseActivity implements BeaconC
     private BeaconManager beaconManager;
 ```
 
-3.4. in the *OnCreate*'s method, we initialize the beacon manager
-
-3.5. load the current tags configuration from the application shared preferences
-
-3.6. and then initialize the parsers for the beacon tags we intend to use in our application
-
+3.4 In the *OnCreate*'s method, let's initialize the beacon manager;
+3.5 Load the current tags configuration from the application shared preferences;
+3.6 Then initialize the parsers for the beacon tags we intend to use in our application.
 
 ```
     @Override
@@ -97,10 +120,11 @@ public class MainActivityBeacon extends SandroideBaseActivity implements BeaconC
     }
 ```
 
+> NOTE: After writing the code, it could happen that some class needs to be imported. To do so, click "Alt+Enter", then click the voice "import class xxx" in the options available.
+
 4.The binding and unbinding of the beacon manager should be done within the *OnResume* and *OnPause* methods:
 
 > NOTE: We don't call the *bind/unbind* methods in *onCreate* and *onDestroy* methods, otherwise this may conflict with the *BeaconTagActivity*, or with other custom activities you may define.
-
 
 ```
     @Override
@@ -168,21 +192,22 @@ public class MainActivityBeacon extends SandroideBaseActivity implements BeaconC
         });
     }
 ```
+
 As you can see from the code above:
 
+* The program ranges for the *ice* tag, that is, each time a beacon message tagged with *ice*  is received by the smartphone, the callback defined is executed.
+* The program monitors the *sky* tag, that is, each time a beacon message with tag *sky* enters or leaves the bluetooth range  of the smartphone, the appropriates callbacks are executed.
+* The program ranges for the *near* tag, that is each time a beacon message tagged with *near* is received by the smartphone,  the callback defined is executed. It is worth to note the *new BeaconMsgNearable(b).parse();* line, which is able to convert a message into the most appropriate Java class
 
-* we range for the *ice* tag, that is, each time a beacon message tagged with *ice*  is received by the smartphone, the callback defined is executed.
-
-* we monitor the *sky* tag, that is, each time a beacon message with tag *sky* enters or leaves the bluetooth range  of the smartphone, the appropriates callbacks are executed.
-
-* we range for the *near* tag, that is each time a beacon message tagged with *near* is received by the smartphone,  the callback defined is executed. It is worth to note the *new BeaconMsgNearable(b).parse();* line, which is able to convert a message into the most appropriate Java class
-
+---
 
 ## Starting your application
 
 When you run your application for the first time, no tags have been yet assigned to beacons. 
 
 ![App starts with no tags assigned](images/TutorialBeacons/beacons-app-before-tag.jpg)
+
+---
 
 ### Tagging beacons
 
@@ -212,13 +237,12 @@ From the *Tags* tab instead, you can review the list of your currently defined e
 
 From the activity's menu you can choose to save the current tag configuration to your app's sharedpreferences. In this way your app will *rembember* the tag configuration after a restart.
 
-
 ![Save current tags configuration](images/TutorialBeacons/beacons-save-config.jpg)
+
+---
 
 ### Back to your app
 
 When you finished tagging your beacon, your app will now be able to detect beacons as expected.
 
 ![App after tags assignments](images/TutorialBeacons/beacons-app-after-tag.jpg)
-
-
