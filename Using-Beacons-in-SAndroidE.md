@@ -74,37 +74,85 @@ You can find the AndroidManifest.xml in the folder app/src/main.
     }
 ```
 
-* and then invoke the above function, from a button defined in our activity's xml layout file:
+* and then invoke the above function, from our *activity_main.xml* layout file:
 
 ```
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingBottom="@dimen/activity_vertical_margin"
+    android:paddingLeft="@dimen/activity_horizontal_margin"
+    android:paddingRight="@dimen/activity_horizontal_margin"
+    android:paddingTop="@dimen/activity_vertical_margin">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent">
+
+
         <Button
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Configure Tags"
             android:onClick="startTagConfiguration" />
+
+        <ListView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:id="@+id/logList" />
+
+    </LinearLayout>
+
+</RelativeLayout>
+
 ```
 
 3.Then in our *MainActivity.java* file:
 
+<<<<<<< HEAD
 3.1 Extend the activity from *SandroideBaseActivity*;
 3.2 Implement the *BeaconConsumer* interface;
 3.3 Define a *BeaconManager* class variable.
+=======
+3.1. we let our activity extend from *SandroideBaseActivity*
+
+3.2. we implement the *BeaconConsumer* interface
+
+3.3. and define a *BeaconManager* class variable 
+
+3.4. just as utility, we also create some utility class variables, to display log messages on the User Interface, as soon as some beacon message arrives
+>>>>>>> f1d8d9d49f947baf553f270fae5211d0a59af072
 
 ```
-public class MainActivityBeacon extends SandroideBaseActivity implements BeaconConsumer {
-    protected static final String TAG = "MainActivityBeacon";
+public class MainActivity extends SandroideBaseActivity implements BeaconConsumer {
+    protected static final String TAG = "MainActivity";
     private BeaconManager beaconManager;
-```
 
+<<<<<<< HEAD
 3.4 In the *OnCreate*'s method, let's initialize the beacon manager;
 3.5 Load the current tags configuration from the application shared preferences;
 3.6 Then initialize the parsers for the beacon tags we intend to use in our application.
+=======
+    private ArrayList<String> logLines = new ArrayList<String>();
+    private ListView mLogList;
+    private ArrayAdapter logLinesAdapter;
+```
+
+3.5. in the *OnCreate*'s method, we initialize the beacon manager
+
+3.6. load the current tags configuration from the application shared preferences
+
+3.7. and then initialize the parsers for the beacon tags we intend to use in our application
+>>>>>>> f1d8d9d49f947baf553f270fae5211d0a59af072
 
 ```
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_beacon);
+        setContentView(R.layout.activity_main);
 
         beaconManager = BeaconManager.getInstanceForApplication(this.getApplicationContext());
         try {
@@ -117,6 +165,10 @@ public class MainActivityBeacon extends SandroideBaseActivity implements BeaconC
         BeaconTags.getInstance().initLayouts(beaconManager,"near");
         BeaconTags.getInstance().initLayouts(beaconManager,"sky");
         BeaconTags.getInstance().initLayouts(beaconManager,"ice");
+
+        mLogList=(ListView) findViewById(R.id.logList);
+        logLinesAdapter = new ArrayAdapter(this, android.R.layout.simple_list_item_1, logLines);
+        mLogList.setAdapter(logLinesAdapter);
     }
 ```
 
@@ -159,10 +211,10 @@ public class MainActivityBeacon extends SandroideBaseActivity implements BeaconC
                 BeaconMsgBase beac = new BeaconMsgNearable(b).parse();
                 if (beac!=null) {
                     addLogLine(String.format("Found my nearable: %s",beac.toString()));
-                    Log.i("MainActivityBeacon",String.format("Found my nearable: %s",beac.toString()));
+                    Log.i(TAG,String.format("Found my nearable: %s",beac.toString()));
                 } else {
                     addLogLine(String.format("This is not a nearable message: %s",b.getKeyIdentifier()));
-                    Log.e("MainActivityBeacon",String.format("This is not a nearable message: %s",b.getKeyIdentifier()));
+                    Log.e(TAG,String.format("This is not a nearable message: %s",b.getKeyIdentifier()));
                 }
             }
         });
@@ -192,6 +244,12 @@ public class MainActivityBeacon extends SandroideBaseActivity implements BeaconC
         });
     }
 ```
+<<<<<<< HEAD
+=======
+
+As you can see from the code above:
+
+>>>>>>> f1d8d9d49f947baf553f270fae5211d0a59af072
 
 As you can see from the code above:
 
@@ -200,6 +258,22 @@ As you can see from the code above:
 * The program ranges for the *near* tag, that is each time a beacon message tagged with *near* is received by the smartphone,  the callback defined is executed. It is worth to note the *new BeaconMsgNearable(b).parse();* line, which is able to convert a message into the most appropriate Java class
 
 ---
+
+6.Finally we define the utility method, which simply adds a log message to the application user interface, each time some beacons get in range:
+
+```
+    private void addLogLine(final String s) {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+            logLines.add(0,String.format("%s %s",new Date().getSeconds(),s));
+            if (logLines.size()>10) logLines.remove(logLines.size()-1);
+            logLinesAdapter.notifyDataSetChanged();
+            }
+        });
+    }
+```
+
 
 ## Starting your application
 
