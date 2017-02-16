@@ -9,7 +9,9 @@ Using a flic button is as easy as:
 
 ## Detecting flic
 
-First we need to assign each flic button a name. We can do it by starting the Flasher application. 
+As written in the [Getting Started](https://github.com/SAndroidEOfficial/framework/wiki/01-Getting-Started#user-content-app-development), the first step of any SAndroidE-based project, is always to create a new project and include the SAndroidE library.
+
+Then we need to assign each flic button a name. We can do it by starting the Flasher application. 
 
 ![Starting the flasher app](images/TutorialFlic/flic-begin.jpg)
 
