@@ -64,8 +64,6 @@ You can find the AndroidManifest.xml in the folder app/src/main.
 	</activity>	
 ```
 
-> NOTE: You will probably have to erase the row "android:theme="@style/AppTheme"
-
 2.In one of your activities you should create a button, a menu item or whatever you want, to start the *BeaconTagActivity* from your app:
 
 * Just as example, we create the following button listener function within the *MainActivity.java* file
