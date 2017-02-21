@@ -306,8 +306,6 @@ raspBButton = (BLEGeneralIO) BLEContext.findViewById("raspB_raspi_general_io_2")
 
 > **NOTE**: the String parameters passed to the methods, which initialize the SAndrodE Objects are the 'pointer' defined in the configuration procedure. This 'pointer' can be found in the bleresources.xml file. In the current release of the library (version 0.1) this file is stored in the private memory of the 'BLEEmbeddedFlasher' application, thus in order to work correctly the library needs the application to be installed. In the next releases this limitation will be eliminated
 
-**inserire spiegazione suffisso rbs e raspi?! perchè e dove sono definiti?!**
-
 Finally for each remote resource define the status of the GPIO (as input or output) and its behaviour, overriding the *BLEOnGeneralIOEventListener* interface methods. When a button is clicked, in a ring-like system, the led on the next board is lighted on and the related textViews on the app's UI changes color.
 
 Below the full *MainActivity.java* source code is reported: it is sufficient for you to copy it in Android Studio and save it!
