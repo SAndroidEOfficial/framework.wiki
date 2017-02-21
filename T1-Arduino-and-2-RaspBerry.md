@@ -57,7 +57,7 @@ the the remote devices resources exploiting the description of the firmware prov
 > **NOTE 2**: Since the usage of the BT channel is exclusive, it is important to remember that the BLE controller App has to be terminated before running other Apps that require BT usage.
 
 ### Raspberry
-Raspberry pi 3 is the notorious board which natively supports bluetooth 4.1. In order to make Raspberry acts like a bluetooth device the SAndroidE developer has created a nodejs script, which exploits bleno and onoff library to handle respectively bluetooth (exposing services) and GPIOs. The image of the already set up Raspberry can be found at the link reported on SAndroidE site (http://es3.unibs.it/SAndroidE/).
+Raspberry pi 3 is the notorious board which natively supports bluetooth 4.1. In order to make Raspberry acts like a bluetooth device the SAndroidE developer has created a nodejs script, which exploits bleno and onoff library to handle respectively bluetooth (exposing services) and GPIOs. The image of the already set up Raspberry can be found at this link (https://drive.google.com/open?id=0B2ppDZOpzca3cGJKZmpBNDZmVGc).
 For sake of semplicity  in the remainder of the this document the nodejs script developed will be referred as 'firmware'.
 
 ---
