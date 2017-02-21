@@ -44,7 +44,7 @@ Additionally, You will have to add the following command in the dependencies sec
 
 Then, to enable beacons into your application you should:
 
-1. Add a new activity inside of the *application* tag of your *AndroidManifest.xml* file. This activity named *BeaconTagActivity* is included within the SAndroidE library and it allows to detect beacons and assign them a tag. Tags may then be used within your application to easily define actions when one of their assigned beacons come in range.
+1.Add a new activity inside of the *application* tag of your *AndroidManifest.xml* file. This activity named *BeaconTagActivity* is included within the SAndroidE library and it allows to detect beacons and assign them a tag. Tags may then be used within your application to easily define actions when one of their assigned beacons come in range.
 You can find the AndroidManifest.xml in the folder app/src/main.
 > NOTE: It is important to use the same name for the .aar file and in the code (example: "Sandroide-v0.4.aar").
 
@@ -66,7 +66,7 @@ You can find the AndroidManifest.xml in the folder app/src/main.
 
 > NOTE: You will probably have to erase the row "android:theme="@style/AppTheme"
 
-2. In one of your activities you should create a button, a menu item or whatever you want, to start the *BeaconTagActivity* from your app:
+2.In one of your activities you should create a button, a menu item or whatever you want, to start the *BeaconTagActivity* from your app:
 
 * Just as example, we create the following button listener function within the *MainActivity.java* file
 
@@ -118,14 +118,14 @@ You can find the AndroidManifest.xml in the folder app/src/main.
 3.3 Define a *BeaconManager* class variable;
 3.4 Just as utility, you can create some utility class variables, to display log messages on the User Interface, as soon as some beacon message arrives.
 
-```
-public class MainActivity extends SandroideBaseActivity implements BeaconConsumer {
-    protected static final String TAG = "MainActivity";
-    private BeaconManager beaconManager;
-	private ArrayList<String> logLines = new ArrayList<String>();
-    private ListView mLogList;
-    private ArrayAdapter logLinesAdapter;
-```
+	```
+	public class MainActivity extends SandroideBaseActivity implements BeaconConsumer {
+		protected static final String TAG = "MainActivity";
+		private BeaconManager beaconManager;
+		private ArrayList<String> logLines = new ArrayList<String>();
+		private ListView mLogList;
+		private ArrayAdapter logLinesAdapter;
+	```
 
 3.5 In the *OnCreate*'s method, let's initialize the beacon manager;
 3.6 Load the current tags configuration from the application shared preferences;
