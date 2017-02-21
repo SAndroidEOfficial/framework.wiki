@@ -26,6 +26,7 @@ To use beacons in your application you should essentially perform two steps:
 1. [SAndroidE zip package](https://github.com/SAndroidEOfficial/framework/releases/download/v0.4-beta-gio/sandroide-bin-v0.4-beta.zip): download and exctract the zip file
 > NOTE: This tutorial should be tested and confirmed with version 0.4 (Beta)!
 1. Basic [programming knowledge of Android applications](http://developer.android.com)
+1. At least one beacon (see above for the list of supported devices)
 
 ---
 
