@@ -239,7 +239,7 @@ As you can see from the code above:
 * The program monitors the *sky* tag, that is, each time a beacon message with tag *sky* enters or leaves the bluetooth range  of the smartphone, the appropriates callbacks are executed.
 * The program ranges for the *near* tag, that is each time a beacon message tagged with *near* is received by the smartphone,  the callback defined is executed. It is worth to note the *new BeaconMsgNearable(b).parse();* line, which is able to convert a message into the most appropriate Java class
 
-6. Finally we define the utility method, which simply adds a log message to the application user interface, each time some beacons get in range:
+6.Finally we define the utility method, which simply adds a log message to the application user interface, each time some beacons get in range:
 
 ```
     private void addLogLine(final String s) {
