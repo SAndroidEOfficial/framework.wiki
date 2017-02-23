@@ -44,12 +44,23 @@ As you can see 2 resources of type ble_button are created, named  *white_flicbut
 
 ---
 
-## Using Flic buttons within our SAndroidE app
 
-Using a Flic button is exactly as using any other type of button in SAndroidE.
+## Writing the Android Application
+
+After creating a new Android project, and selecting the API 19 as minimum supported SDK (this must be the same as the minimum-sdk supported by the SAndroidE library), we need to:
+
+1. copy the *SAndroidE.aar* file from the *Sandroide zip binary package* into the *libs* folder of the application
+1. modify the [build.gradle](https://github.com/SAndroidEOfficial/sandroide-flic/blob/master/example-app/app/build.gradle) file by adding lines to include the SAndroidE library when compiling
+1. modify the [AndroidManifest.xml](https://github.com/SAndroidEOfficial/sandroide-flic/blob/master/example-app/app/src/main/AndroidManifest.xml) by adding the attribute *android:name="it.unibs.sandroide.lib.activities.SandroideApplication"* to the application tag.
+1. create a [layout file](https://github.com/SAndroidEOfficial/sandroide-flic/blob/master/example-app/app/src/main/res/layout/activity_main.xml) which includes the User interface for our application
+1. create the [activity](https://github.com/SAndroidEOfficial/sandroide-flic/blob/master/example-app/app/src/main/java/com/example/giova/flic/MainActivity.java) containing the logic of our app.
 
 
-1.First we define them within our [activity](https://github.com/SAndroidEOfficial/sandroide-flic/blob/master/example-app/app/src/main/java/com/example/giova/flic/MainActivity.java), which should inherit from *SandroideBaseActivity*:
+### The Activity file
+
+As you can see from the [example activity](https://github.com/SAndroidEOfficial/sandroide-flic/blob/master/example-app/app/src/main/java/com/example/giova/flic/MainActivity.java), it must inherit from *SandroideBaseActivity* in order to let SAndroidE execute some tasks like initialization and checking that Android permissions have been correctly granted from the user.
+
+1.First, we define some class variables to handle Sandroide Buttons:
 
 ```
 public class MainActivityFlic extends SandroideBaseActivity {
@@ -59,7 +70,7 @@ public class MainActivityFlic extends SandroideBaseActivity {
     BLEButton mButton2;
 ```
 
-2.Then in the OnCreate's method, we create a listener for each button and implement the logic here
+2.Then in the OnCreate's method, we connect SAndroidE buttons using the identifiers given with the *Flasher* application and create a listener implementing its logic
 
 ```
     @Override
@@ -100,28 +111,6 @@ public class MainActivityFlic extends SandroideBaseActivity {
         }
     }
 }
-```
-
-3.You will have to change in a proper way the [activity_main.xml](https://github.com/SAndroidEOfficial/sandroide-flic/blob/master/example-app/app/src/main/res/layout/activity_main.xml) as well. You can do that by copying the following code:
-
-```
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:paddingLeft="@dimen/activity_horizontal_margin"
-    android:paddingRight="@dimen/activity_horizontal_margin"
-    android:paddingTop="@dimen/activity_vertical_margin"
-    android:paddingBottom="@dimen/activity_vertical_margin"
-    android:orientation="vertical">
-
-    <TextView
-        android:id="@+id/textView"
-        android:text="@string/hello_world"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
-
-</LinearLayout>
 ```
 
 As you can see using Flic Buttons is really easy. You can find the full source code within our [example application](https://github.com/SAndroidEOfficial/sandroide-flic/)
