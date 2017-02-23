@@ -5,7 +5,7 @@ SAndroidE allows your app to easily detect and react to Flic Buttons click.
 Using a Flic button is as easy as:
 
 * detecting and assigning it a name, using the dedicated *Grab Flic Button* in the Flasher app
-* using it by following the [Flic example application](https://github.com/SAndroidEOfficial/sandroide-flic/blob/master/example-app/)
+* using it by following the [Flic example application](https://github.com/SAndroidEOfficial/sandroide-flic)
 
 ---
 
