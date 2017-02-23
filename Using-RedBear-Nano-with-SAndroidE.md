@@ -73,74 +73,10 @@ After creating a new Android project, and selecting the API 19 as minimum suppor
 
 1. copy the *SAndroidE.aar* file from the *Sandroide zip binary package* into the *libs* folder of the application
 1. modify the [build.gradle](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/build.gradle) file by adding lines to include the SAndroidE library when compiling
-1. create a [layout file](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/res/layout/activity_main.xml) which includes the User interface for our application
 1. modify the [AndroidManifest.xml](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/AndroidManifest.xml) by adding the attribute *android:name="it.unibs.sandroide.lib.activities.SandroideApplication"* to the application tag.
+1. create a [layout file](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/res/layout/activity_main.xml) which includes the User interface for our application
 1. create the [activity](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/java/com/example/giova/nano/MainActivity.java) containing the logic of our app.
 
-### The User Interface
-
-For this application we defined some labels to show trimmer value as percentage, as well as the digital state of the button and the led. Our code is defined within the [res/layout/activity_main.xml](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/res/layout/activity_main.xml) file
-
-```
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:paddingLeft="@dimen/activity_horizontal_margin"
-    android:paddingRight="@dimen/activity_horizontal_margin"
-    android:paddingTop="@dimen/activity_vertical_margin"
-    android:paddingBottom="@dimen/activity_vertical_margin"
-    android:orientation="vertical"
-    android:theme="@android:style/Theme.Holo">
-    <LinearLayout
-        android:orientation="vertical"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
-        <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="1">
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textAppearance="?android:attr/textAppearanceLarge"
-                android:text="-1"
-                android:textColor="@android:color/black"
-                android:id="@+id/tvAnalogValue"
-                android:textSize="60sp" />
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textAppearance="?android:attr/textAppearanceLarge"
-                android:text="%FS"
-                android:textColor="@android:color/black"
-                android:id="@+id/textView"
-                android:textSize="60sp" />
-        </LinearLayout>
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:id="@+id/tvButtonState"
-            android:text="Button not pressed"
-            android:textColor="@android:color/black"
-            android:textSize="36sp"
-            android:layout_weight="1"
-            android:textIsSelectable="true" />
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textAppearance="?android:attr/textAppearanceLarge"
-            android:text="Led OFF"
-            android:id="@+id/tvLedState"
-            android:textColor="@android:color/black"
-            android:textSize="36sp"
-            android:textIsSelectable="true"
-            android:layout_weight="1" />
-    </LinearLayout>
-</LinearLayout>
-```
 
 ### The Activity file
 
