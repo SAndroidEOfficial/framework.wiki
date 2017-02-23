@@ -1,7 +1,5 @@
 # Introduction
 
-> NOTE: This tutorial should be tested and confirmed with [Beta 0.4 version here](https://github.com/SAndroidEOfficial/framework/releases/tag/v0.4-beta-gio). When tutorial will be fixed and Beta 0.4 confirmed to be ok, the changes from branch *gio* should be merged to *master* branch. Then a new release named *v0.4-beta* @ master branch should be created and the old tag *v0.4-beta-gio* may then be removed
-
 SAndroidE allows your app to easily detect and react to Flic Buttons click.
 
 Using a Flic button is as easy as:
@@ -16,8 +14,7 @@ Using a Flic button is as easy as:
 1. A smartphone supporting Bluetooth 4.0-4.1 (aka Bluetooth Smart)
 1. A micro USB cable to deploy application to your smartphone
 1. [Android Studio](https://developer.android.com/studio/index.html)
-1. [SAndroidE zip package](https://github.com/SAndroidEOfficial/framework/releases/download/v0.4-beta-gio/sandroide-bin-v0.4-beta.zip): download and exctract the zip file
-> NOTE: This tutorial should be tested and confirmed with version 0.4 (Beta)!
+1. [SAndroidE zip package](https://github.com/SAndroidEOfficial/framework/releases/latest): download and extract the zip file
 1. Basic [programming knowledge of Android applications](http://developer.android.com)
 1. [Flic buttons](https://flic.io/)
 
