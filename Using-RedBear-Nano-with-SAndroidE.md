@@ -2,10 +2,8 @@
 
 SAndroidE allows your app to easily interact with RedBear Nano device.
 
-Using a Flic button is as easy as:
 
-* detecting and assigning it a name, using the dedicated *Grab Flic Button* in the Flasher app
-* using it by following the [MainActivityFlic example application](https://github.com/SAndroidEOfficial/framework/blob/gio/app/src/main/java/it/unibs/sandroide/test/MainActivityFlic.java)
+For any issue related with your Android code, you may access example sources used in this tutorial here: [MainActivityNano.java](https://github.com/SAndroidEOfficial/framework/blob/master/app/src/main/java/it/unibs/sandroide/test/MainActivityNano.java), [activity_nano.xml](https://github.com/SAndroidEOfficial/framework/blob/master/app/src/main/res/layout/activity_nano.xml), [AndroidManifest.xml](https://github.com/SAndroidEOfficial/framework/blob/master/app/src/main/AndroidManifest.xml)
 
 ---
 
