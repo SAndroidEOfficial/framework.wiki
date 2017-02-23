@@ -23,7 +23,7 @@ To use beacons in your application you should essentially perform two steps:
 1. A smartphone supporting Bluetooth 4.0-4.1 (aka Bluetooth Smart)
 1. A micro USB cable to deploy application to your smartphone
 1. [Android Studio](https://developer.android.com/studio/index.html)
-1. [SAndroidE zip package](https://github.com/SAndroidEOfficial/framework/releases/download/v0.4-beta-gio/sandroide-bin-v0.4-beta.zip): download and exctract the zip file
+1. [SAndroidE zip package](https://github.com/SAndroidEOfficial/framework/releases/download/v0.4-beta-gio/sandroide-bin-v0.4-beta.zip): download and extract the zip file
 > NOTE: This tutorial should be tested and confirmed with version 0.4 (Beta)!
 1. Basic [programming knowledge of Android applications](http://developer.android.com)
 1. At least one beacon (see above for the list of supported devices)
@@ -32,42 +32,24 @@ To use beacons in your application you should essentially perform two steps:
 
 ## Using beacons in your application
 
-> NOTE: You may find the full source of the example activity used in this tutorial within our [test apps examples](https://github.com/SAndroidEOfficial/framework/blob/gio/app/src/main/java/it/unibs/sandroide/test/MainActivityBeacon.java)
-
-> TODO: change the url from branch *gio* to branch *master* after the *master* is merged
+> NOTE: You may find the full source of this application [here](https://github.com/SAndroidEOfficial/sandroide-beacons)
 
 As written in the [Getting Started](https://github.com/SAndroidEOfficial/framework/wiki/01-Getting-Started#user-content-app-development), the first step of any SAndroidE-based project, is always to create a new project and include the SAndroidE library.
-Additionally, You will have to add the following command in the dependencies section of the build.gradle:
-
-```
-    compile 'org.altbeacon:android-beacon-library:2.9.2'
-```
+Additionally, you will have to add SandroidE and Altbeacon dependencies in the [build.gradle](https://github.com/SAndroidEOfficial/sandroide-beacons/blob/master/example-app/app/build.gradle).
 
 Then, to enable beacons into your application you should:
 
-1.Add a new activity inside of the *application* tag of your *AndroidManifest.xml* file. This activity named *BeaconTagActivity* is included within the SAndroidE library and it allows to detect beacons and assign them a tag. Tags may then be used within your application to easily define actions when one of their assigned beacons come in range.
-You can find the AndroidManifest.xml in the folder app/src/main.
-> NOTE: It is important to use the same name for the .aar file and in the code (example: "Sandroide-v0.4.aar").
+1.Add a new activity inside of the *application* tag of your [AndroidManifest.xml](https://github.com/SAndroidEOfficial/sandroide-beacons/blob/master/example-app/app/src/main/AndroidManifest.xml) file. This activity named *BeaconTagActivity* is included within the SAndroidE library and it allows to detect beacons and assign them a tag. Tags may then be used within your application to easily define actions when one of their assigned beacons come in range.
 
 ```
-	<activity android:name="it.unibs.sandroide.lib.beacon.ui.BeaconTagActivity"
-        android:label="Beacon Tagging">
-    </activity>
-	<application
-	android:allowBackup="true"
-	android:icon="@mipmap/ic_launcher"
-	android:label="@string/app_name"
-	android:supportsRtl="true"
-	android:name="it.unibs.sandroide.lib.activities.SandroideApplication">
-	
-	<activity android:name="it.unibs.sandroide.lib.beacon.ui.BeaconTagActivity"
-		android:label="Beacon Tagging">
-	</activity>	
+      <activity android:name="it.unibs.sandroide.lib.beacon.ui.BeaconTagActivity"
+            android:label="Beacon Tagging">
+      </activity>	
 ```
 
-2.In one of your activities you should create a button, a menu item or whatever you want, to start the *BeaconTagActivity* from your app:
+2.In your application's User interface, you should create a button, a menu item or whatever you want, to start the *BeaconTagActivity* from your app:
 
-* Just as example, we create the following button listener function within the *MainActivity.java* file
+* Just as example, we create the following button listener function within the [MainActivity.java](https://github.com/SAndroidEOfficial/sandroide-beacons/blob/master/example-app/app/src/main/java/com/example/giova/beacon/MainActivity.java) file
 
 ```
     public void startTagConfiguration(View v) {
@@ -75,7 +57,7 @@ You can find the AndroidManifest.xml in the folder app/src/main.
     }
 ```
 
-* and then invoke the above function, from a button defined in our activity's xml layout file:
+* and then invoke the above function, from a button defined in our [layout](https://github.com/SAndroidEOfficial/sandroide-beacons/blob/master/example-app/app/src/main/res/layout/activity_main.xml) file:
 
 ```
     <?xml version="1.0" encoding="utf-8"?>
