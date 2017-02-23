@@ -56,9 +56,13 @@ We select it and give it simply the name *nano*.
 
 ![device naming](images/TutorialNano/detection3.jpg)
 
-By clicking on the *Show Stored Resources* we can see the exact resource identifiers given by SAndroidE to each pin. These identifiers will be needed later when writing our application.
+By clicking on the *Show Stored Resources* we can see the exact resource identifiers given by SAndroidE to each pin. 
 
 ![stored resources](images/TutorialNano/detection4.jpg)
+
+Identifiers of stored resources will be required when writing our application.
+
+
 
 ## Writing the Android Application
 
