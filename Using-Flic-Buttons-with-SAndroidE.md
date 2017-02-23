@@ -5,7 +5,7 @@ SAndroidE allows your app to easily detect and react to Flic Buttons click.
 Using a Flic button is as easy as:
 
 * detecting and assigning it a name, using the dedicated *Grab Flic Button* in the Flasher app
-* using it by following the [MainActivityFlic example application](https://github.com/SAndroidEOfficial/framework/blob/gio/app/src/main/java/it/unibs/sandroide/test/MainActivityFlic.java)
+* using it by following the [Flic example application](https://github.com/SAndroidEOfficial/sandroide-flic/blob/master/example-app/)
 
 ---
 
@@ -49,7 +49,7 @@ As you can see 2 resources of type ble_button are created, named  *white_flicbut
 Using a Flic button is exactly as using any other type of button in SAndroidE.
 
 
-1.First we define them within our activity class
+1.First we define them within our [activity](https://github.com/SAndroidEOfficial/sandroide-flic/blob/master/example-app/app/src/main/java/com/example/giova/flic/MainActivity.java), which should inherit from *SandroideBaseActivity*:
 
 ```
 public class MainActivityFlic extends SandroideBaseActivity {
@@ -59,7 +59,7 @@ public class MainActivityFlic extends SandroideBaseActivity {
     BLEButton mButton2;
 ```
 
-2.Then in the OnCreate's method, we bound the listener to the buttons objects
+2.Then in the OnCreate's method, we create a listener for each button and implement the logic here
 
 ```
     @Override
@@ -102,7 +102,7 @@ public class MainActivityFlic extends SandroideBaseActivity {
 }
 ```
 
-3.You will have to change in a proper way the activity_main.xml as well. You can do that by copying the following code:
+3.You will have to change in a proper way the [activity_main.xml](https://github.com/SAndroidEOfficial/sandroide-flic/blob/master/example-app/app/src/main/res/layout/activity_main.xml) as well. You can do that by copying the following code:
 
 ```
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -124,4 +124,4 @@ public class MainActivityFlic extends SandroideBaseActivity {
 </LinearLayout>
 ```
 
-As you can see using Flic Buttons is really easy. You can find the full source code within our [examples](https://github.com/SAndroidEOfficial/framework/blob/gio/app/src/main/java/it/unibs/sandroide/test/MainActivityFlic.java)
+As you can see using Flic Buttons is really easy. You can find the full source code within our [example application](https://github.com/SAndroidEOfficial/sandroide-flic/)
