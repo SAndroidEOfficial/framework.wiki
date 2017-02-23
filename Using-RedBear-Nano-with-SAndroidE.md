@@ -46,13 +46,19 @@ Then click on the flasher app, using the Smartphone File Explorer, to install it
 
 After installation, you can run the Flasher app and search for bluetooth devices nearby by clicking the *Scan for Discoverable devices* button.
 
-A device of type *MyNano* should appear in the list. By selecting it, we can give it a name. Let's simply call it *nano*.
+![device list](images/TutorialNano/detection1.jpg)
 
-**immagine flashing nano**
+A device of type *MyNano* should appear in the list. 
+
+![nano device selected](images/TutorialNano/detection2.jpg)
+
+We select it and give it simply the name *nano*.
+
+![device naming](images/TutorialNano/detection3.jpg)
 
 By clicking on the *Show Stored Resources* we can see the exact resource identifiers given by SAndroidE to each pin. These identifiers will be needed later when writing our application.
 
-**immagine show stored resources**
+![stored resources](images/TutorialNano/detection4.jpg)
 
 ## Writing the Android Application
 
@@ -60,13 +66,13 @@ After creating a new Android project, and selecting the API 19 as minimum suppor
 
 1. copy the *SAndroidE.aar* file from the *Sandroide zip binary package* into the *libs* folder of the application
 1. modify the [build.gradle](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/build.gradle) file by adding lines to include the SAndroidE library when compiling
-1. modify the [AndroidManifest.xml](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/AndroidManifest.xml) by adding the attribute *android:name="it.unibs.sandroide.lib.activities.SandroideApplication"* to the application tag.
 1. create a [layout file](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/res/layout/activity_main.xml) which includes the User interface for our application
+1. modify the [AndroidManifest.xml](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/AndroidManifest.xml) by adding the attribute *android:name="it.unibs.sandroide.lib.activities.SandroideApplication"* to the application tag.
 1. create the [activity](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/java/com/example/giova/nano/MainActivity.java) containing the logic of our app.
 
-### The User Interfaces
+### The User Interface
 
-For this application we defined some labels to show trimmer value as percentage, as well as the digital state of the button and the led.
+For this application we defined some labels to show trimmer value as percentage, as well as the digital state of the button and the led. Our code is defined within the [res/layout/activity_main.xml](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/res/layout/activity_main.xml) file
 
 ```
 <?xml version="1.0" encoding="utf-8"?>
@@ -324,8 +330,6 @@ To finish, we implement the logic for each pin always within the *OnCreate* meth
             });
         }
 ```
-
-
 
 
 ---
