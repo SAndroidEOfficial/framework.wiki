@@ -30,7 +30,7 @@ Here you can see the logic of this application...
 1. A smartphone supporting Bluetooth 4.0-4.1 (aka Bluetooth Smart)
 1. A micro USB cable to deploy application to your smartphone
 1. [Android Studio](https://developer.android.com/studio/index.html)
-1. [SAndroidE zip package](http://es3.unibs.it/SAndroidE/files/framework.zip): download the zip file and extract to a directory
+1. [SAndroidE binaries zip package](https://github.com/SAndroidEOfficial/framework/releases/latest): download the zip file and extract to a directory
 1. Basic [programming knowledge of Android applications](http://developer.android.com)
 
 ---
@@ -72,7 +72,7 @@ It is sufficient to upload them to the smartphone to make it work.
 
 ![xml-files-to-device-int-storage-600px.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/845629722-xml-files-to-device-int-storage-600px.jpg)
 
-Mandatory files to include are: *devices.xml*, *bledeviceparsers.xml* and *bledataclustermodels.xml*. Example of these files can be found in the [SandroidE zip package](http://es3.unibs.it/SAndroidE/files/framework.zip). 
+Mandatory files to include are: *devices.xml*, *bledeviceparsers.xml* and *bledataclustermodels.xml*. Example of these files can be found in the [SandroidE binaries zip package](https://github.com/SAndroidEOfficial/framework/releases/latest). 
 
 After this step, it is necessary to  enumerate the device resources. This operation is achieved by means of the BLEEMbeddedFlasher App. This App basically creates a match 
 between every BLE device connected with the smartphone and a name that will be used in the Android code.
@@ -135,7 +135,7 @@ Take the default suggested *MainActivity.java* as name for our home activity:
 
 ### Sandroide Library inclusion
 
-Copy the *SAndroidE.aar* file from the [zip](http://es3.unibs.it/SAndroidE/files/framework.zip) to your app's **libs** folder.
+Copy the *SAndroidE.aar* file from the [Sandroide binaries zip](https://github.com/SAndroidEOfficial/framework/releases/latest) to your app's **libs** folder.
 
 ![arduino-app-dev-2.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/2052142795-arduino-app-dev-2.jpg)
 
