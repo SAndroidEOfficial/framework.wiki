@@ -60,36 +60,11 @@ Then, to enable beacons into your application you should:
 * and then invoke the above function, from a button defined in our [layout](https://github.com/SAndroidEOfficial/sandroide-beacons/blob/master/example-app/app/src/main/res/layout/activity_main.xml) file:
 
 ```
-    <?xml version="1.0" encoding="utf-8"?>
-	<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-     xmlns:tools="http://schemas.android.com/tools"
-     android:layout_width="match_parent"
-     android:layout_height="match_parent"
-     android:paddingBottom="@dimen/activity_vertical_margin"
-     android:paddingLeft="@dimen/activity_horizontal_margin"
-     android:paddingRight="@dimen/activity_horizontal_margin"
-     android:paddingTop="@dimen/activity_vertical_margin">
- 
-     <LinearLayout
-         android:orientation="vertical"
-         android:layout_width="wrap_content"
-         android:layout_height="match_parent">
- 
- 
          <Button
              android:layout_width="match_parent"
              android:layout_height="wrap_content"
              android:text="Configure Tags"
              android:onClick="startTagConfiguration" />
- 
-         <ListView
-             android:layout_width="match_parent"
-             android:layout_height="match_parent"
-             android:id="@+id/logList" />
- 
-     </LinearLayout>
- 
-	</RelativeLayout>
 ```
 
 3.Then in our *MainActivity.java* file:
