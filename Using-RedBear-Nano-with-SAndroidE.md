@@ -269,6 +269,6 @@ To finish, we implement the logic for each pin always within the *OnCreate* meth
 
 Down below the result of running the application, which behaves as expected.
 
-![sandroide-nano-circuit](images/TutorialNano/intro.jpg)
+![sandroide-nano-circuit](images/TutorialNano/final.jpg)
 
 
