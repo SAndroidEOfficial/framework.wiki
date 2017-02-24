@@ -79,8 +79,7 @@ working correctly with your devices.
 
 ## Implement your app logic
 
-Now, you are ready to implement your own application business logic inside of your application. Depending on the type of device you are going to support, we prepared some tutorials and example applications to show how they work:
-
+Now, you are ready to implement your own application business logic inside of your application. We prepared some tutorials and example applications to show how to interact with each SAndroidE supported device:
 
 1. [Using RedBear Nano with SAndroidE](Using-RedBear-Nano-with-SAndroidE)
 1. [Using Flic Buttons](https://github.com/SAndroidEOfficial/framework/wiki/Using-Flic-Buttons-with-SAndroidE)
