@@ -1,6 +1,6 @@
 # SAndroidE Documentation
 1. [Home](Home)
-1. [Getting Started](01-Getting-Started)
+1. [Install SAndroidE](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE)
 1. [Functional Diagram](02-Functional-Diagram)
 1. [Install SandroidE](03-Install-SAndroidE)
 1. [The Apps](04-The-Apps)
@@ -17,6 +17,7 @@
 1. [Using RedBear Nano with SAndroidE](Using-RedBear-Nano-with-SAndroidE)
 1. [Using Flic Buttons](https://github.com/SAndroidEOfficial/framework/wiki/Using-Flic-Buttons-with-SAndroidE)
 1. [Using Beacons with SAndroidE](https://github.com/SAndroidEOfficial/framework/wiki/Using-Beacons-in-SAndroidE)
+1. [Using Arduino with SandroidE](https://github.com/SAndroidEOfficial/framework/wiki/Using-Arduino-with-SandroidE)
 1. [Arduino + 2 Raspberry Pi model 3](T1-Arduino-and-2-RaspBerry)
 1. [T3 Buttons and Alarms](T3-Buttons-and-Alarms)
 1. [T4 Sensing Temperature](T4-Sensing-Temperature)
