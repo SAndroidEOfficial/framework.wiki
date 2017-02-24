@@ -37,6 +37,13 @@ Here you can see the logic of this application...
 
 ---
 
+## Prepare your app for SAndroidE
+
+Some steps are common to all SAndroidE based projects. Please follow our [Prepare your app for SAndroidE guide](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE) before proceeding with next steps.
+
+
+---
+
 # Usage
 
 Implementation consists of three steps:
@@ -46,11 +53,6 @@ Implementation consists of three steps:
 communicate are uploaded into the smartphone, allowing it to establish such communication.
 1. Developing an Android app which exploits the SAndrodE framework to implement the desired application logic.
 
----
-
-## Prepare your app for SAndroidE
-
-Some steps are common to all SAndroidE based projects. Please follow our [Prepare your app for SAndroidE guide](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE) before proceeding with next steps.
 
 ---
 
