@@ -13,7 +13,7 @@
 1. [T3 Buttons and Alarms](T3-Buttons-and-Alarms)
 1. [T4 Sensing Temperature](T4-Sensing-Temperature)
 
-# Technical documentation
+# Technical
 1. [Functional Diagram](02-Functional-Diagram)
 1. [Install SandroidE](03-Install-SAndroidE)
 1. [The Apps](04-The-Apps)
