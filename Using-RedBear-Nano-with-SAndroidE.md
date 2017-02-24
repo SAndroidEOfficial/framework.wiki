@@ -1,3 +1,5 @@
+> NOTE: You may find the full source of this application [here](https://github.com/SAndroidEOfficial/sandroide-redbear-nano)
+
 # Introduction
 
 SAndroidE allows your app to easily interact with RedBear Nano device.
