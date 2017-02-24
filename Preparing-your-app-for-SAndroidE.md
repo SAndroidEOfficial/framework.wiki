@@ -1,6 +1,7 @@
 Some steps are common to all SAndroidE based projects. These steps are needed to prepare your smartphone and include SAndroidE into your personal application.
 
 These steps are in order:
+
 1. Copy SAndroidE XML files to your smartphone
 1. Install the Flasher app to your smartphone
 1. Install Android Studio
