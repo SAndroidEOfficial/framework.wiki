@@ -23,6 +23,12 @@ For any issue related with your Android code, you may access the [example app so
 1. A Male-Female USB cable to flash the Nano and powering it on
 
 ---
+
+## Prepare your app for SAndroidE
+
+Some steps are common to all SAndroidE based projects. Please follow our [Prepare your app for SAndroidE guide](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE) before proceeding with next steps.
+
+---
 ## Flashing the Nano
 
 To flash the Nano you should:
