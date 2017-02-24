@@ -1,3 +1,5 @@
+> NOTE: You may find the full source of this application [here](https://github.com/SAndroidEOfficial/sandroide-arduino-raspberry)
+
 # Introduction
 
 In this document the steps to build an Android App to handle an Arduino and 2 Raspberry boards using the SAndroidE framework are described.
@@ -36,8 +38,6 @@ Here you can see the logic of this application...
 ---
 
 # Usage
-
-> NOTE: You may find the full source of this application [here](https://github.com/SAndroidEOfficial/sandroide-arduino-raspberry)
 
 Implementation consists of three steps:
 
