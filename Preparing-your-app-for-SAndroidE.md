@@ -82,3 +82,10 @@ working correctly with your devices.
 Now, you are ready to implement your own application business logic inside of your application. Depending on the type of device you are going to support, we prepared some tutorials and example applications to show how they work:
 
 
+1. [Using RedBear Nano with SAndroidE](Using-RedBear-Nano-with-SAndroidE)
+1. [Using Flic Buttons](https://github.com/SAndroidEOfficial/framework/wiki/Using-Flic-Buttons-with-SAndroidE)
+1. [Using Beacons with SAndroidE](https://github.com/SAndroidEOfficial/framework/wiki/Using-Beacons-in-SAndroidE)
+1. [Using Arduino with SAndroidE](01-Getting-Started)
+1. [Arduino + 2 Raspberry Pi model 3](T1-Arduino-and-2-RaspBerry)
+1. [T3 Buttons and Alarms](T3-Buttons-and-Alarms)
+1. [T4 Sensing Temperature](T4-Sensing-Temperature)
