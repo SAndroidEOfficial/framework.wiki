@@ -17,6 +17,7 @@ Using a Flic button is as easy as:
 1. [SAndroidE zip package](https://github.com/SAndroidEOfficial/framework/releases/latest): download and extract the zip file
 1. Basic [programming knowledge of Android applications](http://developer.android.com)
 1. [Flic buttons](https://flic.io/)
+
 ---
 
 ## Prepare your app for SAndroidE
