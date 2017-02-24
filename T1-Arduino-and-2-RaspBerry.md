@@ -46,6 +46,12 @@ communicate are uploaded into the smartphone, allowing it to establish such comm
 
 ---
 
+## Prepare your app for SAndroidE
+
+Some steps are common to all SAndroidE based projects. Please follow our [Prepare your app for SAndroidE guide](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE) before proceeding with next steps.
+
+---
+
 ## Firmware flashing
 
 ### Arduino
@@ -64,20 +70,8 @@ For sake of semplicity  in the remainder of the this document the nodejs script 
 
 ## Enumerating resources
 
-The resources available on each device will be enumerated; this this creates a sort of pointer to access the resources by the framework.
-
-Resources' enumeration requires to have the relative xml description files, within the home of our smartphone internal storage. These files can be found in the [SandroidE binaries zip package](https://github.com/SAndroidEOfficial/framework/releases/latest).
-
-It is sufficient to upload them to the root of smartphone internal storage, to make it work.
-**VERY IMPORTANT**: withouth these files, the enumeration of resources and the following steps will not be possible.
-
-![xml-files-to-device-int-storage-600px.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/845629722-xml-files-to-device-int-storage-600px.jpg)
-
-After this step, it is necessary to  enumerate the device resources. This operation is achieved by means of the BLEEMbeddedFlasher App. This App basically creates a match 
+The resources available on each device will be enumerated; this this creates a sort of pointer to access the resources by the framework.This operation is achieved by means of the BLEEMbeddedFlasher App. This App basically creates a match 
 between every BLE device connected with the smartphone and a name that will be used in the Android code.
-To install the BLEEMbeddedFlasher App on your smartphone, you have to copy the relative .apk file on your smartphone (connect your smartphone to a PC and simply copy the file). You can find the
-"flasher.apk" file in the .zip Sandroide library.
-> **NOTE**: Before installing an App starting from its .apk file, you need to give your phone the possibility of installing App from Unknnown sources; if can select this option from the "Security" voice of the "Settings" menù. After that, open the Folder manager on your smartphone and simply click on the "flasher.apk" file.
 
 Now start the BLEEmbeddedFlasher app to enumerate the device resources.
 
@@ -106,68 +100,7 @@ In case the file already exists, because of a previous configuration procedure, 
 
 ---
 
-## App development
-
-First of all install [Android Studio](https://developer.android.com/studio/index.html), the official development environment to develop Android apps.
-
----
-
-### Creating the project
-
-Start creating a project, with an empty activity, supporting the latest Android version.
-
-![sarduinorasp.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/2614958696-sarduinorasp.jpg)
-
-Choose the latest Android API available:
-
-![arduino-app-dev-11.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/3181259966-arduino-app-dev-11.jpg)
-
-Select to create an empty activity which would be filled with our app's layout:
-
-![arduino-app-dev-12.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/1448415725-arduino-app-dev-12.jpg)
-
-Take the default suggested *MainActivity.java* as name for our home activity:
-
-![arduino-app-dev-13.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/4159635791-arduino-app-dev-13.jpg)
-
----
-
-### Sandroide Library inclusion
-
-Copy the *SAndroidE.aar* file from the [Sandroide binaries zip](https://github.com/SAndroidEOfficial/framework/releases/latest) to your app's **libs** folder.
-
-![arduino-app-dev-2.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/2052142795-arduino-app-dev-2.jpg)
-
-Then add the following lines into your app's *build.gradle* file and click on *Sync now* to include the library into your project.
-
-```
-allprojects {
-    repositories {
-        jcenter()
-        flatDir {
-            dirs 'libs'
-        }
-    }
-}
-
-dependencies {
-    compile(name:'SAndroidE', ext:'aar')
-}
-```
-
-Your build.gradle should resemble like the one in the figure below:
-
-![arduino-app-dev-3.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/424208369-arduino-app-dev-3.jpg)
-
-Now the application has access to SAndroidE library classes.
-
-> **NOTE**: SAndroidE is currently provided as *.aar* Android library file, instead of the common Java library format (*.jar*), 
-to let your App automatically inherit all the permissions required by SAndroidE framework for 
-working correctly with your devices.
-
----
-
-### Writing the app
+## Writing the app
 
 ### App's layout
 
