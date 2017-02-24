@@ -1,3 +1,5 @@
+# Basics
+
 1. [Home](Home)
 1. [Install SAndroidE](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE)
 
