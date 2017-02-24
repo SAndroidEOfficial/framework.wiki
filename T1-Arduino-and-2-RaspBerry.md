@@ -66,13 +66,12 @@ For sake of semplicity  in the remainder of the this document the nodejs script 
 
 The resources available on each device will be enumerated; this this creates a sort of pointer to access the resources by the framework.
 
-Resources' enumeration requires to have the relative [xml description files](05-Configuration files) within the home of our smartphone internal storage. 
-It is sufficient to upload them to the smartphone to make it work.
+Resources' enumeration requires to have the relative xml description files, within the home of our smartphone internal storage. These files can be found in the [SandroidE binaries zip package](https://github.com/SAndroidEOfficial/framework/releases/latest).
+
+It is sufficient to upload them to the root of smartphone internal storage, to make it work.
 **VERY IMPORTANT**: withouth these files, the enumeration of resources and the following steps will not be possible.
 
 ![xml-files-to-device-int-storage-600px.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/845629722-xml-files-to-device-int-storage-600px.jpg)
-
-Mandatory files to include are: *devices.xml*, *bledeviceparsers.xml* and *bledataclustermodels.xml*. Example of these files can be found in the [SandroidE binaries zip package](https://github.com/SAndroidEOfficial/framework/releases/latest). 
 
 After this step, it is necessary to  enumerate the device resources. This operation is achieved by means of the BLEEMbeddedFlasher App. This App basically creates a match 
 between every BLE device connected with the smartphone and a name that will be used in the Android code.
