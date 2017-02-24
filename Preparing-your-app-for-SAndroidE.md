@@ -3,6 +3,7 @@ Some steps are common to all SAndroidE based projects. These steps are needed to
 These steps are in order:
 1. Copy SAndroidE XML files to your smartphone
 1. Install the Flasher app to your smartphone
+1. Install Android Studio
 1. Prepare your Android application for SAndroidE
 1. Implement your app logic
 
@@ -21,6 +22,10 @@ Second step is to copy the flasher.apk file contained in the [SAndroidE zip bina
 Before installing an App starting from its .apk file, you need to give your phone the possibility of installing App from Unknown sources. You can select this option from the *Security* voice of the *Settings* menu. 
 
 After that, open any *File manager* application you may have installed in your smartphone (such as the *Archive* app)  and simply click on the "flasher.apk" file.
+
+## Install Android Studio
+
+Of course you must install [Android Studio](https://developer.android.com/studio/index.html), the official development environment to develop Android Apps. 
 
 ## Prepare your Android application for SAndroidE
 
