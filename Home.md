@@ -1,16 +1,6 @@
 # SAndroidE Documentation
 1. [Home](Home)
 1. [Install SAndroidE](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE)
-1. [Functional Diagram](02-Functional-Diagram)
-1. [Install SandroidE](03-Install-SAndroidE)
-1. [The Apps](04-The-Apps)
-1. [Configuration files](05-Configuration-files)
-    - [devices.xml](06-devices.xml)
-    - [bleresources.xml](07-bleresources.xml)
-    - [bledeviceparsers.xml](08-bledeviceparsers.xml)
-    - [bledataclustersmodel.xml](09-bledataclustersmodel.xml)
-    - [bleparses.xml](10-bleBeaconParses.xml)
-
 
 # Tutorials
 1. [Preparing your app for SAndroidE](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE)
@@ -22,3 +12,13 @@
 1. [T3 Buttons and Alarms](T3-Buttons-and-Alarms)
 1. [T4 Sensing Temperature](T4-Sensing-Temperature)
 
+# Technical Documentation
+1. [Functional Diagram](02-Functional-Diagram)
+1. [Install SandroidE](03-Install-SAndroidE)
+1. [The Apps](04-The-Apps)
+1. [Configuration files](05-Configuration-files)
+    - [devices.xml](06-devices.xml)
+    - [bleresources.xml](07-bleresources.xml)
+    - [bledeviceparsers.xml](08-bledeviceparsers.xml)
+    - [bledataclustersmodel.xml](09-bledataclustersmodel.xml)
+    - [bleparses.xml](10-bleBeaconParses.xml)
