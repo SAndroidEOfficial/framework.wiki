@@ -26,6 +26,13 @@ communicating with smartphone via Bluetooth communication fournished by the BLE 
 
 ---
 
+## Prepare your app for SAndroidE
+
+Some steps are common to all SAndroidE based projects. Please follow our [Prepare your app for SAndroidE guide](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE) before proceeding with next steps.
+
+
+---
+
 ## Usage
 
 Implementation consists of three steps:
@@ -34,12 +41,6 @@ Implementation consists of three steps:
 1. Enumerating the resources provided by external devices we want to interact with (only the first time); with this operation, the files necessary to make the smartphone and the external device 
 communicate are uploaded into the smartphone, allowing it to establish such communication.
 1. Developing an Android App which exploits the SAndrodE framework to implement the desired application logic.
-
----
-
-## Prepare your app for SAndroidE
-
-Some steps are common to all SAndroidE based projects. Please follow our [Prepare your app for SAndroidE guide](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE) before proceeding with next steps.
 
 ---
 
