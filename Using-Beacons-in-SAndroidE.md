@@ -30,14 +30,19 @@ To use beacons in your application you should essentially perform two steps:
 
 ---
 
+## Prepare your app for SAndroidE
+
+Some steps are common to all SAndroidE based projects. Please follow our [Prepare your app for SAndroidE guide](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE) before proceeding with next steps.
+
+---
+
 ## Using beacons in your application
 
 > NOTE: You may find the full source of this application [here](https://github.com/SAndroidEOfficial/sandroide-beacons)
 
-As written in the [Getting Started](https://github.com/SAndroidEOfficial/framework/wiki/01-Getting-Started#user-content-app-development), the first step of any SAndroidE-based project, is always to create a new project and include the SAndroidE library.
-Additionally, you will have to add SandroidE and Altbeacon dependencies in the [build.gradle](https://github.com/SAndroidEOfficial/sandroide-beacons/blob/master/example-app/app/build.gradle).
+To support beacons we need to add the additional Altbeacon library to the dependencies in our [build.gradle](https://github.com/SAndroidEOfficial/sandroide-beacons/blob/master/example-app/app/build.gradle) file.
 
-Then, to enable beacons into your application you should:
+Then, to enable beacons into your application we should:
 
 1.Add a new activity inside of the *application* tag of your [AndroidManifest.xml](https://github.com/SAndroidEOfficial/sandroide-beacons/blob/master/example-app/app/src/main/AndroidManifest.xml) file. This activity named *BeaconTagActivity* is included within the SAndroidE library and it allows to detect beacons and assign them a tag. Tags may then be used within your application to easily define actions when one of their assigned beacons come in range.
 
