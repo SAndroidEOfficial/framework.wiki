@@ -1,3 +1,5 @@
+> NOTE: You may find the full source of this application [here](https://github.com/SAndroidEOfficial/sandroide-beacons)
+
 # Introduction
 
 > NOTE: This tutorial should be tested and confirmed with [Beta 0.4 version here](https://github.com/SAndroidEOfficial/framework/releases/tag/v0.4-beta-gio). When tutorial will be fixed and Beta 0.4 confirmed to be ok, the changes from branch *gio* should be merged to *master* branch. Then a new release named *v0.4-beta* @ master branch should be created and the old tag *v0.4-beta-gio* may then be removed
@@ -37,8 +39,6 @@ Some steps are common to all SAndroidE based projects. Please follow our [Prepar
 ---
 
 ## Using beacons in your application
-
-> NOTE: You may find the full source of this application [here](https://github.com/SAndroidEOfficial/sandroide-beacons)
 
 To support beacons we need to add the additional Altbeacon library to the dependencies in our [build.gradle](https://github.com/SAndroidEOfficial/sandroide-beacons/blob/master/example-app/app/build.gradle) file.
 
