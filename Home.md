@@ -11,7 +11,9 @@
     - [bledataclustersmodel.xml](09-bledataclustersmodel.xml)
     - [bleparses.xml](10-bleBeaconParses.xml)
 
+
 # Tutorials
+1. [Preparing your app for SAndroidE](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE)
 1. [Using RedBear Nano with SAndroidE](Using-RedBear-Nano-with-SAndroidE)
 1. [Using Flic Buttons](https://github.com/SAndroidEOfficial/framework/wiki/Using-Flic-Buttons-with-SAndroidE)
 1. [Using Beacons with SAndroidE](https://github.com/SAndroidEOfficial/framework/wiki/Using-Beacons-in-SAndroidE)
