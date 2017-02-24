@@ -37,10 +37,12 @@ Here you can see the logic of this application...
 
 # Usage
 
+> NOTE: You may find the full source of this application [here](https://github.com/SAndroidEOfficial/sandroide-arduino-raspberry)
+
 Implementation consists of three steps:
 
 1. Devices firmware flashing (if needed)during this operation, the software necessary for the correct functioning of the involved devices (Arduino UNO and BLE Shield, and Raspberry Pi) is uploaded on them.
-1. Enumeratingnumerating the resources provided by external devices we want to interact with (only the first time); with this operation, the files necessary to make the smartphone and the external device 
+1. Enumerating the resources provided by external devices we want to interact with (only the first time); with this operation, the files necessary to make the smartphone and the external device 
 communicate are uploaded into the smartphone, allowing it to establish such communication.
 1. Developing an Android app which exploits the SAndrodE framework to implement the desired application logic.
 
