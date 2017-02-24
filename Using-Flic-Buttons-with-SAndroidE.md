@@ -17,13 +17,17 @@ Using a Flic button is as easy as:
 1. [SAndroidE zip package](https://github.com/SAndroidEOfficial/framework/releases/latest): download and extract the zip file
 1. Basic [programming knowledge of Android applications](http://developer.android.com)
 1. [Flic buttons](https://flic.io/)
+---
+
+## Prepare your app for SAndroidE
+
+Some steps are common to all SAndroidE based projects. Please follow our [Prepare your app for SAndroidE guide](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE) before proceeding with next steps.
 
 ---
 
-## Detecting flic
+## Detecting flic buttons
 
-As written in the [Getting Started](https://github.com/SAndroidEOfficial/framework/wiki/01-Getting-Started#user-content-app-development), the first step of any SAndroidE-based project, is always to create a new project and include the SAndroidE library.
-Then we need to assign each flic button a name. We can do it by starting the Flasher application. 
+To use flic buttons we need first to assign them a name. We can do it by starting the Flasher application. 
 
 ![Starting the flasher app](images/TutorialFlic/flic-begin.jpg)
 
