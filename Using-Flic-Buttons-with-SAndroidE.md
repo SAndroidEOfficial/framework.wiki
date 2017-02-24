@@ -1,3 +1,5 @@
+> NOTE: You may find the full source of this application [here](https://github.com/SAndroidEOfficial/sandroide-flic)
+
 # Introduction
 
 SAndroidE allows your app to easily detect and react to Flic Buttons click.
