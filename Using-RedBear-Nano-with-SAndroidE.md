@@ -75,7 +75,7 @@ After that, on the main menu we click on the *Show Stored Resources*, to see the
 
 As shown in the picture below Nano can work in two modes:
 
-![stored resources](images/TutorialNano/nano2modes.png)
+![stored resources](images/TutorialNano/nano2modes.jpg)
 
 *User mode* enables 6 analog inputs, while the *default mode* only has 3 analog inputs. Make your choice and use the mode which better suits your requirements.
 
