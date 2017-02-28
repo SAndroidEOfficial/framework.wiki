@@ -77,13 +77,11 @@ Identifiers of stored resources will be required when writing our application.
 
 ## Writing the Android Application
 
-After creating a new Android project, and selecting the API 19 as minimum supported SDK (this must be the same as the minimum-sdk supported by the SAndroidE library), we need to:
+### The Layout file
 
-1. copy the *SAndroidE.aar* file from the *Sandroide zip binary package* into the *libs* folder of the application
-1. modify the [build.gradle](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/build.gradle) file by adding lines to include the SAndroidE library when compiling
-1. modify the [AndroidManifest.xml](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/AndroidManifest.xml) by adding the attribute *android:name="it.unibs.sandroide.lib.activities.SandroideApplication"* to the application tag.
-1. create a [layout file](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/res/layout/activity_main.xml) which includes the User interface for our application
-1. create the [activity](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/java/com/example/giova/nano/MainActivity.java) containing the logic of our app.
+The layout file for our applicaiton, which is the applicaiton User Interface, is very simple. It contains only three TextView to show the analog value of the Trimmer and the states of Button and Led.
+
+You can find the source code [here](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/res/layout/activity_main.xml)
 
 
 ### The Activity file
@@ -107,10 +105,11 @@ Then in the *OnCreate* method these variables must be connected to nano pins usi
     nanoTrimmer = (BLEGeneralIO) BLEContext.findViewById("nano_rbs_general_io_4");
 ```
 
-To finish, we implement the logic for each pin always within the *OnCreate* method:
+To finish, we implement the logic for each pin always within the *OnCreate* method. 
+
+First we define the trimmer as *GENERAL_IO_AI*, which stands for analog input pin. When a new value is received in the method *onAnalogValueChanged*, we display it to the trimmer *TextView*.
 
 ```
-
         if (nanoTrimmer!=null) {
             nanoTrimmer.setOnGeneralIOEventListener(new BLEOnGeneralIOEventListener() {
                 @Override
@@ -162,7 +161,11 @@ To finish, we implement the logic for each pin always within the *OnCreate* meth
                 }
             });
         }
+```
 
+Then we define the led as *GENERAL_IO_DO*, which stands for digital output. Each time its state change (method *onDigitalOutputValueChanged* is invoked), we update the Led state *TextView* on the User Interface.
+
+```
 
         if (nanoLed!=null) {
             nanoLed.setOnGeneralIOEventListener(new BLEOnGeneralIOEventListener() {
@@ -213,7 +216,11 @@ To finish, we implement the logic for each pin always within the *OnCreate* meth
                 }
             });
         }
+```
 
+For last, we define the button pin as *GENERAL_IO_DI*, which stands for digital input. Each time its state change (method *onDigitalInputValueChanged* is invoked), we update the Button state *TextView* on the User Interface and we change the value of the led pin using the *setDigitalValueHigh* method.
+
+```
         if (nanoButton!=null) {
             nanoButton.setOnGeneralIOEventListener(new BLEOnGeneralIOEventListener() {
                 @Override
@@ -281,6 +288,8 @@ To finish, we implement the logic for each pin always within the *OnCreate* meth
             });
         }
 ```
+
+> NOTE: You may find full source of this activity [here](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/java/com/example/giova/nano/MainActivity.java)
 
 
 ---
