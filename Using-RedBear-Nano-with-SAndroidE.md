@@ -79,7 +79,7 @@ Identifiers of stored resources will be required when writing our application.
 
 ### The Layout file
 
-The layout file, that is the file containing the application User Interface, is very simple. It contains only three TextView to show the analog value of the Trimmer and the states of Button and Led.
+The layout file, that is the file containing the application User Interface, is very simple. It contains only some *TextView* to show the analog value of the Trimmer and the states of Button and Led.
 
 You can find the source code [here](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/res/layout/activity_main.xml)
 
