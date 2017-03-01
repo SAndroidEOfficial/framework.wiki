@@ -97,7 +97,7 @@ Your application must extend SandroideBaseApplication! You need to modify your *
 Your activity must extend SandroideBaseActivity! You should modify your activity java file in this way:
 
 ```
-     public class MainActivityNano extends SandroideBaseActivity {
+     public class MainActivity extends SandroideBaseActivity {
           // YOUR ACTIVITY CODE
           // YOUR ACTIVITY CODE
           // YOUR ACTIVITY CODE
