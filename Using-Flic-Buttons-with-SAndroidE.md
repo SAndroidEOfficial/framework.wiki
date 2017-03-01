@@ -54,15 +54,6 @@ As you can see 2 resources of type ble_button are created, named  *white_flicbut
 
 ## Writing the Android Application
 
-After creating a new Android project, and selecting the API 19 as minimum supported SDK (this must be the same as the minimum-sdk supported by the SAndroidE library), we need to:
-
-1. copy the *SAndroidE.aar* file from the *Sandroide zip binary package* into the *libs* folder of the application
-1. modify the [build.gradle](https://github.com/SAndroidEOfficial/sandroide-flic/blob/master/example-app/app/build.gradle) file by adding lines to include the SAndroidE library when compiling
-1. modify the [AndroidManifest.xml](https://github.com/SAndroidEOfficial/sandroide-flic/blob/master/example-app/app/src/main/AndroidManifest.xml) by adding the attribute *android:name="it.unibs.sandroide.lib.activities.SandroideApplication"* to the application tag.
-1. create a [layout file](https://github.com/SAndroidEOfficial/sandroide-flic/blob/master/example-app/app/src/main/res/layout/activity_main.xml) which includes the User interface for our application
-1. create the [activity](https://github.com/SAndroidEOfficial/sandroide-flic/blob/master/example-app/app/src/main/java/com/example/giova/flic/MainActivity.java) containing the logic of our app.
-
-
 ### The Activity file
 
 As you can see from the [example activity](https://github.com/SAndroidEOfficial/sandroide-flic/blob/master/example-app/app/src/main/java/com/example/giova/flic/MainActivity.java), it must inherit from *SandroideBaseActivity* in order to let SAndroidE execute some tasks like initialization and checking that Android permissions have been correctly granted from the user.
