@@ -108,4 +108,4 @@ Your activity must extend SandroideBaseActivity! You should modify your activity
 
 ## Implement your app logic
 
-Now, you are ready to implement your own application business logic inside of your application. Please read our [Tutorials](https://github.com/SAndroidEOfficial/framework/wiki#tutorials) for examples on how to interact with some SAndroidE compatible devices.
+Now, you are ready to implement your own application business logic inside of your application. You can now proceed to our [Tutorials Section](https://github.com/SAndroidEOfficial/framework/wiki#tutorials) to learn by examples.
