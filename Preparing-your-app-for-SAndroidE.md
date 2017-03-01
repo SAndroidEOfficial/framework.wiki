@@ -82,9 +82,9 @@ Now the application has access to SAndroidE library classes.
 > **NOTE**: SAndroidE is currently provided as *.aar* Android library file, instead of the common Java library format (*.jar*), to let your App automatically inherit all the permissions required by SAndroidE framework for 
 working correctly with your devices.
 
-### Inherits from *SandroideBaseApplication*
+### Inherits from *SandroideApplication*
 
-Your application must extend *SandroideBaseApplication*! You need to modify your *AndroidManifest.xml* file by adding the attribute *android:name="it.unibs.sandroide.lib.activities.SandroideApplication"* to the application tag, as shown in this example:
+Your application must extend *SandroideApplication*! You need to modify your *AndroidManifest.xml* file by adding the attribute *android:name="it.unibs.sandroide.lib.activities.SandroideApplication"* to the application tag, as shown in this example:
 
 ```
    <application android:allowBackup="true" android:label="@string/app_name"`
