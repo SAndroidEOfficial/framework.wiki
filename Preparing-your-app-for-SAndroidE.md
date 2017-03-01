@@ -108,12 +108,4 @@ Your activity must extend SandroideBaseActivity! You should modify your activity
 
 ## Implement your app logic
 
-Now, you are ready to implement your own application business logic inside of your application. We prepared some tutorials and example applications to show how to interact with each SAndroidE supported device:
-
-1. [Using RedBear Nano with SAndroidE](Using-RedBear-Nano-with-SAndroidE)
-1. [Using Flic Buttons](https://github.com/SAndroidEOfficial/framework/wiki/Using-Flic-Buttons-with-SAndroidE)
-1. [Using Beacons with SAndroidE](https://github.com/SAndroidEOfficial/framework/wiki/Using-Beacons-in-SAndroidE)
-1. [Using Arduino with SAndroidE](01-Getting-Started)
-1. [Arduino + 2 Raspberry Pi model 3](T1-Arduino-and-2-RaspBerry)
-1. [T3 Buttons and Alarms](T3-Buttons-and-Alarms)
-1. [T4 Sensing Temperature](T4-Sensing-Temperature)
+Now, you are ready to implement your own application business logic inside of your application. Please read our [Tutorials](https://github.com/SAndroidEOfficial/framework/wiki#tutorials) for examples on how to interact with some SAndroidE compatible devices.
