@@ -87,9 +87,11 @@ working correctly with your devices.
 Your application must extend *SandroideApplication*! You need to modify your *AndroidManifest.xml* file by adding the attribute *android:name="it.unibs.sandroide.lib.activities.SandroideApplication"* to the application tag, as shown in this example:
 
 ```
-   <application android:allowBackup="true" android:label="@string/app_name"`
-        `android:icon="@mipmap/ic_launcher"`
-        `android:name="it.unibs.sandroide.lib.activities.SandroideApplication">`
+   <application 
+        android:allowBackup="true" 
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:name="it.unibs.sandroide.lib.activities.SandroideApplication">
 ```
 
 ### Inherits from *SandroideBaseActivity*
