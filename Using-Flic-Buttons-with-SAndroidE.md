@@ -112,3 +112,16 @@ public class MainActivityFlic extends SandroideBaseActivity {
 ```
 
 As you can see using Flic Buttons is really easy. You can find the full source code within our [example application](https://github.com/SAndroidEOfficial/sandroide-flic/)
+
+### The Activity file
+
+AS you can see at this [link](https://github.com/SAndroidEOfficial/sandroide-flic/blob/master/example-app/app/src/main/res/layout/activity_main.xml) You have to change your activity_main.xml as weel, adding the lines of code that identify your textView:
+
+```
+<TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hello World!"
+        />
+```
