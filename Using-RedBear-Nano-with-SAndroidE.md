@@ -102,7 +102,7 @@ Some class variables related to *SAndroidE* must be defined:
     BLEGeneralIO nanoTrimmer;
 ```
 
-Then in the *OnCreate* method these variables must be connected to nano pins using the pin identifiers given by the flasher application. 
+Then we connect these variables to nano pins using the resource identifiers given by the flasher application. 
 
 
 ```
@@ -111,7 +111,7 @@ Then in the *OnCreate* method these variables must be connected to nano pins usi
     nanoTrimmer = (BLEGeneralIO) BLEContext.findViewById("nano_rbs_general_io_4");
 ```
 
-To finish, we implement the logic for each pin always within the *OnCreate* method. 
+To finish, we implement the logic for each pin. 
 
 First we define the trimmer as *GENERAL_IO_AI*, which stands for analog input pin. When a new value is received in the method *onAnalogValueChanged*, we display it to the trimmer *TextView*.
 
