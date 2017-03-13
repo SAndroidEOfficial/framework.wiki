@@ -39,7 +39,7 @@ Here you can see the logic of this application...
 
 ### Mount the circuit
 
-You are almost done! One of the last passages is the mounting of the circuit, as you can see in the following picture:
+In the following picture you can see how to mount the hardware to be ready for test your App:
 
 > **NOTE**: Unfortunately, we don't have the correct image for the RedBear BLE Shield, so you wont see it in the figure. Anyway, the pin are exactly the same, so it shouldn't be a problem to connect them.
 
