@@ -37,6 +37,16 @@ Here you can see the logic of this application...
 
 ---
 
+### Mount the circuit
+
+You are almost done! One of the last passages is the mounting of the circuit, as you can see in the following picture:
+
+> **NOTE**: Unfortunately, we don't have the correct image for the RedBear BLE Shield, so you wont see it in the figure. Anyway, the pin are exactly the same, so it shouldn't be a problem to connect them.
+
+![Schema2.png](images/Tutorial2/Schema2.png)
+
+---
+
 ## Prepare your app for SAndroidE
 
 Some steps are common to all SAndroidE based projects. Please follow our [Prepare your app for SAndroidE guide](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE) before proceeding with next steps.
@@ -631,16 +641,6 @@ public class MainActivity extends AppCompatActivity {
 ```
 
 > **NOTE**: As you can see from the source code above, in the *onDigitalInputValueChanged* method for Raspberry buttons, the state of the button is tested against the value zero (which means *HIGH value* in our Raspberry configuration), as opposed to the code implemented for Arduino button, where the button state is tested against 1 (which is the *HIGH value* in our Arduino configuration). This behaviour is related to the circuit design of the button stage, because the Raspberry GPIO used is pulled up by default on input state (Arduino GPIO input is always in high impedance configuration). Changing the Raspberry GPIO input configuration (and obviously the circuit design properly) it's possible force the same behaviour for all the buttons.
-
----
-
-### Mount the circuit
-
-You are almost done! One of the last passages is the mounting of the circuit, as you can see in the following picture:
-
-> **NOTE**: Unfortunately, we don't have the correct image for the RedBear BLE Shield, so you wont see it in the figure. Anyway, the pin are exactly the same, so it shouldn't be a problem to connect them.
-
-![Schema2.png](images/Tutorial2/Schema2.png)
 
 ---
 
