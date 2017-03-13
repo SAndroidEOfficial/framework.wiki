@@ -27,6 +27,9 @@ Here you can see the logic of this application...
 
 1. One *[Arduino UNO](https://www.arduino.cc/)*
 1. One *[BLE Shield v2.0 or later](http://redbearlab.com/bleshield/)* from RedBearLab
+1. 3 breadboard buttons
+1. 3 LED
+1. 4 220Ω resistors
 1. A USB cable to connect Arduino to the PC
 1. Two *[Raspberry Pi 3](https://www.raspberrypi.org/products/raspberry-pi-3-model-b/)*
 1. A smartphone supporting Bluetooth 4.0-4.1 (aka Bluetooth Smart)
