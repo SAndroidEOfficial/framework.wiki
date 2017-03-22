@@ -2,8 +2,6 @@
 
 # Introduction
 
-> NOTE: This tutorial should be tested and confirmed with [Beta 0.4 version here](https://github.com/SAndroidEOfficial/framework/releases/tag/v0.4-beta-gio). When tutorial will be fixed and Beta 0.4 confirmed to be ok, the changes from branch *gio* should be merged to *master* branch. Then a new release named *v0.4-beta* @ master branch should be created and the old tag *v0.4-beta-gio* may then be removed
-
 SAndroidE supports the use of [BLE Beacons](https://en.wikipedia.org/wiki/Bluetooth_low_energy_beacon) leveraging on the management layer provided by the famous [AltBeacon library](http://altbeacon.org). Currently SAndroidE is compatible with [Estimote](http://estimote.com/) and [Gimbal](http://gimbal.com/) beacons, but it may also detect any beacon transmitting one or more of the following message formats:
 
 * [Eddystone](https://developers.google.com/beacons/eddystone) messages: Eddystone-UID, Eddystone-URL and Eddystone-TLM
@@ -26,7 +24,6 @@ To use beacons in your application you should essentially perform two steps:
 1. A micro USB cable to deploy application to your smartphone
 1. [Android Studio](https://developer.android.com/studio/index.html)
 1. [SAndroidE zip package](https://github.com/SAndroidEOfficial/framework/releases/download/v0.4-beta-gio/sandroide-bin-v0.4-beta.zip): download and extract the zip file
-> NOTE: This tutorial should be tested and confirmed with version 0.4 (Beta)!
 1. Basic [programming knowledge of Android applications](http://developer.android.com)
 1. At least one beacon (see above for the list of supported devices)
 
@@ -70,7 +67,14 @@ Then, to enable beacons into your application we should:
              android:layout_height="wrap_content"
              android:text="Configure Tags"
              android:onClick="startTagConfiguration" />
+
+         <ListView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:id="@+id/logList" />
 ```
+
+> NOTE : ListView is here only used for demonstration, to show each message arrived from beacon on the User Interface.
 
 3.Then in our *MainActivity.java* file:
 
@@ -115,7 +119,7 @@ public class MainActivity extends SandroideBaseActivity implements BeaconConsume
         BeaconTags.getInstance().initLayouts(beaconManager,"sky");
         BeaconTags.getInstance().initLayouts(beaconManager,"ice");
 		
-		mLogList=(ListView) findViewById(R.id.logList);
+	mLogList=(ListView) findViewById(R.id.logList);
         logLinesAdapter = new ArrayAdapter(this, android.R.layout.simple_list_item_1, logLines);
         mLogList.setAdapter(logLinesAdapter);
     }
@@ -155,15 +159,13 @@ public class MainActivity extends SandroideBaseActivity implements BeaconConsume
         BeaconTags.getInstance().addRangeNotifierForTag(beaconManager, "near", new TagRangeNotifier() {
             @Override
             public void onTaggedBeaconReceived(BeaconMsgBase b) {
-                addLogLine(String.format("NEAR Beacon in range for tag:%s, key:%s, ids:%s","near", b.getParserSimpleClassname(), b.getIdentifiers().toString()));
-
-                BeaconMsgBase beac = new BeaconMsgNearable(b).parse();
+                BeaconMsgNearable beac = (BeaconMsgNearable) (new BeaconMsgNearable(b).parse());
                 if (beac!=null) {
-                    addLogLine(String.format("Found my nearable: %s",beac.toString()));
-                    Log.i(TAG,String.format("Found my nearable: %s",beac.toString()));
+                    addLogLine(String.format("Found nearable! Temp:%s, AX: %s, AY: %s, AZ: %s",Double.valueOf(Math.round(beac.getTemp())),beac.getAccellX(),beac.getAccellY(),beac.getAccellZ()));
+                    Log.i("MainActivityBeacon",String.format("Found my nearable: %s",beac.toString()));
                 } else {
                     addLogLine(String.format("This is not a nearable message: %s",b.getKeyIdentifier()));
-                    Log.e(TAG,String.format("This is not a nearable message: %s",b.getKeyIdentifier()));
+                    Log.e("MainActivityBeacon",String.format("This is not a nearable message: %s",b.getKeyIdentifier()));
                 }
             }
         });
@@ -207,9 +209,9 @@ As you can see from the code above:
         runOnUiThread(new Runnable() {
             @Override
             public void run() {
-            logLines.add(0,String.format("%s %s",new Date().getSeconds(),s));
-            if (logLines.size()>10) logLines.remove(logLines.size()-1);
-            logLinesAdapter.notifyDataSetChanged();
+                logLines.add(0,String.format("%s %s", Calendar.getInstance().get(Calendar.SECOND),s));
+                if (logLines.size()>10) logLines.remove(logLines.size()-1);
+                logLinesAdapter.notifyDataSetChanged();
             }
         });
     }
@@ -234,6 +236,8 @@ The *BeaconTagActivity* User Interface offers two tabs: *Beacons Nearby* and *Ta
 The *Beacons Nearby* tab gives you a list of the real time messages received from beacons near the smarthpone. Each message identifies a beacon, but a beacon can be configured with vendor-provided dedicated apps, to transmit more than one message at a time, also with different time intervals. 
 
 ![Beacons Nearby tab](images/TutorialBeacons/beacons-nearby.jpg)
+
+> NOTE: If no beacons are displayed, double check that you gave required permissions to the app and try turning GPS on.
 
 For each message these attributes are displayed:
 
