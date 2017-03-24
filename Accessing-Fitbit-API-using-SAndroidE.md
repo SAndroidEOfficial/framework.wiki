@@ -83,3 +83,10 @@ To access the Fitbit API from your SAndroidE application you should:
                         }
                     });
 ```
+
+Code above uses the *daily_activity_summary* from the [api_fitbit_v1 specification](https://github.com/SAndroidEOfficial/framework/tree/master/library/src/main/res/raw/api_fitbit_v1.json), to get a summary of daily activities in a specific date (minus means *currently logged in* in Fitbit API).
+
+> NOTE: Please note that the SAndroidE specification included in [api_fitbit_v1 specification.json](https://github.com/SAndroidEOfficial/framework/tree/master/library/src/main/res/raw/api_fitbit_v1.json) is 1-1 with the [related Fitbit specification](https://dev.fitbit.com/docs/body/), that is it contains exactly one method for each method provided by the Fitbit counterpart. Parameters for each method also have same names as those mentioned in the Fitbit specification.
+
+> NOTE: You can create, at anytime, your custom specification, by creating the *raw* resource folder in your application and a new file *api_whatyouwant.json* inside. For simplicity you can copy/paste the JSON specification from an [existing specification](https://github.com/SAndroidEOfficial/framework/tree/master/library/src/main/res/raw/) and modify it to your needs.
+
