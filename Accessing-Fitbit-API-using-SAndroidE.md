@@ -1,4 +1,4 @@
-> NOTE: You may find the full source of this application [here](https://github.com/SAndroidEOfficial/sandroide-fitbit)
+> NOTE: You may find the full source code of this application [here](https://github.com/SAndroidEOfficial/sandroide-fitbit)
 
 # Introduction
 
@@ -6,7 +6,7 @@
 
 ## Requirements
 
-1. A smartphone supporting Bluetooth 4.0-4.1 (aka Bluetooth Smart)
+1. An Android smartphone
 1. A micro USB cable to deploy application to your smartphone
 1. [Android Studio](https://developer.android.com/studio/index.html)
 1. [SAndroidE zip package](https://github.com/SAndroidEOfficial/framework/releases/download/v0.5-beta/sandroide-bin-v0.5-beta.zip): download and extract the zip file
@@ -22,10 +22,31 @@ Some steps are common to all SAndroidE based projects. Please follow our [Prepar
 
 ## Accessing the Fitbit API from your SAndroidE application
 
-We should:
+To access the Fitbit API from your SAndroidE application you should:
 
+1.First register a Fitbit developer account on *dev.fibit.com* and create a new app to get keys to put in your SAndroidE application. 
 
-1.Add a new activity inside of the *application* tag of your [AndroidManifest.xml](https://github.com/SAndroidEOfficial/sandroide-fitbit/blob/master/example-app/app/src/main/AndroidManifest.xml) file. This activity named *Oauth2Activity* is included within the SAndroidE library and it allows to perform OAuth2 authentication required to get user's activity data.
+![Register your Fitbit App](images/TutorialFitbit/dev-fitbit-com.jpg)
+
+> NOTE: You need to select *Server* as Authentication Type. Other parameters may be filled as you want. Please pay attention to the *Callback URL*: this is usually a public page related to your app, but may in fact be any existing public address on the internet. Only take care to use this same URL in your SAndroidE code in steps below.
+
+In your Android application you should:
+
+2.Add INTERNET permission to your [AndroidManifest.xml](https://github.com/SAndroidEOfficial/sandroide-fitbit/blob/master/example-app/app/src/main/AndroidManifest.xml)
+
+```
+    <manifest>
+
+        <uses-permission android:name="android.permission.INTERNET" />
+
+        <application>
+        ....
+        </application>
+
+    </manifest>
+```
+
+3.Add a new activity inside of the *application* tag. This activity named *Oauth2Activity* is included within the SAndroidE library and it allows to perform OAuth2 authentication, which is mandatory to access the Fitbit user's data.
 
 ```
         <activity android:name="it.unibs.sandroide.lib.item.restapi.Oauth2Activity"
@@ -33,12 +54,24 @@ We should:
         </activity>
 ```
 
-3.Then in our *MainActivity.java* file:
+4.In your activity create a RestAPI object and prepare it for Fitbit:
 
-3.1 Extend the activity from *SandroideBaseActivity*;
 
-3.1 Create RestAPI object 
+```
+        try {
+            // You need to create a Fitbit developer account on dev.fitbit.com, and generate a new app, to get a valid oauth2_client_id
+            fitbitAPI = new RestAPI(this,"api_fitbit_v1",new JSONObject()   // this is the name of the sandroide json file containing the Fitbit api specification
+                    .put("oauth2_clientid", "228CLH")                   // this is your fitbit app OAuth 2.0 Client ID, generated on dev.fitbit.com
+                    .put("redirect_uri", URLEncoder.encode("https://www.example.com/index.html?","UTF-8"))  // this must match with the url entered for your fitbit app on dev.fitbit.com
+                    .put("expires_in", 604800)
+                    .put("scope", "activity%20heartrate%20location%20nutrition%20profile%20settings%20sleep%20social%20weight")); // this is the list of permissions request from this android app
 
-To access the Fitbit api, you should register a Fitbit developer account and create a new app on *dev.fibit.com*, to get paramters and credentials to set in your SAndroidE app.
+        } catch (JSONException e) {
+            e.printStackTrace();
+        } catch (UnsupportedEncodingException e) {
+            e.printStackTrace();
+        }
+```
+Here we use the *api_fitbit_v1* specification and parameters generated in Step 1 of this tutorial.
 
-create the RestAPI object to use the fitbit_v1.json api specification file. This file is included within the Sandroide binary library. For a list of all the APIs available, just access [this folder](). Each json file represents an API, so you should use the file name, withouth *.json* extension, within the *new RestAPI()* function
+> NOTE: API specifications currently supported by SAndroidE are all included in *SAndroidE.aar* as *raw* resources. For API names and specifications, please watch this [folder](https://github.com/SAndroidEOfficial/framework/tree/master/library/src/main/res/raw) for files starting with *api_* prefix and ending with *.json* suffix.
