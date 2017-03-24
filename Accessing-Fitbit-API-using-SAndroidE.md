@@ -30,9 +30,7 @@ To access the Fitbit API from your SAndroidE application you should:
 
 > NOTE: You need to select *Server* as Authentication Type. Other parameters may be filled as you want. Please pay attention to the *Callback URL*: this is usually a public page related to your app, but may in fact be any existing public address on the internet. Only take care to use this same URL in your SAndroidE code in steps below.
 
-In your Android application you should:
-
-2.Add INTERNET permission to your [AndroidManifest.xml](https://github.com/SAndroidEOfficial/sandroide-fitbit/blob/master/example-app/app/src/main/AndroidManifest.xml)
+2.Then add INTERNET permission to your [AndroidManifest.xml](https://github.com/SAndroidEOfficial/sandroide-fitbit/blob/master/example-app/app/src/main/AndroidManifest.xml)
 
 ```
     <manifest>
