@@ -71,7 +71,7 @@ To access the Fitbit API from your SAndroidE application you should:
         }
 ```
 
-> NOTE: API specifications currently supported by SAndroidE are all included in *SAndroidE.aar* as *raw* resources. For API names and specifications, please watch this [folder](https://github.com/SAndroidEOfficial/framework/tree/master/library/src/main/res/raw) for files starting with *api_* prefix and ending with *.json* suffix.
+> NOTE: API specifications currently supported by SAndroidE are all included in *SAndroidE.aar* as *raw* resources. For API names and specifications, please watch this [folder](https://github.com/SAndroidEOfficial/framework/tree/master/library/src/main/res/raw) for files starting with *api_* and ending with *.json*.
 
 5.Call the API method providing the data you need:
 
@@ -88,5 +88,5 @@ Code above uses the *daily_activity_summary* from the [api_fitbit_v1 specificati
 
 > NOTE: Please note that the SAndroidE specification included in [api_fitbit_v1 specification.json](https://github.com/SAndroidEOfficial/framework/tree/master/library/src/main/res/raw/api_fitbit_v1.json) is 1-1 with the [related Fitbit specification](https://dev.fitbit.com/docs/body/), that is it contains exactly one method for each method provided by the Fitbit counterpart. Parameters for each method also have same names as those mentioned in the Fitbit specification.
 
-> NOTE: You can create, at anytime, your custom specification, by creating the *raw* resource folder in your application and a new file *api_whatyouwant.json* inside. For simplicity you can copy/paste the JSON specification from an [existing specification](https://github.com/SAndroidEOfficial/framework/tree/master/library/src/main/res/raw/) and modify it to your needs.
+> NOTE: You can create, at anytime, your custom specification, by creating the *raw* resource folder in your application and a new file *api_whatyouwant.json* inside of it. For simplicity you can copy/paste the JSON specification from an [existing specification](https://github.com/SAndroidEOfficial/framework/tree/master/library/src/main/res/raw/) and modify it to your needs. Only remember to use *api_whatyouwant* instead of *api_fitbit_v1* in Step 4.
 
