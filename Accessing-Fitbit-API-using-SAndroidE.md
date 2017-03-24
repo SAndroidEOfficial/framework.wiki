@@ -52,7 +52,7 @@ To access the Fitbit API from your SAndroidE application you should:
         </activity>
 ```
 
-4.In your activity create a RestAPI object and prepare it for Fitbit:
+4.In your activity create a RestAPI object and prepare it for Fitbit, by using the *api_fitbit_v1* specification and parameters generated in Step 1 of this tutorial:
 
 
 ```
@@ -70,6 +70,16 @@ To access the Fitbit API from your SAndroidE application you should:
             e.printStackTrace();
         }
 ```
-Here we use the *api_fitbit_v1* specification and parameters generated in Step 1 of this tutorial.
 
 > NOTE: API specifications currently supported by SAndroidE are all included in *SAndroidE.aar* as *raw* resources. For API names and specifications, please watch this [folder](https://github.com/SAndroidEOfficial/framework/tree/master/library/src/main/res/raw) for files starting with *api_* prefix and ending with *.json* suffix.
+
+5.Call the API method providing the data you need:
+
+```
+    fitbitAPI.runApiCall("daily_activity_summary", new JSONObject().put("user-id", "-").put("date", "2017-03-01"), new OnApiCallListener() {
+                        @Override
+                        public void onResult(int statusCode, String body) {
+                            callListener(body);
+                        }
+                    });
+```
