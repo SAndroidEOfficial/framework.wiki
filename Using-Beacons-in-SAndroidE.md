@@ -39,6 +39,16 @@ Some steps are common to all SAndroidE based projects. Please follow our [Prepar
 
 To support beacons we need to add the additional Altbeacon library to the dependencies in our [build.gradle](https://github.com/SAndroidEOfficial/sandroide-beacons/blob/master/example-app/app/build.gradle) file.
 
+```
+     ...
+     dependencies {
+          ...
+          compile 'org.altbeacon:android-beacon-library:2.9.2'
+          ...
+     }
+     ...
+```
+
 Then, to enable beacons into your application we should:
 
 1.Add a new activity inside of the *application* tag of your [AndroidManifest.xml](https://github.com/SAndroidEOfficial/sandroide-beacons/blob/master/example-app/app/src/main/AndroidManifest.xml) file. This activity named *BeaconTagActivity* is included within the SAndroidE library and it allows to detect beacons and assign them a tag. Tags may then be used within your application to easily define actions when one of their assigned beacons come in range.
