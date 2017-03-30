@@ -2,7 +2,7 @@
 1. [Install SAndroidE](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE)
 
 # Tutorials
-1. [Preparing your app for SAndroidE](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE)
+1. [Using Fitbit activity tracking devices from your application](Accessing-Fitbit-API-using-SAndroidE)
 1. [Using RedBear Nano with SAndroidE](Using-RedBear-Nano-with-SAndroidE)
 1. [Using Flic Buttons with SAndroidE](https://github.com/SAndroidEOfficial/framework/wiki/Using-Flic-Buttons-with-SAndroidE)
 1. [Using Beacons with SAndroidE](https://github.com/SAndroidEOfficial/framework/wiki/Using-Beacons-in-SAndroidE)
