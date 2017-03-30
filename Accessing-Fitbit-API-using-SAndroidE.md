@@ -73,20 +73,99 @@ To access the Fitbit API from your SAndroidE application you should:
 
 > NOTE: API specifications currently supported by SAndroidE are all included in *SAndroidE.aar* as *raw* resources. For API names and specifications, please watch this [folder](https://github.com/SAndroidEOfficial/framework/tree/master/library/src/main/res/raw) for files starting with *api_* and ending with *.json*.
 
-5.Call the API method providing the data you need:
+5.Call the API method which provides the data you need. You have two ways to call it:
+
+5.1 You can set the callback to be executed and then use the *runApiCall* with the same call-id. This is suggested if you want to use a same listener for consecutive calls.
 
 ```
-    fitbitAPI.runApiCall("daily_activity_summary", new JSONObject().put("user-id", "-").put("date", "2017-03-01"), new OnApiCallListener() {
+        // first way: provide the listener once ...
+        fitbitAPI.setOnApiCallListener("heartrate_intraday",new OnApiCallListener() {
+            @Override
+            public void onResult(int statusCode, String body) {
+                try {
+                    JSONObject responseObject = new JSONObject(body);
+                    JSONArray dataset = responseObject.getJSONObject("activities-heart-intraday").getJSONArray("dataset");
+                    String str="";
+                    for (int i =0; i<dataset.length(); i++) {
+                        JSONObject row = dataset.getJSONObject(i);
+                        if (row.getInt("value")>100) {
+                            str += String.format("High Heart Rate! was %d at %s\n",row.getInt("value"),row.get("time"));
+                        }
+                    }
+                    printLine(str);
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+
+        btnIntradayHeartRate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    // first way: ... then execute the API call later, also multiple times with different parameters.
+                    fitbitAPI.runApiCall("heartrate_intraday", new JSONObject()
+                            .put("user-id", "-")
+                            .put("date", "2017-02-20")
+                            .put("end-date", "2017-02-20")
+                            .put("detail-level", "1min"));
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+```
+
+Code above uses the *heartrate_intraday* call-id from the [api_fitbit_v1 specification](https://github.com/SAndroidEOfficial/framework/tree/master/library/src/main/res/raw/api_fitbit_v1.json), to get intraday heart rate in a specific date.
+
+> NOTE: Please note that *minus* character means *currently logged in user* in Fitbit API specification.
+
+
+5.2 Or you can specify the callback inline, with the *runApiCall* method by specifying, at the same time, the call-id, dynamic parameters to use and the callback to be executed on success
+
+```
+        // second way: execute the API call with paramters, and specify inline, the callback to be executed on success
+        btnFitbitSteps.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    fitbitAPI.runApiCall("activity_intraday_time_series", new JSONObject()
+                            .put("user-id", "-")
+                            .put("resource-path", "activities/steps")
+                            .put("date", "2017-02-20")
+                            .put("end-date", "2017-02-20")
+                            .put("detail-level", "1min")
+                            .put("start-time", "00:00")
+                            .put("end-time", "23:59"),new OnApiCallListener() {
                         @Override
                         public void onResult(int statusCode, String body) {
-                            callListener(body);
+                            try {
+                                JSONObject responseObject = new JSONObject(body);
+                                JSONArray dataset = responseObject.getJSONObject("activities-steps-intraday").getJSONArray("dataset");
+                                String str="";
+                                for (int i =0; i<dataset.length(); i++) {
+                                    JSONObject row = dataset.getJSONObject(i);
+                                    if (row.getInt("value")>1) {
+                                        str += String.format("Some steps! was %d at %s\n",row.getInt("value"),row.get("time"));
+                                    }
+                                }
+                                printLine(str);
+                            } catch (JSONException e) {
+                                e.printStackTrace();
+                            }
                         }
                     });
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            }
+        });
 ```
 
-Code above uses the *daily_activity_summary* from the [api_fitbit_v1 specification](https://github.com/SAndroidEOfficial/framework/tree/master/library/src/main/res/raw/api_fitbit_v1.json), to get a summary of daily activities in a specific date (minus means *currently logged in* in Fitbit API).
+Code above uses the *activity_intraday_time_series* call-id from the [api_fitbit_v1 specification](https://github.com/SAndroidEOfficial/framework/tree/master/library/src/main/res/raw/api_fitbit_v1.json), to get intraday steps in a specific date.
 
-> NOTE: Please note that the SAndroidE specification included in [api_fitbit_v1 specification.json](https://github.com/SAndroidEOfficial/framework/tree/master/library/src/main/res/raw/api_fitbit_v1.json) is 1-1 with the [related Fitbit specification](https://dev.fitbit.com/docs/body/), that is it contains exactly one method for each method provided by the Fitbit counterpart. Parameters for each method also have same names as those mentioned in the Fitbit specification.
 
-> NOTE: You can create, at anytime, your custom specification, by creating the *raw* resource folder in your application and a new file *api_whatyouwant.json* inside of it. For simplicity you can copy/paste the JSON specification from an [existing specification](https://github.com/SAndroidEOfficial/framework/tree/master/library/src/main/res/raw/) and modify it to your needs. Only remember to use *api_whatyouwant* instead of *api_fitbit_v1* in Step 4.
+You may note that the SAndroidE specification included in [api_fitbit_v1 specification.json](https://github.com/SAndroidEOfficial/framework/tree/master/library/src/main/res/raw/api_fitbit_v1.json) is mapped 1-1 with the [related Fitbit specification](https://dev.fitbit.com/docs/body/). This means it contains exactly one call-id for each method provided by Fitbit spec. Parameters for each call also have same names as those mentioned in the Fitbit spec.
+
+> NOTE: You can create, at anytime, your custom specification, by creating the *raw* resource folder in your application and a new file *api_whatyouwant.json* inside it. For simplicity you can copy/paste the JSON specification from an [existing specification](https://github.com/SAndroidEOfficial/framework/tree/master/library/src/main/res/raw/) and modify it to your needs. Only remember to use *api_whatyouwant* instead of *api_fitbit_v1* in Step 4.
 
