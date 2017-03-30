@@ -4,7 +4,7 @@
 
 This tutorial explains how to interact with Fitbit devices, by using the [Fitbit API](https://dev.fitbit.com/docs/activity/) from your SAndroidE application. 
 
-The Fitbit API exposes several information, such as calories, steps, heart rate, distance, floors, elevation, foods and other, stored on your Fitbit user account in the cloud. This data is available upon authentication, which is automatically displayed by SAndroidE the first time an api call, which needs authentication, is invoked.
+The Fitbit API exposes several information, such as calories, steps, heart rate, distance, floors, elevation, foods and other, stored on your Fitbit user account in the cloud. This data is available upon authentication, which is automatically displayed by SAndroidE the first time an api call is invoked.
 
 Follow the steps down here to include Fitbit integration into your SAndroidE powered application.
 
