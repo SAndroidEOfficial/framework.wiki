@@ -145,10 +145,9 @@ Here we also implement BeaconConsumer interface because we want our service to d
         <service android:name=".SandroideExampleService"/>
 ```
 
-8.and add the activity to tag your beacons:
+8.and don't forget to declare the activity to tag your beacons to your manifest, as well as define a button or other UI element to start it:
 ```
         <activity android:name="it.unibs.sandroide.lib.beacon.ui.BeaconTagActivity"
             android:label="Beacon Tagging">
         </activity>
 ```
-
