@@ -1,9 +1,9 @@
 # Basics
 
-1. [Home](Home)
 1. [Install SAndroidE](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE)
 
 # Tutorials
+1. [Using Sandroide from a Service](Using-Sandroide-from-a-Service)
 1. [Using Fitbit devices from SAndroidE](Accessing-Fitbit-API-using-SAndroidE)
 1. [Using RedBear Nano with SAndroidE](Using-RedBear-Nano-with-SAndroidE)
 1. [Using Beacons with SAndroidE](https://github.com/SAndroidEOfficial/framework/wiki/Using-Beacons-in-SAndroidE)
