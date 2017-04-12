@@ -43,7 +43,7 @@ Here we also implement BeaconConsumer interface because we want our service to d
     BLEButton mButton2;
     BLEGeneralIO arduinoButton, arduinoLed, raspALed, raspAButton, raspBLed, raspBButton;
 ```
-3.define altbeacons objects, which we will use to lsiten for nearby beacons
+3.define altbeacons objects, which we will use to listen for nearby beacons
 
 ```
     private BeaconManager beaconManager;
@@ -145,7 +145,7 @@ Here we also implement BeaconConsumer interface because we want our service to d
         <service android:name=".SandroideExampleService"/>
 ```
 
-8.and to add the activity to tag your beacons:
+8.and add the activity to tag your beacons:
 ```
         <activity android:name="it.unibs.sandroide.lib.beacon.ui.BeaconTagActivity"
             android:label="Beacon Tagging">
