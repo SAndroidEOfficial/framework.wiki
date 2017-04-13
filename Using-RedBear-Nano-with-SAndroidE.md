@@ -26,6 +26,14 @@ For any issue related with your Android code, you may access the [example app so
 
 ---
 
+### Mount the circuit
+
+In the following picture you can see how to mount the hardware to be ready for test your App:
+
+![TutorialNanoCompleto.png](images/TutorialNano/TutorialNanoCompleto.png)
+
+---
+
 ## Prepare your app for SAndroidE
 
 Some steps are common to all SAndroidE based projects. Please follow our [Prepare your app for SAndroidE guide](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE) before proceeding with next steps.
@@ -93,6 +101,8 @@ You can find the source code [here](https://github.com/SAndroidEOfficial/sandroi
 ### The Activity file
 
 As you can see from the [example activity](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/java/com/example/giova/nano/MainActivity.java), it must inherit from *SandroideBaseActivity* in order to let SAndroidE execute some tasks like initialization and checking that Android permissions have been correctly granted from the user.
+
+> **NOTE**: After copying the code, you will have to change the word "giove" in the line "package com.example.giova.nano;" with your username.
 
 Some class variables related to *SAndroidE* must be defined:
 
