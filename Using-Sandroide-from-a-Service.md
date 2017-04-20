@@ -70,7 +70,7 @@ Here we also implement BeaconConsumer interface because we want our service to d
 ```
 > NOTE: *initBle* function call is mandatory to enable Sandroide from services. When using Sandroide from activities instead, this is not needed, because the *initBle* method is automatically invoked when inheriting from SandroideBaseActivity.
 
-5.To initialize beacons, we need to get the *beaconmanager* object from the SandroideApplication class:
+5.To initialize beacons, install of calling *BeaconManager.getInstanceForApplication(this)* directly, we need to use the *beaconmanager* from the SandroideApplication class, in order to create one beaconmanager per application:
 
 ```
         beaconManager = SandroideApplication.beaconManager;
