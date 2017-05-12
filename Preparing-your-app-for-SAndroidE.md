@@ -70,12 +70,23 @@ dependencies {
     compile(name:'SAndroidE', ext:'aar')
 }
 ```
-
 Your build.gradle should resemble like the one in the figure below:
 
 ![arduino-app-dev-3.jpg](http://es3.unibs.it/SAndroidE/tutorial/tutorialImages/424208369-arduino-app-dev-3.jpg)
 
 Now the application has access to SAndroidE library classes.
+
+Now, add the additional Altbeacon library to the dependencies in our [build.gradle](https://github.com/SAndroidEOfficial/sandroide-beacons/blob/master/example-app/app/build.gradle) file.
+
+```
+     ...
+     dependencies {
+          ...
+          compile 'org.altbeacon:android-beacon-library:2.9.2'
+          ...
+     }
+     ...
+```
 
 > **NOTE**: Please pay attention to the include *Sandroide.aar* exact file name. If this includes a version number, you must correct the dependency line in the *build.gradle* file accordingly. 
 
