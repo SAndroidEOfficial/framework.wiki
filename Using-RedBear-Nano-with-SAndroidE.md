@@ -52,7 +52,7 @@ To flash the Nano you should:
 ![Flashing Nano](images/TutorialNano/flashing-nano.jpg)
 
 
-If you want to extend the firmware with your own logic, import [these published sources](https://developer.mbed.org/users/giowild/code/BLE_RedBearNano-SAndroidE/) into your own mbed developer portal account, by clicking the *Import into compiler* button.
+If you want to extend the firmware with your own logic, import [these published sources](https://os.mbed.com/users/giowild/code/BLE_RedBearNano-SAndroidEDevice/) into your own mbed developer portal account, by clicking the *Import into compiler* button.
 
 ---
 
