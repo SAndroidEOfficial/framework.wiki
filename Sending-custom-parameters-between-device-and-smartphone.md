@@ -56,7 +56,7 @@ int main(void)
 Within  the Android app it is sufficient to correctly parse the custom string when it is received:
 
 ```
-   nano = ((SandroideDevice) BLEContext.findViewById("arduino_sandroide_device"));
+   nano = ((SandroideDevice) BLEContext.findViewById("nano_sandroide_device"));
 
    if(nano != null){
 
