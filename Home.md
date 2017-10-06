@@ -2,6 +2,7 @@
 1. [Install SAndroidE](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE)
 
 # Tutorials
+1. [Sending custom parameters between device and smartphone](https://github.com/SAndroidEOfficial/framework/wiki/Sending-custom-parameters-between-device-and-smartphone)
 1. [Using Sandroide from a Service](Using-Sandroide-from-a-Service)
 1. [Using Fitbit activity tracking devices from your SAndroidE application](Accessing-Fitbit-API-using-SAndroidE)
 1. [Using RedBear Nano with SAndroidE](Using-RedBear-Nano-with-SAndroidE)
