@@ -46,7 +46,7 @@ To flash the Nano you should:
 
 1. connect the Nano to the provided MK20 USB dongle
 1. connect the USB dongle to your PC using a female-male usb cable, like the one in the picture
-1. When a new drive named MBED appears in your Explorer, just save the [Sandroide compatible Nano firmware](https://raw.githubusercontent.com/SAndroidEOfficial/sandroide-redbear-nano/master/BLE_RedBearNano-SAndroidE.hex) into your new drive. 
+1. When a new drive named MBED appears in your Explorer, just save the [Sandroide compatible Nano firmware](https://raw.githubusercontent.com/SAndroidEOfficial/sandroide-redbear-nano/master/BLE_RedBearNano-SAndroidEDevice_v0.7%2B.hex) into your new drive. 
 1. After flashing, the nano will automatically restart and will be ready for use from your smartphone
 
 ![Flashing Nano](images/TutorialNano/flashing-nano.jpg)
