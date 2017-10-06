@@ -1,3 +1,5 @@
+> NOTE: Code in this page is deprecated, it applies to Sandroide v0.6 and below.
+
 > NOTE: You may find the full source of this application [here](https://github.com/SAndroidEOfficial/sandroide-redbear-nano)
 
 # Introduction
