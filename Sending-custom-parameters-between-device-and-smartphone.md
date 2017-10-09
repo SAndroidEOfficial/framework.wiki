@@ -31,7 +31,7 @@ void fnCustomParameter() {
         
         // enqueue into bluetooth queue
         uint8_t buf[TXRX_BUF_LEN];
-        int len = sprintf((char *)buf,"W%d",val);
+        int len = sprintf((char *)buf,"W%d",max);
         enqueueItem(toSendQueue, buf, len);
     }
 }
