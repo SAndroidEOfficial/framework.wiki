@@ -2,13 +2,13 @@ Some steps are common to all SAndroidE based projects. These steps are needed to
 
 These steps are in order:
 
-1. [Copy SAndroidE XML files to your smartphone](#Copy-SAndroidE-XML-files-to-your-smartphone)
+1. [Copy SAndroidE XML files to your smartphone](##Copy-SAndroidE-XML-files-to-your-smartphone)
 1. [Install the Flasher app to your smartphone](#Install-the-Flasher-app-to-your-smartphone)
 1. [Install Android Studio](#Install-Android-Studio)
 1. [Prepare your Android application for SAndroidE](#Prepare-your-Android-application-for-SAndroidE)
 1. [Implement your app logic](#Implement-your-app-logic)
 
-## Copy SAndroidE XML files to your smartphone
+##Copy SAndroidE XML files to your smartphone
 
 First step is to copy the SAndroidE XML files contained in the [SAndroidE zip binary package](https://github.com/SAndroidEOfficial/framework/releases/latest) to your smartphone, by connecting it to your PC using a micro USB cable. 
 
