@@ -131,6 +131,7 @@ Then we connect the Nano using the resource identifier given by the flasher appl
 ```
 
 To finish, we implement the logic for each pin. 
+
 **WARNING:** to be sure to do not miss the first transmitted value call all the setting mode with the constructor as shown below.
 
 ```
