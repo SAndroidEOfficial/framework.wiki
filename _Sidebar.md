@@ -12,8 +12,7 @@
 1. [Arduino + 2 Raspberry Pi model 3](T1-Arduino-and-2-RaspBerry)
 1. [T3 Buttons and Alarms](T3-Buttons-and-Alarms)
 1. [T4 Sensing Temperature](T4-Sensing-Temperature)
-1. [Disconnect and Reconnect your device](disconnect-and-reconnect-your-device
-
+1. [Disconnect and Reconnect your device](Disconnect-and-Reconnect-your-device)
 # Technical Documentation
 1. [Functional Diagram](02-Functional-Diagram)
 1. [Install SandroidE](03-Install-SAndroidE)
