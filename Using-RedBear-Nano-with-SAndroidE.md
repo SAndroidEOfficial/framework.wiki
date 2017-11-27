@@ -118,7 +118,7 @@ Then we connect the Nano using the resource identifier given by the flasher appl
 
 
 ```
-        nano = ((SandroideDevice) BLEContext.findViewById("nanoservice_sandroide_device"));
+        nano = ((SandroideDevice) BLEContext.findViewById("nano_sandroide_device"));
 
         if (nano!=null) {
 
