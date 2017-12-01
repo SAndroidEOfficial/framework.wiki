@@ -76,13 +76,16 @@ To enable beacons into your application we should:
 
 3.Then in our *MainActivity.java* file:
 
-3.1 Extend the activity from *SandroideBaseActivity*;
+3.1 Extend the activity from *SandroideBaseActivity* and Implement the *BeaconConsumer* interface;
 
-3.2 Implement the *BeaconConsumer* interface;
+```
+public class MainActivity extends SandroideBaseActivity implements BeaconConsumer {
+    // your class code here....
+```
 
-3.3 Define a *BeaconManager* class variable;
+3.2 Define a *BeaconManager* class variable;
 
-3.4 Just as utility, you can create some utility class variables, to display log messages on the User Interface, as soon as some beacon message arrives.
+3.3 Just as utility, you can create some utility class variables, to display log messages on the User Interface, as soon as some beacon message arrives.
 
 ```
 public class MainActivity extends SandroideBaseActivity implements BeaconConsumer {
@@ -93,11 +96,11 @@ public class MainActivity extends SandroideBaseActivity implements BeaconConsume
 	private ArrayAdapter logLinesAdapter;
 ```
 
-3.5 In the *OnCreate*'s method, let's initialize the beacon manager;
+3.4 In the *OnCreate*'s method, let's initialize the beacon manager;
 
-3.6 Load the current tags configuration from the application shared preferences;
+3.5 Load the current tags configuration from the application shared preferences;
 
-3.7 Then initialize the parsers for the beacon tags we intend to use in our application.
+3.6 Then initialize the parsers for the beacon tags we intend to use in our application.
 
 ```
     @Override
