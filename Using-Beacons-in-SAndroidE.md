@@ -99,7 +99,6 @@ public class MainActivity extends SandroideBaseActivity implements BeaconConsume
 3.4 In the *OnCreate*'s method, let's initialise the beacon manager loading the current tags configuration from the application shared preferences;
 
 ```
-```
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
