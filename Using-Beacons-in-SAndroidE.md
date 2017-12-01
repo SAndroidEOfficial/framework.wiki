@@ -96,11 +96,25 @@ public class MainActivity extends SandroideBaseActivity implements BeaconConsume
 	private ArrayAdapter logLinesAdapter;
 ```
 
-3.4 In the *OnCreate*'s method, let's initialize the beacon manager;
+3.4 In the *OnCreate*'s method, let's initialise the beacon manager loading the current tags configuration from the application shared preferences;
 
-3.5 Load the current tags configuration from the application shared preferences;
+```
+```
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
 
-3.6 Then initialize the parsers for the beacon tags we intend to use in our application.
+        beaconManager = BeaconManager.getInstanceForApplication(this.getApplicationContext());
+        try {
+            // load tagged beacons from shared preferences
+            BeaconTags.getInstance().load(this);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+```
+
+3.5 Then initialise the parsers for the beacon tags we intend to use in our application.
 
 ```
     @Override
