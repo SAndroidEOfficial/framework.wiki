@@ -85,7 +85,7 @@ public class MainActivity extends SandroideBaseActivity implements BeaconConsume
 
 3.2 Define a *BeaconManager* class variable;
 
-3.3 Just as utility, you can create some utility class variables, to display log messages on the User Interface, as soon as some beacon message arrives.
+3.3 Then we create the variables needed to display beacon messages in a ListView in the Activity, as soon as some beacon message arrives.
 
 ```
 public class MainActivity extends SandroideBaseActivity implements BeaconConsumer {
