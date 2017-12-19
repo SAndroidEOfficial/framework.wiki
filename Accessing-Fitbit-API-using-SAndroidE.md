@@ -60,7 +60,7 @@ To access the Fitbit API from your SAndroidE application you should:
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                **<data android:scheme="sandroide-oauth" android:host="myapp" />**
+                <data android:scheme="sandroide-oauth" android:host="myapp" />
             </intent-filter>
         </activity>
 ```
