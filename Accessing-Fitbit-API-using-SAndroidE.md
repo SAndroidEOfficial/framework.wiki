@@ -73,7 +73,7 @@ To access the Fitbit API from your SAndroidE application you should:
             // You need to create a Fitbit developer account on dev.fitbit.com, and generate a new app, to get a valid oauth2_client_id
             fitbitAPI = new RestAPI(this,"api_fitbit_v1",new JSONObject()   // this is the name of the sandroide json file containing the Fitbit api specification
                     .put("oauth2_clientid", "228CLH")                   // this is your fitbit app OAuth 2.0 Client ID, generated on dev.fitbit.com
-                    .put("redirect_uri", URLEncoder.encode("sandroide-oauth://studioperlavita?","UTF-8"))  // this must match with the url entered for your fitbit app on dev.fitbit.com
+                    .put("redirect_uri", URLEncoder.encode("sandroide-oauth://myapp?","UTF-8"))  // this must match with the url entered for your fitbit app on dev.fitbit.com
                     .put("expires_in", 604800)
                     .put("scope", "activity%20heartrate%20location%20nutrition%20profile%20settings%20sleep%20social%20weight")); // this is the list of permissions request from this android app
 
