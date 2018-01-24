@@ -8,7 +8,7 @@
 * [Using beacons in your application](#using-beacons-in-your-application)
 * [Starting your application](#starting-your-application)
 * [Tagging beacons](#tagging-beacons)
-* [Back to your app])(#back-to-your-app)
+* [Back to your app](#back-to-your-app)
 
 # Introduction
 
