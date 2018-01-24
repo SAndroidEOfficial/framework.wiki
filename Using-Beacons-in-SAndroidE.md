@@ -171,7 +171,7 @@ public class MainActivity extends SandroideBaseActivity implements BeaconConsume
 
 5.We implement the *OnBeaconServiceConnect* by defining how to react when tags are detected. You can detect and interact with beacons in two different ways:
 
-* **Monitoring**: actions triggered on entering/exiting region's range;
+* **Monitoring**: actions triggered on entering/exiting region's range; to define a region use beacon tags. see [Tagging beacons](#tagging-beacons)
 * **Ranging**: actions triggered based on proximity to a beacon;
 
 ```
