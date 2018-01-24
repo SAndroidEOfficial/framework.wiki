@@ -3,7 +3,8 @@
 # Index
 
 * [Introduction](#Introduction)
-
+* [Requirements](#Requirements)
+* [Prepare your app for SAndroidE](#Prepare-your-app-for-SAndroidE)
 # Introduction
 
 SAndroidE supports the use of [BLE Beacons](https://en.wikipedia.org/wiki/Bluetooth_low_energy_beacon) leveraging on the management layer provided by the famous [AltBeacon library](http://altbeacon.org). Currently SAndroidE is compatible with [Estimote](http://estimote.com/) and [Gimbal](http://gimbal.com/) beacons, but it may also detect any beacon transmitting one or more of the following message formats:
