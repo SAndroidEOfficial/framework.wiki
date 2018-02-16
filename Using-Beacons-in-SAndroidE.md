@@ -114,7 +114,7 @@ public class MainActivity extends SandroideBaseActivity implements BeaconConsume
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        beaconManager = BeaconManager.getInstanceForApplication(this.getApplicationContext());
+        beaconManager = SandroideApplication.beaconManager;
         try {
             // load tagged beacons from shared preferences
             BeaconTags.getInstance().load(this);
@@ -131,7 +131,7 @@ public class MainActivity extends SandroideBaseActivity implements BeaconConsume
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        beaconManager = BeaconManager.getInstanceForApplication(this.getApplicationContext());
+        beaconManager = SandroideApplication.beaconManager;
         try {
             // load tagged beacons from shared preferences
             BeaconTags.getInstance().load(this);
