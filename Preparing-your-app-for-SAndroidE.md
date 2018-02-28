@@ -19,10 +19,9 @@ It is sufficient to upload them to the root of smartphone internal storage, to m
 ## Install the BLEEMbeddedFlasher App to your smartphone
 
 Second step is to copy the flasher.apk file contained in the [SAndroidE zip binary package](https://github.com/SAndroidEOfficial/framework/releases/latest) to your smartphone always using the  micro USB cable already used.
+Now browse to the *Settings* menu, from the *Security* voice allow installing applications from unknown sources. This is necessary to install the Flasher.apk.
 
-Before installing an App starting from its .apk file, you need to give your phone the possibility of installing App from Unknown sources. You can select this option from the *Security* voice of the *Settings* menu. 
-
-After that, open any *File manager* application you may have installed in your smartphone (such as the *Archive* app)  and simply click on the "flasher.apk" file.
+After that, open any *File manager* application you may have installed in your smartphone (such as the *Archive* app)  and simply click on the "flasher.apk".
 
 ## Install Android Studio
 
