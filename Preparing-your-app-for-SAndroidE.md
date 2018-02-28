@@ -81,10 +81,10 @@ Now the application has access to SAndroidE library classes.
 > **NOTE**: SAndroidE is currently provided as *.aar* Android library file, instead of the common Java library format (*.jar*), to let your App automatically inherit all the permissions required by SAndroidE framework for 
 working correctly with your devices.
 
-To use more functionalities could be necessary to add more lines to configuration files. See tutorials fo further information:
+To use more functionalities could be necessary to add more lines to configuration files. See tutorials for further information, here some shortcuts:
 
 * [Add Beacons](https://github.com/SAndroidEOfficial/framework/wiki/Using-Beacons-in-SAndroidE#using-beacons-in-your-application)
-
+* [Use FitBit APIs](https://github.com/SAndroidEOfficial/framework/wiki/Accessing-Fitbit-API-using-SAndroidE)
 ### Inherits from *SandroideApplication*
 
 Your application must extend *SandroideApplication*! You need to modify your *AndroidManifest.xml* file by adding the attribute *android:name="it.unibs.sandroide.lib.activities.SandroideApplication"* to the application tag, as shown in this example:
