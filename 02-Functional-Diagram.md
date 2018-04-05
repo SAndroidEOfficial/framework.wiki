@@ -20,7 +20,7 @@ The DevicesManager exploits the functions granted by the BLEContext in order to 
 The BLEContext is the "interface" between the Android Context and the SAndroidE framework. Once the DeviceControl is created (and connected with the remote device through the BLEDevice) the BLEItem are directly connected to the related DeviceControl. 
 
 ## The BLE Items
-The BleItems are the Objects used by the developer in order to easilu retrieve data from the remote sensors or handle the remote actuators to the MainActivity.  
+The BleItems are the Objects used by the developer in order to easily retrieve data from the remote sensors or handle the remote actuators to the MainActivity.  
 
 The Beacon section is structured in a different way. 
 ## AltBeacon in SAndroidE
