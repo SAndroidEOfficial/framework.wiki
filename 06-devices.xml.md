@@ -1,8 +1,8 @@
-In order to communicate with a particular device, the *SAndroidE* framework needs to know the remote board's resources and the firmware which handles those resources. In the current version of the framework 'devices.xml' describes all the devices which can be discovered by the means of the Flasher application and then included in the user App, which exploits *SAndroidE* framework.
+In order to communicate with a particular device, the *SAndroidE* framework needs to know the remote board resources and the firmware which handles them. In the current version of the framework 'devices.xml' describes all the devices which can be discovered by means of the Flasher application and then included in the user's App, which exploits the *SAndroidE* framework.
 
 The description in the *devices.xml* file is related to the communication technology and the procedures used to handle the resources remote devices.
-Up to now the only supported communication technology is Bluetooth Low Energy, indeed the whole framework is conditioned by BLE (look at the Classes names), however in the next releases other ones will be added. This section describes how the devices shall use and interpret the features of the communication (e.g. messages parsing, description of the resources of the technologies).
-The resources are described in the second section of the file, they are intrinsically related to the Items of the library (e.g. BLEButton, BLEAccelerometer). Here is reported how to use the communication to interact with the remote device resources.
+Up to now the only supported communication technology is Bluetooth Low Energy, indeed the whole framework is conditioned by BLE (look at the Classes names), however in the next releases other ones will be added. This section describes how devices shall use and interpret the features of the communication (e.g. messages parsing, description of the resources of the technologies).
+Resources are described in the second section of the file, they are intrinsically related to the items of the library (e.g. BLEButton, BLEAccelerometer). Here is reported how to use the communication to interact with remote device resources.
 
 ## The file Syntax
 Let us go deep into the syntax structure. It is a standard xml file: the first two lines are the xml prolog with UTF-8 encoding and the indication to ignore any markup (standalone=yes). The root tag is \<devices\>.
@@ -12,13 +12,13 @@ Let us go deep into the syntax structure. It is a standard xml file: the first t
 ```
 
 ### Define the single Device
-The only child kind of the \<devices\> element are multiple \<device\> elements. These elements describe all the remote devices supported by the framework. The children of the \<device\> element are single ones:  the \<deviceType\>, the \<nickname\>, the \<ble\> and the \<items\>. The two former elements have no children.  The device Type element (e.g. BLUE_NRG, TI BLE Keyfob...) is enclosed in the \<deviceType\>.
-The \<nickname\> element specifies the user friendly name which can be the commercial name used by the producer or the community nickname.
+The only child allowed by the \<devices\> element are multiple \<device\> elements. These elements describe all the remote devices supported by the framework. The children of the \<device\> element are single tags: \<deviceType\>, \<nickname\>, \<ble\> and \<items\>. The two former elements have no children.  The device Type element (e.g. BLUE_NRG, TI BLE Keyfob...) is enclosed in the \<deviceType\>.
+The \<nickname\> element specifies a user friendly name which can be the commercial name used by the producer or the community nickname.
 
-> **NOTE**: for BLE devices (the only ones supported up to now) the \<deviceType\> element contains has to match with the name stored into the *device name* characteristic, which is standard defined by the BLE standard. For other kind of communication this field could be used as a unique type ID to identify the device. Use the \<nickname\> tag for user friendly names it has no practical effects on the library.
+> **NOTE**: for BLE devices (the only ones supported up to now) the \<deviceType\> element content has to match the name stored into the *device name* characteristic, which is defined by the BLE standard. For other kind of communication this field could be used as a unique type ID to identify the device. Use the \<nickname\> tag for user friendly names has no practical effects on the library.
 
 The \<ble\> element describes the communication technology supported by the remote device. The tag name depends on the technology available, in the example the device has a Bluetooth Low Energy capability so the technology tag is \<ble\>. When more communication technologies will be available other elements will be included as child of the \<device\> element. \<ble\> and \<item\> elements are described in the next section of the document.
-> **NOTE**: the technology element MUST be placed BEFORE the \<item\> element, otherwise the parsing wouldn't work properly (the issue will be fixed in next releases).
+> **NOTE**: the technology element MUST be placed BEFORE the \<item\> element, otherwise the parsing wouldn't work properly.
 
 
 ```xml
@@ -35,8 +35,8 @@ The \<ble\> element describes the communication technology supported by the remo
 ```
 ----
 ### The Communication technology tags
-The services available by the communication technology are reported as children of the \<ble\> element. They are structured by \<service\> element, which has children one \<name\>, one \<uuid\> and one \<characteristics\> elements.
-\<uuid\> and \<name\> elements have no child, the former one identifies the BLE service, whereas the latter one reports the UUID of the service. The \<characteristics\> element have eventually one or more \<characteristic\> element children, which in turn lists the children:
+Services made available by the communication technology are reported as children of the \<ble\> element. They are structured within \<service\> elements, which have as children one \<name\>, one \<uuid\> and one \<characteristics\> elements.
+\<uuid\> and \<name\> elements have no children, the former one identifies the BLE service, whereas the latter reports the UUID of the service. The \<characteristics\> element have eventually one or more \<characteristic\> element children, which in turn lists the children:
 
 * ** \<name\> **: an intuitive name chosen by the developer (like the \<name\> element, child of the \<service\> element, this one identifies the BLE characteristics). It has no children.
 * ** \<uuid\> **: this element must match the UUID of the characteristic. It has no children.
