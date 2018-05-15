@@ -24,7 +24,7 @@ The BleItems are the Objects used by the developer in order to easily retrieve d
 
 The Beacon section is structured in a different way.
 ## AltBeacon in SAndroidE
-There are already libraries aiming to listen the beacon messages, the SAndroidE idea is to wrap the most famouse among these ones (AltBeacon library) in order to make easier using it. The BLERadio for the Beacon is handled by the AltBeacon library, which exports Beacon and Region Objects to the higher layers of the SAndroidE framework.
+There are already libraries aiming to listen the beacon messages, the SAndroidE idea is to wrap the most famous among these ones (AltBeacon library) in order to make easier using it. The BLERadio for the Beacon is handled by the AltBeacon library, which exports Beacon and Region Objects to the higher layers of the SAndroidE framework.
 
 ## The BLEBeaconManager
 Exploiting the resources made available by the BLEContext the BLEBeaconManger gathers BLEBeacons (based on the Beacon furnished by the AltBeacon library) in BLERegions (based on the Region furnished by the Altbeacon library)  following the description reported by the xml files.
