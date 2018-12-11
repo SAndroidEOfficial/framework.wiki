@@ -45,12 +45,8 @@ To flash the Adafruit you should:
 
 1. Connect the Adafruit to your PC using the micro USB cable
 1. Install Arduino and the necessary *Adafruit AVR Boards* package as illustrated [here](https://learn.adafruit.com/adafruit-feather-32u4-bluefruit-le/setup)
-1. Start Arduino with an empty sketch
-1. Add the *Sandroide.h* file to your project, by clicking on *New Tab*
-1. Then enter *Sandroide.h* as file name and copy paste the Sandroide library for Adafruit from [here](https://raw.githubusercontent.com/SAndroidEOfficial/sandroide-adafruit-bluefruit/Sandroide.h)
-![Including Sandroide](images/TutorialAdafruit/including-sandroide.jpg)
-1. Include the Sandroide library in your sketch *.ino file*
-1. Add instructions *setupSandroide* and *loopSandroide* to *setup* and *loop* functions respectively
+1. Start Arduino and use the empty Sandroide example sketch available at [https://github.com/SAndroidEOfficial/sandroide-adafruit-bluefruit/tree/master/sketch-adafruit](https://github.com/SAndroidEOfficial/sandroide-adafruit-bluefruit/tree/master/sketch-adafruit). As you can see the sketch comes with *BluefruitConfig.h* and *Sandroide.h*
+1. In the main ".ino file" the *Sandroide.h* library must be included and instructions *setupSandroide* and *loopSandroide* must be added to Arduino functions *setup* and *loop* respectively, as written below
 1. Add your own extra code in the *setup* and *loop* functions as usual
 1. Run the sketch
 
