@@ -70,39 +70,31 @@ void loop() {
 ```
 ---
 
-## Detecting Nano device
+## Detecting Adafruit device
 
-To use the Nano device in your application, you should first give it a name, by using the *Flasher app*. 
+To use the Adafruit device in your application, you should first give it a name, by using the *Flasher app*. 
 
 Just copy all xml files contained within the [SAndroidE zip package](https://github.com/SAndroidEOfficial/framework/releases/latest) and the *Flasher* app into the root of your smartphone device. 
 
 Then click on the flasher app, using the Smartphone File Explorer, to install it.
 
-After installation, you can run the Flasher app and search for bluetooth devices nearby by clicking the *Scan for Discoverable devices* button. A device of type *MyNano* should appear in the list. 
+After installation, you can run the Flasher app and search for bluetooth devices nearby by clicking the *Scan for Discoverable devices* button. A device of type *Adafruit Bluefruit LE* should appear in the list. 
 
-![device list](images/TutorialNano/detection1.jpg)
+![device list](images/TutorialAdafruit/detection1.jpg)
 
 Then we wait for the Bluetooth characteristic named *BLE Shield UART Service* to show up and then click on the *Store attribute button*.
 
-![nano device selected](images/TutorialNano/detection2.jpg)
+![adafruit device selected](images/TutorialAdafruit/detection2.jpg)
 
-We assign our device the name *nano*.
+We assign our device the name *blue*.
 
-![device naming](images/TutorialNano/detection3.jpg)
+![device naming](images/TutorialAdafruit/detection3.jpg)
 
 After that, on the main menu we click on the *Show Stored Resources*, to see the exact resource identifiers given by SAndroidE to each pin. 
 
-![stored resources](images/TutorialNano/detection4.jpg)
+![stored resources](images/TutorialAdafruit/detection4.jpg)
 
 **These identifiers will be required when writing our application.**
-
-As shown in the picture below Nano can work in two modes:
-
-![stored resources](images/TutorialNano/nano2modes.jpg)
-
-*User mode* enables 6 analog inputs, while the *default mode* only has 3 analog inputs. Make your choice and use the mode which better suits your requirements.
-
-On the official [RedBear Nano page](http://redbearlab.com/blenano/), you can find more on how to change from *default mode* to *user mode*.
 
 ## Writing the Android Application
 
