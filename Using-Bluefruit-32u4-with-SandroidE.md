@@ -102,36 +102,32 @@ After that, on the main menu we click on the *Show Stored Resources*, to see the
 
 The layout file, that is the file containing the application User Interface, is very simple. It contains only some *TextView* to show the analog value of the Trimmer and the states of Button and Led.
 
-You can find the source code [here](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/res/layout/activity_main.xml)
+You can find the source code [here](https://github.com/SAndroidEOfficial/sandroide-adafruit-bluefruit/blob/master/example-app/app/src/main/res/layout/activity_main.xml)
 
 
 ### The Activity file
 
-As you can see from the [example activity](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/java/com/example/giova/nano/MainActivity.java), it must inherit from *SandroideBaseActivity* in order to let SAndroidE execute some tasks like initialization and checking that Android permissions have been correctly granted from the user.
-
-> **NOTE**: After copying the code, you will have to change the word "giove" in the line "package com.example.giova.nano;" with your username.
+As you can see from the [example activity](https://github.com/SAndroidEOfficial/sandroide-adafruit-bluefruit/blob/master/example-app/app/src/main/java/it/unibs/adafruitbluefruit/MainActivity.java), it must inherit from *SandroideBaseActivity* in order to let SAndroidE execute some tasks like initialization and checking that Android permissions have been correctly granted from the user.
 
 Some class variables related to *SAndroidE* must be defined:
 
 ```
-    SandroideDevice nano;
-    SandroidePin nanoButton;
-    SandroidePin nanoLed;
-    SandroidePin nanoTrimmer;
+    SandroideDevice bluefruitDev;
+    SandroidePin pinTrimmer, pinInput, pinOutput;
 ```
 
-Then we connect the Nano using the resource identifier given by the flasher application. 
+Then we connect the Bluefruit using the resource identifier given by the flasher application. 
 
 
 ```
-        nano = ((SandroideDevice) BLEContext.findViewById("nano_sandroide_device"));
+        bluefruitDev = ((SandroideDevice) BLEContext.findViewById("blue_sandroide_device"));
 
-        if (nano!=null) {
+        if (bluefruitDev !=null) {
 
-            nano.setOnDeviceConnected(new SandroideDevice.OnDeviceConnectedListener() {
+            bluefruitDev.setOnDeviceConnected(new SandroideDevice.OnDeviceConnectedListener() {
                 @Override
                 public void onEvent(SandroideDevice device) {
-                    Log.i(TAG,"OK, Nano connected");
+                    Log.i(TAG,"OK, Bluefruit connected");
                 }
             });
 ```
@@ -141,63 +137,64 @@ To finish, we implement the logic for each pin.
 **WARNING:** to be sure to do not miss the first transmitted value call all the setting mode with the constructor as shown below.
 
 ```
- nanoButton = new SandroidePin().setDevice(nano,15)
-                    .setMode(SandroidePin.PIN_MODE_DIGITAL_INPUT)
-                    .setDeltaThreshold(0.02)
-                    .setSamplingInterval(50)
-                    .setOnValueReceived(new SandroidePin.OnValueReceivedListener() {
-                        @Override
-                        public void onEvent(final Object newValue, Object oldValue) {
-                            nanoLed.setValue(newValue);
-                            Log.d(TAG, "button pressing: " + newValue);
-                            runOnUiThread(new Runnable() {
-                                              @Override
-                                              public void run() {
-                                                  tvButton.setText((int)newValue==1?"Button PRESSED":"Button not pressed");
-                                                  tvButton.setTextColor((int)newValue==1?Color.BLUE:Color.BLACK);
-                                              }
-                                          }
-                            );
+pinInput = new SandroidePin().setDevice(bluefruitDev, 12)
+  .setMode(SandroidePin.PIN_MODE_DIGITAL_INPUT)
+  .setOnValueReceived(new SandroidePin.OnValueReceivedListener() {
+      @Override
+      public void onEvent(final Object newValue, Object oldValue) {
+          // new value contains a boolean because the pin is defined as digital
+          pinOutput.setValue(newValue);
+          Log.d(TAG, "button-state-changed: " + newValue);
+          runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                tvButton.setText(newValue.toString());
+                            }
                         }
-                    });
-            nanoLed = new SandroidePin().setDevice(nano,28)
-                    .setMode(SandroidePin.PIN_MODE_DIGITAL_OUTPUT)
-                    .setValue(true)
-                    .setOnValueReceived(new SandroidePin.OnValueReceivedListener() {
-                        @Override
-                        public void onEvent(final Object newValue, Object oldValue) {
-                            Log.d(TAG, "led state: " + newValue);
-                            runOnUiThread(new Runnable() {
-                                              @Override
-                                              public void run() {
-                                                  tvLed.setText((int)newValue == 1 ? "Led ON" : "Led OFF");
-                                                  tvLed.setTextColor((int)newValue == 1 ? Color.BLUE : Color.BLACK);
-                                              }
-                                          }
-                            );
-                        }
-                    });
+          );
+      }
+  });
 
-            nanoTrimmer = new SandroidePin().setDevice(nano,6)
-                    .setMode(SandroidePin.PIN_MODE_ANALOG_INPUT,1)
-                    //.setDeltaThreshold(0.2)
-                    //.setSamplingInterval(400)
-                    .setOnValueReceived(new SandroidePin.OnValueReceivedListener() {
-                        @Override
-                        public void onEvent(final Object newValue, Object oldValue) {
-                            Log.d(TAG, "Trimmer: " + newValue);
-                            runOnUiThread(new Runnable() {
-                                              @Override
-                                              public void run() {
-                                                  tvTrimmer.setText(newValue.toString());
-                                              }
-                                          }
-                            );
+pinOutput = new SandroidePin().setDevice(bluefruitDev, 3)
+  .setMode(SandroidePin.PIN_MODE_DIGITAL_OUTPUT)
+  .setOnValueReceived(new SandroidePin.OnValueReceivedListener() {
+      @Override
+      public void onEvent(final Object newValue, Object oldValue) {
+          // new value contains a float ranging from 0 to 1
+          // which is the percentage of the analog pin value
+          Log.d(TAG, "led-state-changed: " + newValue);
+          runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                tvLed.setText(newValue.toString());
+                            }
                         }
-                    });
+          );
+      }
+  });
+
+pinTrimmer = new SandroidePin().setDevice(bluefruitDev, 9)
+  .setMode(SandroidePin.PIN_MODE_ANALOG_INPUT)
+  .setDeltaThreshold(10)
+  .setSamplingInterval(100)
+  .setOnValueReceived(new SandroidePin.OnValueReceivedListener() {
+      @Override
+      public void onEvent(final Object newValue, Object oldValue) {
+          // new value contains a number from 0 to 1023
+
+          Log.d(TAG, "trimmer-value-changed: " + newValue);
+          runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                tvTrimmer.setText(newValue.toString());
+                            }
+                        }
+          );
+      }
+  });
 ```
 
-> NOTE: You may find full source of this activity [here](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/blob/master/example-app/app/src/main/java/com/example/giova/nano/MainActivity.java)
+> NOTE: You may find full source of this activity [here](https://github.com/SAndroidEOfficial/sandroide-adafruit-bluefruit/blob/master/example-app/app/src/main/java/it/unibs/adafruitbluefruit/MainActivity.java)
 
 ---
 
@@ -205,6 +202,6 @@ To finish, we implement the logic for each pin.
 
 Down below the result of running the application, which behaves as expected.
 
-![sandroide-nano-circuit](images/TutorialNano/final.jpg)
+![sandroide-adafruit-bluefruit](images/TutorialAdafruit/final.jpg)
 
 
