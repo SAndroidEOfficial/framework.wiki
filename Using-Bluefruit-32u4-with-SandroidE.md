@@ -78,7 +78,7 @@ After installation, you can run the Flasher app and search for bluetooth devices
 
 ![device list](images/TutorialAdafruit/detection1.jpg)
 
-Then we wait for the Bluetooth characteristic named *BLE Shield UART Service* to show up and then click on the *Store attribute button*.
+Then we wait for the Bluetooth characteristic named *Nordic UART Service* to show up and then click on the *Store attribute button*.
 
 ![adafruit device selected](images/TutorialAdafruit/detection2.jpg)
 
