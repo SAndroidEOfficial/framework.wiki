@@ -130,7 +130,7 @@ Then we connect the Bluefruit using the resource identifier given by the flasher
 
 To finish, we implement the logic for each pin. 
 
-**WARNING:** to be sure to do not miss the first transmitted value call all the setting mode with the constructor as shown below.
+**WARNING:** to be sure to not miss the first transmitted value call all the setting mode with the constructor as shown below.
 
 ```
 pinInput = new SandroidePin().setDevice(bluefruitDev, 12)
