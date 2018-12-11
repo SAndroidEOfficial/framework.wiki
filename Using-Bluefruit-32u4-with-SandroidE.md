@@ -30,7 +30,15 @@ For any issue related with your Android code, you may access the [example app so
 
 ### Mount the circuit
 
-First of all, you should mount the circuit as illustrated in previous section.
+First of all, you should mount the circuit as illustrated in previous section. Please connect:
+
+* Led anode to pin 3 (will be used as digital input)
+* Push button or wire to pin 12 (will be used as digital output)
+* Trimmer to pin 9 (will be used as analog input)
+
+For convenience the Adafruit pinout is reported here:
+
+![Adafruit Bluefruit pinout 32u4](https://cdn-learn.adafruit.com/assets/assets/000/046/242/original/adafruit_products_Feather_32u4_Bluefruit_v2.3-1.png)
 
 ---
 
