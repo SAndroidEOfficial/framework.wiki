@@ -66,7 +66,7 @@ allprojects {
 }
 
 dependencies {
-    compile(name:'SAndroidE', ext:'aar')
+    implementation(name:'SAndroidE', ext:'aar')
 }
 ```
 Your build.gradle should resemble like the one in the figure below:
