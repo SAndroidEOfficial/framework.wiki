@@ -1,17 +1,17 @@
-> NOTE: Code in this page applies to Sandroide v0.7 and later.
-> NOTE: You may find the full source of this application [here](https://github.com/SAndroidEOfficial/sandroide-redbear-nano)
+> NOTE: Code in this page applies to Sandroide v0.8 and later.
+> NOTE: You may find the full source of this application [here](https://github.com/SAndroidEOfficial/sandroide-adafruit-bluefruit)
 
 # Introduction
 
-SAndroidE allows your app to easily interact with RedBear Nano device.
+SAndroidE allows your app to interact with Adafruit Bluefruit device from Android.
 
-In this tutorial we will see how to manage a button, a led and a trimmer connected to Nano pins.
+In this tutorial we will see how to manage a button, a led and a trimmer connected to Bluefruit pins.
 The logic is very simple: the analog value of the trimmer must be displayed on the application's UI, while the led must light on when the button is clicked.
 
 ![sandroide-nano-circuit](images/TutorialNano/intro.jpg)
 
 
-For any issue related with your Android code, you may access the [example app sources](https://github.com/SAndroidEOfficial/sandroide-redbear-nano/tree/master/example-app)
+For any issue related with your Android code, you may access the [example app sources](https://github.com/SAndroidEOfficial/sandroide-adafruit-bluefruit/tree/master/example-app)
 
 ---
 
@@ -19,11 +19,12 @@ For any issue related with your Android code, you may access the [example app so
 
 1. A smartphone supporting Bluetooth 4.0-4.1 (aka Bluetooth Smart)
 1. A micro USB cable to deploy application to your smartphone
-1. [Android Studio](https://developer.android.com/studio/index.html)
+1. [Android Studio](https://developer.android.com/studio/index.html) to develop Android application
 1. [SAndroidE zip package](https://github.com/SAndroidEOfficial/framework/releases/latest): download and extract the zip file
 1. Basic [programming knowledge of Android applications](http://developer.android.com)
-1. A [Nano device](http://redbearlab.com/blenano/) complete with its MK20 USB dongle
+1. An [Adafruit Bluefruit 32u4](https://learn.adafruit.com/adafruit-feather-32u4-bluefruit-le/overview)
 1. A Male-Female USB cable to flash the Nano and powering it on
+1. Arduino IDE to program the Adafruit
 
 ---
 
@@ -31,7 +32,7 @@ For any issue related with your Android code, you may access the [example app so
 
 In the following picture you can see how to mount the hardware to be ready for test your App:
 
-![TutorialNanoCompleto.png](images/TutorialNano/TutorialNanoCompleto.png)
+![Circuito Adafruit](images/TutorialAdafruit/CircuitoAdafruit.jpg)
 
 ---
 
@@ -40,20 +41,36 @@ In the following picture you can see how to mount the hardware to be ready for t
 Some steps are common to all SAndroidE based projects. Please follow our [Prepare your app for SAndroidE guide](https://github.com/SAndroidEOfficial/framework/wiki/Preparing-your-app-for-SAndroidE) before proceeding with next steps.
 
 ---
-## Flashing the Nano
+## Flashing the Adafruit
 
-To flash the Nano you should:
+To flash the Adafruit you should:
 
-1. connect the Nano to the provided MK20 USB dongle
-1. connect the USB dongle to your PC using a female-male usb cable, like the one in the picture
-1. When a new drive named MBED appears in your Explorer, just save the [Sandroide compatible Nano firmware](https://raw.githubusercontent.com/SAndroidEOfficial/sandroide-redbear-nano/master/BLE_RedBearNano-SAndroidEDevice_v0.7%2B.hex) into your new drive. 
-1. After flashing, the nano will automatically restart and will be ready for use from your smartphone
+1. Connect the Adafruit to your PC using the micro USB cable
+1. Install Arduino and the necessary *Adafruit AVR Boards* package as illustrated [here](https://learn.adafruit.com/adafruit-feather-32u4-bluefruit-le/setup)
+1. Start Arduino with an empty sketch
+1. Add the *Sandroide.h* file to your project, by clicking on *New Tab*
+1. Then enter *Sandroide.h* as file name and copy paste the Sandroide library for Adafruit from [here](https://raw.githubusercontent.com/SAndroidEOfficial/sandroide-adafruit-bluefruit/Sandroide.h)
+![Including Sandroide](images/TutorialAdafruit/including-sandroide.jpg)
 
-![Flashing Nano](images/TutorialNano/flashing-nano.jpg)
+1. Include the Sandroide library in your sketch *.ino file*
+1. Add instructions *setupSandroide* and *loopSandroide* to *setup* and *loop* functions respectively
+1. Add your own extra code in the *setup* and *loop* functions as usual
+1. Run the sketch
 
+```
+#include "Sandroide.h"
+void setup() {
+  // your code here ..
+  setupSandroide(false);
+  // .. or here
+}
 
-If you want to extend the firmware with your own logic, import [these published sources](https://os.mbed.com/users/giowild/code/BLE_RedBearNano-SAndroidEDevice/) into your own mbed developer portal account, by clicking the *Import into compiler* button.
-
+void loop() {
+  // your code here ..
+  loopSandroide();
+  // .. or here
+}
+```
 ---
 
 ## Detecting Nano device
