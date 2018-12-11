@@ -33,7 +33,7 @@ For any issue related with your Android code, you may access the [example app so
 First of all, you should mount the circuit as illustrated in previous section. Please connect:
 
 * Led anode to pin 3 (will be used as digital input)
-* Push button or wire to pin 12 (will be used as digital output)
+* Wire or Push button with resistor to pin 12 (will be used as digital output)
 * Trimmer to pin 9 (will be used as analog input)
 
 For convenience the Adafruit pinout is reported here:
