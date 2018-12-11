@@ -49,11 +49,8 @@ To flash the Adafruit you should:
 1. Add the *Sandroide.h* file to your project, by clicking on *New Tab*
 1. Then enter *Sandroide.h* as file name and copy paste the Sandroide library for Adafruit from [here](https://raw.githubusercontent.com/SAndroidEOfficial/sandroide-adafruit-bluefruit/Sandroide.h)
 ![Including Sandroide](images/TutorialAdafruit/including-sandroide.jpg)
-
 1. Include the Sandroide library in your sketch *.ino file*
 1. Add instructions *setupSandroide* and *loopSandroide* to *setup* and *loop* functions respectively
-1. Add your own extra code in the *setup* and *loop* functions as usual
-1. Run the sketch
 
 ```
 #include "Sandroide.h"
@@ -69,6 +66,9 @@ void loop() {
   // .. or here
 }
 ```
+1. Add your own extra code in the *setup* and *loop* functions as usual
+1. Run the sketch
+
 ---
 
 ## Detecting Nano device
