@@ -8,7 +8,7 @@ SAndroidE allows your app to interact with Adafruit Bluefruit device from Androi
 In this tutorial we will see how to manage a button, a led and a trimmer connected to Bluefruit pins.
 The logic is very simple: the analog value of the trimmer must be displayed on the application's UI, while the led must light on when the button is clicked.
 
-![sandroide-nano-circuit](images/TutorialNano/intro.jpg)
+![Adafruit tutorial](images/TutorialAdafruit/intro.jpg)
 
 
 For any issue related with your Android code, you may access the [example app sources](https://github.com/SAndroidEOfficial/sandroide-adafruit-bluefruit/tree/master/example-app)
@@ -30,9 +30,7 @@ For any issue related with your Android code, you may access the [example app so
 
 ### Mount the circuit
 
-In the following picture you can see how to mount the hardware to be ready for test your App:
-
-![Circuito Adafruit](images/TutorialAdafruit/CircuitoAdafruit.jpg)
+First of all, you should mount the circuit as illustrated in previous section.
 
 ---
 
