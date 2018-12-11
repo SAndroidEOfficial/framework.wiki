@@ -51,12 +51,14 @@ To flash the Adafruit you should:
 ![Including Sandroide](images/TutorialAdafruit/including-sandroide.jpg)
 1. Include the Sandroide library in your sketch *.ino file*
 1. Add instructions *setupSandroide* and *loopSandroide* to *setup* and *loop* functions respectively
+1. Add your own extra code in the *setup* and *loop* functions as usual
+1. Run the sketch
 
 ```
 #include "Sandroide.h"
 void setup() {
   // your code here ..
-  setupSandroide(false);
+  setupSandroide(false);  // true to enable debug/logging on serial port
   // .. or here
 }
 
@@ -66,9 +68,6 @@ void loop() {
   // .. or here
 }
 ```
-1. Add your own extra code in the *setup* and *loop* functions as usual
-1. Run the sketch
-
 ---
 
 ## Detecting Nano device
