@@ -11,7 +11,7 @@
 1. [Using Fitbit activity tracking devices from your SAndroidE application](Accessing-Fitbit-API-using-SAndroidE)
 1. [Using Flic Buttons with SAndroidE](https://github.com/SAndroidEOfficial/framework/wiki/Using-Flic-Buttons-with-SAndroidE)
 1. [Using Sandroide from a Service](Using-Sandroide-from-a-Service)
-1. [Sending custom parameters between Nano and smartphone](https://github.com/SAndroidEOfficial/framework/wiki/Sending-custom-parameters-between-device-and-smartphone)
+1. [Sending custom parameters between Nano and smartphone](https://github.com/SAndroidEOfficial/framework/wiki/Sending-custom-parameters-between-Nano-and-smartphone)
 1. [T3 Buttons and Alarms](T3-Buttons-and-Alarms)
 1. [T4 Sensing Temperature](T4-Sensing-Temperature)
 1. [Disconnect and reconnect your device](Disconnect-and-Reconnect-your-device)
