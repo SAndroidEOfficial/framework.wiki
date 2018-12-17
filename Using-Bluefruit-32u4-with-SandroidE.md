@@ -198,7 +198,7 @@ pinTrimmer = new SandroidePin().setDevice(bluefruitDev, 9)
       }
   });
 ```
-At last, we define a custom message receiver for the *bluefruitDev* object, to enable the receiving of custom strings, messages, values calculated from custom logic in firwmare, in this way:
+At last, we use the *setCustomOnMessageReceived* to define a custom message receiver for the *bluefruitDev* object. This enables the receiving of custom strings, messages, values calculated from custom logic in firwmare. You can define it in this way:
 ```
  bluefruitDev.setOnDeviceConnected(new SandroideDevice.OnDeviceConnectedListener() {
                 @Override
@@ -234,7 +234,7 @@ At last, we define a custom message receiver for the *bluefruitDev* object, to e
                 }
             });;
 ```
-Custom messages are transmitted by firmware, prefixing them with a *W* character. Any other messages are parsed by Sandroide default parsing and processing routines, by returning *true* as return value of the listener function.
+Custom messages are transmitted by firmware using the *sendCustomMessage* message function. The sent string must begin with a *W* character. Any other bluetooth messages, not begininning with a *W*, such as those to notify pin values, are parsed by Sandroide usual parsing and processing functions, by returning *true* as return value of the custom listener function.
 
 The firmware on the Adafruit side must be enriched as follows to send a custom message:
 ```
