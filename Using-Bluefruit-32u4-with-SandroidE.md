@@ -72,6 +72,9 @@ void loop() {
   // .. or here
 }
 ```
+
+> WARNING: Please note that you should note use *delay* functions when using Sandroide, because you will interfere with Sandroide normal execution. You can instead use interrupts and regular *millis* or *micros* functions for timing purposes.
+
 ---
 
 ## Detecting Adafruit device
@@ -195,6 +198,63 @@ pinTrimmer = new SandroidePin().setDevice(bluefruitDev, 9)
       }
   });
 ```
+At last, we define a custom message receiver for the *bluefruitDev* object, to enable the receiving of custom strings, messages, values calculated from custom logic in firwmare, in this way:
+```
+ bluefruitDev.setOnDeviceConnected(new SandroideDevice.OnDeviceConnectedListener() {
+                @Override
+                public void onEvent(SandroideDevice device) {
+                    Log.i(TAG, "OK, Bluefruit connected");
+                }
+            }).setCustomOnMessageReceived(new SandroideDevice.OnMessageReceivedListener() {
+                @Override
+                public boolean onEvent(byte[] msg) {
+                    if (msg.length>0) {
+                        byte cmd = msg[0]; // first byte identifies type of command
+                        switch(cmd) {
+                            case 'W':
+                                try {
+                                    final String str = new String(msg);
+                                    runOnUiThread(new Runnable() {
+                                                      @Override
+                                                      public void run() {
+                                                          tvCustomMessage.setText(str.substring(1));
+                                                      }
+                                                  }
+                                    );
+                                    Log.d(TAG,"Extra parameter: "+str.substring(1));
+                                }catch(Exception ex){
+                                }
+                                return false; // if command is custom one, don't go further with default handling
+                            default:
+                                break;
+                        }
+                    }
+
+                    return true; // default processing
+                }
+            });;
+```
+Custom messages are transmitted by firmware, prefixing them with a *W* character. Any other messages are parsed by Sandroide default parsing and processing routines, by returning *true* as return value of the listener function.
+
+The firmware on the Adafruit side must be enriched as follows to send a custom message:
+```
+long lastsent=0;
+void loop() {
+  // your code here ..
+  loopSandroide();
+  // .. or here
+
+  // example of custom message: send message every five seconds, contaning elapsed time in seconds
+  if ((millis()-lastsent)>5000) {
+    lastsent = millis();
+    uint8_t buf[20];
+    int len = sprintf((char *)buf,"W%d",lastsent/1000);
+    sendCustomMessage(buf, len);
+  }
+}
+```
+The above code, as example, sends every 5 seconds the time to the smartphone.
+
 
 > NOTE: You may find full source of this activity [here](https://github.com/SAndroidEOfficial/sandroide-adafruit-bluefruit/blob/master/example-app/app/src/main/java/it/unibs/adafruitbluefruit/MainActivity.java)
 
